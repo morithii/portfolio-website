@@ -1,4 +1,4 @@
-/* Theme switch, menu, section highlight, project viewer, pop-ups and shortcuts to the assistant */
+/* Theme switch, menu, section highlight, project viewer and pop-ups */
 {
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
@@ -55,13 +55,4 @@
   document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
   document.querySelectorAll('.modal').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.close-link')) d.close(); }));
 
-  // "Check my fit" goes straight to the right tab
-  $('to-fit').addEventListener('click', () => $('ai-mode-fit').click());
-
-  // The three cards above the assistant open its tabs
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-    $('ai-mode-' + b.dataset.tab).click();
-    $('ai-box').scrollIntoView({ block: 'start' });
-    $(b.dataset.tab === 'fit' ? 'ai-role' : 'ai-q').focus({ preventScroll: true });
-  });
 }

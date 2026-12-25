@@ -5,8 +5,6 @@ button,input{font:inherit}
 button{margin:0;padding:0;border:0;min-height:0;border-radius:0;background:none;color:inherit}
 [hidden]{display:none!important}
 .small{margin-top:18px;text-align:center;font-size:14px;color:var(--soft)}
-.paste{flex:1;display:flex;flex-direction:column;gap:12px}
-.paste label{color:var(--soft)}
 :is(#ai-line,#me-line) .now::after{background:#ffb3cb;border-color:#ffb3cb}
 :is(#ai-log,#me-log) div{flex:none;max-width:88%;padding:10px 15px;border-radius:9px;overflow-wrap:anywhere}
 :is(#ai-log,#me-log) .you{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:5px}
@@ -77,19 +75,12 @@ textarea{width:100%;min-height:190px;padding:14px 16px;border:1.5px solid var(--
 :is(#ai-log,#me-log) .ai button{display:block;margin-top:8px;min-height:44px;padding:8px 16px;border:0;border-radius:7px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
 .box{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 24px 60px -36px light-dark(#14233a80,#000)}
 .left{display:flex;flex-direction:column;gap:16px;padding:14px 28px 20px}
-.modes{display:flex;gap:24px;border-bottom:1px solid var(--rule)}
-.modes button{min-height:52px;font-size:17px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
-.modes button:hover,.modes button[aria-selected=true]{color:var(--ink)}
-.modes button[aria-selected=true]{border-color:var(--link)}
-.talk{flex:1;display:flex;flex-direction:column;gap:14px}
 :is(#ai-log,#me-log){flex:1 0 340px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 0}
 :is(#ai-log,#me-log) .bad{background:light-dark(#fdeaf1,#43192b);color:light-dark(#a3123f,#ffb3cb);box-shadow:inset 0 0 0 1px light-dark(#c2184f,#ff8fb1)}
 .chips .more{border-color:transparent;color:var(--link);font-weight:600}
 .purse{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:6px 14px;margin-top:auto;font-size:14px;color:var(--soft)}
 .purse b{font-weight:600;color:var(--ink)}
 .purse button{grid-column:1 / -1;justify-self:start;min-height:36px;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.fit,.paste{display:flex;flex-direction:column;gap:14px}
-.fit textarea{min-height:170px;font-size:16px}
 .acts button[aria-pressed=true]{background:var(--grad) border-box;border-color:transparent;color:#fff}
 
 /* the defences stay beside whatever you are doing, even next to a long result */
@@ -135,7 +126,7 @@ textarea{width:100%;min-height:190px;padding:14px 16px;border:1.5px solid var(--
 @media(max-width:760px){
 #me-log{flex:none;height:250px}
 .box{grid-template-columns:minmax(0,1fr)}
-.left{padding:8px 16px 16px}.modes{gap:20px}
+.left{padding:8px 16px 16px}
 .route{border-radius:0 0 9px 9px}.stay{position:static;padding:22px 16px}
 :is(#ai-log,#me-log){flex:none;height:260px}
 #ai-report .tabs{flex-wrap:wrap;gap:0 14px}#ai-report .tabs button{font-size:15px}
@@ -155,3 +146,65 @@ textarea{width:100%;min-height:190px;padding:14px 16px;border:1.5px solid var(--
 #hobbies #me-verdict ul{display:grid;gap:4px;margin:6px 0 10px;padding-left:18px;list-style:disc}
 #hobbies #me-verdict small{font-size:15px;color:var(--soft)}
 @media (prefers-reduced-motion: reduce) { .assistant * { transition: none !important; } }
+
+/* ---------- One prompt bar. The first message turns it into a chat, with the checks beside it ---------- */
+.assistant {
+.box{display:block;max-width:800px;margin:0 auto;border:0;background:none;box-shadow:none}
+.left{padding:0;gap:18px}
+.route,:is(#ai-log,#me-log){display:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards button{display:grid;align-content:start;gap:3px;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);text-align:start;cursor:pointer;transition:border-color .2s}
+.cards button:hover,.chips button:hover{border-color:var(--link)}
+.cards b{font-size:17px;font-weight:600;line-height:1.35}
+.cards span{font-size:15px;color:var(--soft)}
+.prompt{display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px 20px;border:1.5px solid light-dark(#b9c5d6,#46557a);border-radius:22px;background:var(--card);box-shadow:0 18px 44px -30px light-dark(#14233a80,#000);transition:border-color .2s}
+.prompt:focus-within{border-color:var(--link)}
+.prompt :is(textarea,input[type=text]){width:100%;min-height:36px;max-height:200px;padding:4px 0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:18px;font-weight:400;line-height:1.5;resize:none;outline:0}
+.prompt ::placeholder{color:var(--soft);opacity:1}
+.tray{display:flex;align-items:center;gap:8px}
+.tool{min-height:38px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;color:var(--soft);font-size:15px;font-weight:600;cursor:pointer}
+.tool:hover{color:var(--ink);border-color:var(--link)}
+.prompt .tool{min-height:38px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;background:none;color:var(--soft);font-weight:600}
+.prompt .tool[aria-pressed=true]{border-color:var(--link);background:var(--tint);color:var(--ink)}
+.prompt .send{display:grid;place-items:center;width:42px;min-height:42px;margin-left:auto;padding:0;border-radius:50%;background:var(--blue);color:#fff}
+.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#me-form{flex-direction:row;align-items:center;padding-block:10px}
+.chips{justify-content:center}
+.chips button{min-height:40px;padding:7px 15px;border:1px solid var(--rule);border-radius:99px}
+
+/* once it has started */
+.box.started{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:40px;max-width:none;align-items:start}
+.started .route{display:block;border-radius:16px}
+.started :is(#ai-log,#me-log){display:flex;flex:none;height:clamp(380px,56vh,560px);gap:20px;padding:4px 14px 4px 0;position:relative}
+.started .chips{justify-content:start}
+.stay{position:static;padding:22px 24px;gap:14px}
+:is(#ai-log,#me-log) div{padding:0;border-radius:0}
+:is(#ai-log,#me-log) .you{max-width:80%;padding:10px 18px;border-radius:20px;background:var(--tint);color:var(--ink)}
+:is(#ai-log,#me-log) .ai{max-width:100%;background:none;font-size:18px;line-height:1.6}
+:is(#ai-log,#me-log) .bad{padding:12px 18px;border-radius:12px}
+:is(#ai-log,#me-log) small{color:var(--soft);opacity:1}
+:is(#ai-log,#me-log) .result{align-self:stretch;display:grid;gap:14px;padding:0;border:0;font-size:17px}
+.result h3{font-size:24px}
+.result :is(.warn,.ask){padding:14px 18px;border-radius:10px}
+.result .label{padding:1px 9px;border-radius:6px}
+.result .acts button{display:inline-block;margin:0;background:none;border:1px solid var(--rule);color:var(--ink)}
+/* the switches only matter when you attack it */
+.box:not(.lab) :is(.switch,#ai-all,#ai-score){display:none}
+#me-box.started #me-log{height:320px}
+.route .name{font-size:16px}
+.route .purse{margin-top:4px;padding-top:16px;border-top:1px solid #ffffff2e;color:#b7c6dc}
+.route .purse b{color:#fff}
+.route .bar{background:#ffffff2b}
+.route .bar i{background:#93b7f5}
+.route .purse p{grid-column:1 / -1;display:flex;gap:22px}
+.small{max-width:800px;margin-inline:auto;text-align:center}
+@media(max-width:860px){
+.box.started{grid-template-columns:minmax(0,1fr);gap:20px}
+.started :is(#ai-log,#me-log){height:min(56vh,460px);padding-right:0}
+}
+@media(max-width:560px){
+.cards{gap:10px}.cards button{padding:14px}.cards b{font-size:16px}.cards span{display:none}
+.prompt{padding-left:16px}.prompt :is(textarea,input[type=text]){font-size:17px}
+}
+}
+#hobbies .route .purse{display:none}

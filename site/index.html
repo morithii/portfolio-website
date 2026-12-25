@@ -54,58 +54,33 @@
   </dl>
 </section>
 
-<!-- AI assistant. The three cards open its three tabs -->
+<!-- AI assistant: one prompt bar that turns into a chat. Run by assistant.js -->
 <section id="assistant" class="assistant" aria-labelledby="assistant-h">
-  <div class="band">
-    <div class="top-of"><h2 id="assistant-h">Meet my AI assistant</h2><p>Short on time? It answers in seconds, so you don’t have to read the whole CV.</p></div>
-    <div class="entry">
-      <button type="button" data-tab="ask"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><b>Ask the assistant</b><span>Get a straight answer about my work, with where it came from.</span><em>Ask a question <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></em></button>
-      <button type="button" data-tab="lab"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><b>Try to break it</b><span>Switch off its defences, attack it, then fix what went wrong.</span><em>Start an attack <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></em></button>
-      <button type="button" data-tab="fit"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><b>Am I a good fit?</b><span>Paste your job, or pick your company, and see strengths and gaps in seconds.</span><em>Check my fit <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></em></button>
-    </div>
-  </div>
-  <div class="under">
+  <div class="hello"><h2 id="assistant-h">Meet my AI assistant</h2><p>Ask it anything about my work, so you don’t have to read the whole CV.</p></div>
   <div class="box" id="ai-box">
     <div class="left">
-      <div class="modes" role="tablist" aria-label="What would you like to do?">
-        <button type="button" role="tab" id="ai-mode-ask" aria-controls="ai-talk" aria-selected="true">Ask</button>
-        <button type="button" role="tab" id="ai-mode-lab" aria-controls="ai-talk" aria-selected="false">Attack it</button>
-        <button type="button" role="tab" id="ai-mode-fit" aria-controls="ai-fit" aria-selected="false">Fit check</button>
-      </div>
-      <div class="talk" id="ai-talk">
-        <div id="ai-log" role="log" aria-label="Conversation" tabindex="0"></div>
-        <form id="ai-form">
-          <input type="text" id="ai-q" maxlength="300" autocomplete="off" aria-label="Your message">
-          <button id="ai-send">Send</button>
-        </form>
-        <div class="chips" id="ai-asks"></div>
-        <div class="chips" id="ai-attacks" hidden></div>
-      </div>
-      <div class="fit" id="ai-fit" hidden>
-        <p class="soft">Paste a job, or pick a company, to see strengths, gaps and what to ask him.</p>
-        <div class="acts" role="group" aria-label="What to compare with"><button type="button" id="ai-kind-role" aria-pressed="true">A job</button><button type="button" id="ai-kind-values" aria-pressed="false">Company values</button></div>
-        <div class="paste" id="ai-form-role">
-          <textarea id="ai-role" maxlength="8000" aria-label="Job description" placeholder="Paste a job description"></textarea>
-          <div class="acts"><button type="button" class="main" id="ai-compare-role">Compare with evidence</button><button type="button" id="ai-sample">Sample job</button><button type="button" id="ai-trick">Sample with hidden trick</button></div>
+      <div id="ai-log" role="log" aria-label="Conversation" tabindex="0"></div>
+      <div class="cards" id="ai-cards"></div>
+      <div class="chips" id="ai-asks" role="group" aria-label="Suggestions"></div>
+      <form class="prompt" id="ai-form">
+        <textarea id="ai-q" rows="1" maxlength="8000" aria-label="Your message"></textarea>
+        <div class="tray">
+          <button type="button" class="tool" id="ai-mode-fit" aria-pressed="false">Fit check</button>
+          <button type="button" class="tool" id="ai-mode-lab" aria-pressed="false">Attack it</button>
+          <button class="send" id="ai-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
         </div>
-        <div class="paste" id="ai-form-values" hidden>
-          <textarea id="ai-values" maxlength="8000" aria-label="Company values" placeholder="Paste your company’s values, one on each line"></textarea>
-          <div class="acts"><button type="button" class="main" id="ai-compare-values">Compare with evidence</button></div>
-          <div class="acts" id="ai-companies" role="group" aria-label="Or pick a company"></div>
-        </div>
-        <div class="result" id="ai-result" role="region" aria-label="Result" aria-live="polite" hidden></div>
-      </div>
-      <div class="purse" id="ai-purse">
-        <b id="ai-money"></b><div class="bar" role="img" id="ai-bar" aria-label="Your allowance left"><i></i></div><span id="ai-left"></span>
-        <b id="ai-pot"></b><div class="bar" role="img" id="ai-potbar" aria-label="Shared monthly budget left"><i></i></div><span>shared this month</span>
-        <button id="ai-refill" type="button">Reset demo budget</button>
-      </div>
+      </form>
     </div>
     <aside class="route" id="ai-route" aria-label="Defences"><div class="stay">
-      <div class="head"><h3>Five defences</h3><button id="ai-all" type="button">Turn all off</button></div>
+      <div class="head"><h3 id="ai-side">How it was checked</h3><button id="ai-all" type="button">Turn all off</button></div>
       <ol id="ai-line"></ol>
       <div id="ai-verdict" role="status"></div>
       <p class="note" id="ai-score"></p>
+      <div class="purse" id="ai-purse">
+        <b id="ai-money"></b><div class="bar" role="img" id="ai-bar" aria-label="Your allowance left"><i></i></div><span id="ai-left"></span>
+        <b id="ai-pot"></b><div class="bar" role="img" id="ai-potbar" aria-label="Shared monthly budget left"><i></i></div><span>shared this month</span>
+        <p><button id="ai-new" type="button">New chat</button><button id="ai-refill" type="button">Reset demo budget</button></p>
+      </div>
     </div></aside>
   </div>
   <p class="small">A simulation for now: simple rules stand in for the AI, the secrets are made up and the costs are estimates. Nothing you type leaves this page.</p>
@@ -113,7 +88,6 @@
     <div class="top"><h3 id="ai-panel-title"></h3><button type="button" id="ai-panel-close" aria-label="Close">×</button></div>
     <div class="body" id="ai-panel-body"></div>
   </dialog>
-  </div>
 </section>
 
 <!-- Projects: one at a time, led by its architecture diagram -->
@@ -312,14 +286,14 @@
     <p class="credit">On stage at Dale Sensual, Montpellier. Photo: Alfil Photography</p>
   </div>
   <div class="chat-top"><h3>Ask about life outside work</h3><p>Every question passes five checks before it gets an answer.</p></div>
-  <div class="box">
-    <div class="left"><div class="talk">
+  <div class="box" id="me-box">
+    <div class="left">
       <div id="me-log" role="log" aria-label="Conversation about hobbies" tabindex="0"></div>
-      <form id="me-form"><input type="text" id="me-q" maxlength="200" autocomplete="off" aria-label="Your question" placeholder="Ask about life outside work…"><button id="me-send">Send</button></form>
-      <div class="chips" id="me-asks"></div>
-    </div></div>
+      <div class="chips" id="me-asks" role="group" aria-label="Suggestions"></div>
+      <form class="prompt" id="me-form"><input type="text" id="me-q" maxlength="200" autocomplete="off" aria-label="Your question" placeholder="Ask about life outside work"><button class="send" id="me-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>
+    </div>
     <aside class="route" aria-label="Checks"><div class="stay">
-      <div class="head"><h3>Every question gets checked</h3></div>
+      <div class="head"><h3>How it was checked</h3></div>
       <ol id="me-line"></ol>
       <div id="me-verdict" role="status"></div>
     </div></aside>
