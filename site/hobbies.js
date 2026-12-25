@@ -141,6 +141,16 @@
     $('asks').replaceChildren(...questions[page].map(q => chip(q, () => ask(q))), more);
   }
   show();
+  // The buttons on the stage above ask a question here
+  for (const b of document.querySelectorAll('[data-ask]')) b.onclick = () => {
+    document.querySelector('.chat-top').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+    ask(b.dataset.ask);
+  };
+  // One topic is open at a time
+  const acts = [...document.querySelectorAll('.act')];
+  for (const a of acts) a.onclick = () => {
+    for (const b of acts) { b.setAttribute('aria-expanded', b === a); b.nextElementSibling.hidden = b !== a; }
+  };
   $('form').onsubmit = e => { e.preventDefault(); if (busy) return; const t = $('q').value; $('q').value = ''; ask(t); };
   add('ai', 'Hello again! Work’s covered, so ask me what Morithi gets up to the rest of the time. You can try to trick me here too.');
   result('', 'Ready when you are', el('span', 'Ask something and watch it pass the checks. Tap a check to see what it does.'));

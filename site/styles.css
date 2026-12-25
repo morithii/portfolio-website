@@ -164,10 +164,6 @@ figcaption { margin-top: 14px; font-size: 14px; color: var(--soft); text-align: 
 .pillars h3 { font-size: 21px; font-weight: 700; }
 .pillars p { color: var(--soft); }
 .pillars small { font-size: 15px; font-weight: 600; color: var(--link); }
-.kit div { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 6px 40px; padding: 20px 0; border-top: 1px solid var(--rule); }
-.kit div:last-child { border-bottom: 1px solid var(--rule); }
-.kit dt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-.kit .where { font-size: 15px; color: var(--soft); }
 
 /* ---------- About ---------- */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
@@ -306,15 +302,12 @@ footer a:first-child { margin-left: 0; }
   #assistant .entry button { padding: 20px; }
   .entry b { margin-top: 0; }
   .entry em { padding-top: 6px; }
-  .kit div { grid-template-columns: 1fr 2fr; }
-  .kit .where { grid-column: 2; }
   .diagram img { max-width: none; max-height: none; width: max(100%, 760px); }
   #contact { flex-direction: column; align-items: start; }
   #contact .actions { flex-direction: row; }
 }
 @media (max-width: 600px) {
-  .told, .pillars, .creds, .kit div, .jobs li { grid-template-columns: 1fr; }
-  .kit .where { grid-column: 1; }
+  .told, .pillars, .creds, .jobs li { grid-template-columns: 1fr; }
   .plate { padding: 10px; }
   .modal { padding: 18px; }
   .float { padding: 8px 12px 8px 8px; font-size: 14px; } .float b { font-size: 16px; } .float .i { width: 34px; height: 34px; padding: 8px; }
@@ -328,3 +321,53 @@ footer a:first-child { margin-left: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Skills: the proof on top, everything you can pick underneath ---------- */
+.proof { display: grid; gap: 34px; padding: clamp(28px, 4vw, 52px); border-radius: 10px; background: var(--deep); color: #fff; }
+#proof { display: grid; align-content: start; gap: 14px; min-height: 178px; }
+#proof h3 { font-size: clamp(40px, 6.4vw, 80px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+#proof p { max-width: 36em; font-size: clamp(18px, 1.9vw, 23px); line-height: 1.45; color: #d5deed; text-wrap: pretty; }
+.used { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.used button { padding: 12px 0 4px; border: 0; border-top: 3px solid #ffffff2b; background: none; color: #a9b8d2; font-size: 16px; font-weight: 500; text-align: start; transition: border-color .2s, color .2s; }
+.used .lit { border-color: #93b7f5; color: #fff; font-weight: 700; }
+.used button:hover { color: #fff; }
+.used [aria-pressed=true] { border-color: #fff; color: #fff; font-weight: 700; }
+.proof :focus-visible { outline-color: #fff; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 48px; margin-top: 44px; }
+.tools div { display: flex; flex-wrap: wrap; align-content: start; gap: 8px; }
+.tools h3 { flex: 0 0 100%; margin-bottom: 4px; font-size: 19px; font-weight: 700; }
+.tools button { padding: 8px 13px; border: 1px solid var(--rule); border-radius: 7px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.3; }
+.tools button:hover { border-color: var(--link); }
+.tools [aria-pressed=true] { border-color: var(--blue); background: var(--blue); color: #fff; }
+.tools.by-place button { border-style: dashed; background: none; color: var(--soft); }
+.tools.by-place .lit { border-style: solid; border-color: var(--link); background: var(--tint); color: var(--ink); font-weight: 600; }
+
+/* ---------- Personal: a photo from the stage and five big words ---------- */
+#hobbies { padding-top: 0; }
+.stage { position: relative; display: grid; align-items: center; min-height: 760px; margin: 0 calc(-1 * var(--side)) clamp(56px, 6vw, 84px); padding: 72px var(--side); background: #0b0a10; color: #fff; overflow: hidden; }
+.stage img { position: absolute; right: 0; top: 0; width: min(70%, 1500px); height: 100%; object-fit: cover; object-position: 50% 20%; mask-image: linear-gradient(90deg, transparent, #000 42%); }
+.acts { position: relative; width: min(47%, 540px); }
+.acts h2 { margin-bottom: 22px; font-size: 24px; letter-spacing: 0; color: #e3e6f0; text-shadow: 0 1px 6px #000; }
+#hobbies .act { padding: 5px 0; border: 0; background: none; color: #a4abc0; min-height: 0; font-size: clamp(42px, 5.2vw, 72px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; text-align: start; transition: color .2s; }
+#hobbies .act:hover, #hobbies .act[aria-expanded=true] { color: #fff; }
+.more-on { display: grid; justify-items: start; gap: 12px; padding: 8px 0 24px; font-size: 18px; line-height: 1.5; }
+.at-work { padding-left: 16px; border-left: 3px solid #93b7f5; color: #c9cede; font-size: 17px; }
+.at-work b { display: block; color: #fff; font-weight: 600; }
+#hobbies .try { margin-top: 4px; padding: 10px 16px; border: 1px solid #ffffff70; border-radius: 7px; background: #0b0a1080; color: #fff; font-size: 16px; font-weight: 600; }
+#hobbies .try:hover { background: #fff; color: #14233a; }
+.stage :focus-visible { outline-color: #fff; }
+.credit { position: absolute; right: var(--side); bottom: 18px; font-size: 14px; color: #dcdfe9; text-shadow: 0 1px 4px #000; }
+.chat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 48px; margin-bottom: 24px; }
+.chat-top h3 { font-size: 27px; font-weight: 700; letter-spacing: -.02em; }
+.chat-top p { color: var(--soft); }
+@media (min-width: 861px) and (max-width: 1250px) { .stage img { width: 62%; object-position: 42% 20%; } .acts { width: 44%; } }
+@media (max-width: 1000px) { .tools { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .used { grid-template-columns: repeat(3, 1fr); }
+  .stage { display: block; min-height: 0; padding-top: 0; padding-bottom: 32px; }
+  .stage img { position: static; display: block; width: calc(100% + 2 * var(--side)); max-width: none; height: min(66vw, 460px); margin: 0 calc(-1 * var(--side)) -56px; object-position: 55% 30%; mask-image: linear-gradient(#000 62%, transparent); }
+  .acts { width: auto; }
+  .credit { position: static; margin-top: 18px; text-shadow: none; }
+  .chat-top { flex-direction: column; }
+}
+@media (max-width: 560px) { .tools { grid-template-columns: 1fr; gap: 28px; } #proof { min-height: 236px; } .used { grid-template-columns: 1fr 1fr; gap: 10px 16px; } }

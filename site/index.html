@@ -219,19 +219,19 @@
   <div class="side-by">
     <div class="stick"><h2 id="exp-h">Experience</h2><p>I advise CEOs and engineers on cost, security and performance, then help build what we agree.</p><p><a class="btn cv" href="morithi-makgoba-cv.pdf" download><svg class="i" aria-hidden="true"><use href="#i-file"/></svg> Download my CV</a></p></div>
     <ol class="jobs">
-      <li><p class="when">2026 to now</p><div><h3>Solutions Architect</h3><p class="org">GWEPA, freelance</p><p>Designed the move to AWS with the founder, and now leading the build: self-service media delivery, downloads that unlock after payment, and automatic archiving.</p></div></li>
+      <li><p class="when">2026 to now</p><div><h3>Solutions Architect</h3><p class="org">GWEPA, freelance</p><p>Designed the move to AWS with the founder, and now leading the build, starting with a working prototype: self-service media delivery, downloads that unlock after payment, and automatic archiving.</p></div></li>
       <li><p class="when">June 2024 to now</p><div><h3>DevSecOps Engineer</h3><p class="org">Caretilt, freelance</p><p>Run deployments and automated security checks for a social care platform. Won the CEO’s approval for a major upgrade by comparing cost and disruption.</p></div></li>
       <li><p class="when">2022 to now</p><div><h3>Solutions Architect</h3><p class="org">Lyfta, freelance and part-time</p><p>Prepared the platform for Cognita’s Global Be Well Day, with up to 4,000 teachers expected, and saw no slowdowns. Cut subtitle work from four hours to 20 minutes a video, Lambda costs by 20%, and the cost of storing archived video by over 90%.</p></div></li>
-      <li><p class="when">October 2024 to December 2025</p><div><h3>AWS re/Start Instructor</h3><p class="org">Primed Talent UK</p><p>Taught three 16-week groups cloud architecture, networking and security. All but one learner graduated.</p></div></li>
-      <li><p class="when">April 2022 to January 2024</p><div><h3>DevSecOps Engineer</h3><p class="org">Office for National Statistics</p><p>Led the evaluation of AWS options for data ingest, built flows handling about 30,000 files a month, and daily cost reporting for every AWS account. Automated over half of a manual process.</p></div></li>
+      <li><p class="when">October 2024 to December 2025</p><div><h3>AWS re/Start Instructor</h3><p class="org">Primed Talent UK</p><p>Taught three 16-week cohorts in cloud architecture, networking and security. All but one learner graduated.</p></div></li>
+      <li><p class="when">April 2022 to January 2024</p><div><h3>DevSecOps Engineer</h3><p class="org">Office for National Statistics</p><p>Led the evaluation of AWS options for moving data ingest off local servers, a move that automated over half of the manual work. Built flows handling about 30,000 files a month and daily cost reporting for every AWS account, and led a storage review of every S3 bucket.</p></div></li>
       <li><p class="when">September 2021 to March 2022</p><div><h3>DevOps Engineer</h3><p class="org">Lyfta</p><p>Secured the root account and moved all six engineers to their own sign-ins with MFA. Set up the pipeline and video analytics.</p></div></li>
       <li><p class="when">April to September 2021</p><div><h3>Junior Onboarding Engineer</h3><p class="org">cube19, now Bullhorn Analytics</p><p>Cut client onboarding from one or two months to about a week.</p></div></li>
     </ol>
   </div>
   <dl class="creds">
-    <div><dt>AWS certifications</dt><dd><b>Solutions Architect – Associate</b><b>Cloud Practitioner</b>I’ve earned both, and I’m recertifying now.</dd></div>
+    <div><dt>AWS certifications</dt><dd><b>Solutions Architect – Associate</b><b>Cloud Practitioner</b>I’ve earned both, and I’m recertifying the Associate now.</dd></div>
     <div><dt>Training</dt><dd><b>Web Development Bootcamp</b>Le Wagon, 2024<b>AWS re/Start</b>Cloud training programme, 2021</dd></div>
-    <div><dt>Community</dt><dd><b>Founder, cloud careers community</b>Around 600 members on LinkedIn. I mentor career changers and AWS re/Start learners.</dd></div>
+    <div><dt>Community</dt><dd><b>Founder, AWS re/Start Club</b>A cloud careers community of around 600 on LinkedIn. I mentor career changers and AWS re/Start learners.</dd></div>
   </dl>
 </section>
 
@@ -248,17 +248,28 @@
   </ul>
 </section>
 
+<!-- Skills: pick a skill to see the proof, or a place to see what was used there. Run by skills.js -->
 <section id="skills" class="tinted" aria-labelledby="skills-h">
-  <div class="top-of"><h2 id="skills-h">Skills</h2><p>Each one is backed by paid work or a public project.</p></div>
-  <dl class="kit">
-    <div><dt>Serverless and events</dt><dd>Lambda, API Gateway, EventBridge, SQS, Step Functions, DynamoDB</dd><dd class="where">Lyfta, ONS and my projects</dd></div>
-    <div><dt>Infrastructure and delivery</dt><dd>CloudFormation, Terraform, AWS SAM, GitHub Actions, CodePipeline</dd><dd class="where">Every project; Terraform at ONS</dd></div>
-    <div><dt>Security</dt><dd>IAM, OIDC, Cognito, AWS WAF, Private networking</dd><dd class="where">Lyfta, ONS, Caretilt and my projects</dd></div>
-    <div><dt>Containers and web</dt><dd>ECS Fargate, Docker, CloudFront, S3, Route 53, RDS</dd><dd class="where">ONS, Lyfta and my projects</dd></div>
-    <div><dt>Data and analytics</dt><dd>Athena, Glue, QuickSight, BigQuery, Airflow, Python</dd><dd class="where">Lyfta and ONS</dd></div>
-    <div><dt>AI and media</dt><dd>Bedrock, Transcribe, Translate, MediaConvert</dd><dd class="where">StreamDojo and Lyfta</dd></div>
-    <div><dt>Learning now</dt><dd>Kubernetes. I’ve run containers on ECS Fargate, and I’m building on that.</dd><dd class="where"></dd></div>
-  </dl>
+  <div class="top-of"><h2 id="skills-h">Skills</h2><p>Pick a skill to see the proof.<br>Or pick a place to see what I used there.</p></div>
+  <div class="proof">
+    <div id="proof" role="status"><h3>S3</h3><p>I cut the cost of storing 30% of Lyfta’s video library by over 90%, and led a storage review of every ONS bucket.</p></div>
+    <div class="used" role="group" aria-label="Where I used it">
+      <button type="button" data-place="lyfta" data-says="Education platform. I was its DevOps Engineer from 2021, and I’ve been its Solutions Architect since 2022." aria-pressed="false" class=lit>Lyfta</button>
+      <button type="button" data-place="ons" data-says="Office for National Statistics. I was a DevSecOps Engineer there from April 2022 to January 2024." aria-pressed="false" class=lit>ONS</button>
+      <button type="button" data-place="caretilt" data-says="UK social care platform. I run its deployments and automated security checks." aria-pressed="false">Caretilt</button>
+      <button type="button" data-place="gwepa" data-says="I designed its move to AWS with the founder, and I’m leading the build now." aria-pressed="false" class=lit>GWEPA</button>
+      <button type="button" data-place="dojo" data-says="My own AI teaching assistant for video courses. The code is public." aria-pressed="false" class=lit>StreamDojo</button>
+      <button type="button" data-place="own" data-says="Five AWS designs and this website, all public on GitHub." aria-pressed="false" class=lit>My projects</button>
+    </div>
+  </div>
+  <div class="tools">
+    <div><h3>Serverless and events</h3><button type="button" data-used="lyfta ons gwepa dojo own" data-says="I warmed up Lyfta’s functions before each wave of a worldwide school event. No throttling was seen." aria-pressed="false">Lambda</button><button type="button" data-used="gwepa dojo own" data-says="Every request to StreamDojo and to GWEPA’s new system comes in through one protected front door." aria-pressed="false">API Gateway</button><button type="button" data-used="gwepa dojo" data-says="It runs StreamDojo’s video processing, so every stage can be seen, timed and retried." aria-pressed="false">Step Functions</button><button type="button" data-used="ons dojo own" data-says="At ONS it started the spending reports every day, with nobody pressing a button." aria-pressed="false">EventBridge</button><button type="button" data-used="own" data-says="In my orders project, a queue keeps every order safe until it can be processed." aria-pressed="false">SQS</button><button type="button" data-used="gwepa dojo own" data-says="StreamDojo keeps its model answers in their own table, which learner-facing code can’t read." aria-pressed="false">DynamoDB</button></div>
+    <div><h3>Build and release</h3><button type="button" data-used="ons gwepa" data-says="I used it at ONS, and I’m building GWEPA’s new setup with it now." aria-pressed="false">Terraform</button><button type="button" data-used="own" data-says="This website is built from it, and so are my WordPress, container and shop projects." aria-pressed="false">CloudFormation</button><button type="button" data-used="dojo own" data-says="It defines all of StreamDojo, from the API to the alarms." aria-pressed="false">AWS SAM</button><button type="button" data-used="lyfta caretilt gwepa dojo own" data-says="I set up Lyfta’s release pipeline, and I run Caretilt’s deployments." aria-pressed="false">GitHub Actions</button><button type="button" data-used="own" data-says="It releases my container project, which can switch back to the last version in moments." aria-pressed="false">CodePipeline</button></div>
+    <div><h3>Security</h3><button type="button" data-used="caretilt gwepa dojo own" data-says="Secrets, code and AWS settings get checked before anything ships, including this website." aria-pressed="false">Security scanning</button><button type="button" data-used="lyfta gwepa dojo own" data-says="I secured Lyfta’s root account, and moved all six engineers to their own sign-ins with MFA." aria-pressed="false">IAM</button><button type="button" data-used="dojo own" data-says="GitHub gets a temporary pass to deploy, so there are no AWS keys to steal." aria-pressed="false">OIDC</button><button type="button" data-used="dojo own" data-says="It handles sign-in for StreamDojo, so my code never stores a password." aria-pressed="false">Cognito</button><button type="button" data-used="gwepa own" data-says="It filters out attacks at the door. I built it into my shop project and GWEPA’s new system." aria-pressed="false">AWS WAF</button></div>
+    <div><h3>Containers and web</h3><button type="button" data-used="lyfta ons gwepa dojo own" data-says="I cut the cost of storing 30% of Lyfta’s video library by over 90%, and led a storage review of every ONS bucket." aria-pressed="true">S3</button><button type="button" data-used="lyfta dojo own" data-says="It delivers Lyfta’s lessons to schools, and the page you’re reading now." aria-pressed="false">CloudFront</button><button type="button" data-used="ons own" data-says="ONS used it for the largest files. My own project uses it for releases that can be undone." aria-pressed="false">ECS Fargate</button><button type="button" data-used="own" data-says="It packages my container project, so it runs the same way everywhere." aria-pressed="false">Docker</button><button type="button" data-used="own" data-says="It runs the database behind my WordPress project." aria-pressed="false">RDS</button><button type="button" data-used="dojo own" data-says="It points visitors to StreamDojo and to this website." aria-pressed="false">Route 53</button><button type="button" data-used="" data-says="My main gap, and what I’m studying now. I already run containers on ECS Fargate, so I’m building on that." aria-pressed="false">Kubernetes</button></div>
+    <div><h3>Data and analytics</h3><button type="button" data-used="lyfta ons" data-says="It powered Lyfta’s video dashboards, and the daily spending reports at ONS." aria-pressed="false">Athena</button><button type="button" data-used="lyfta" data-says="I built the dashboards that showed Lyfta which videos were watched most." aria-pressed="false">QuickSight</button><button type="button" data-used="lyfta" data-says="I helped connect Lyfta’s AWS data to it, covering video and app usage." aria-pressed="false">BigQuery</button><button type="button" data-used="ons" data-says="ONS used it to run file processing, including retrying the files that failed." aria-pressed="false">Airflow</button><button type="button" data-used="ons" data-says="I built data flows with it that handled about 30,000 files a month." aria-pressed="false">NiFi</button><button type="button" data-used="ons" data-says="It organised the data behind the daily spending reports at ONS." aria-pressed="false">Glue</button><button type="button" data-used="gwepa dojo own" data-says="All of StreamDojo’s functions are written in it." aria-pressed="false">Python</button></div>
+    <div><h3>AI and media</h3><button type="button" data-used="dojo" data-says="It drafts StreamDojo’s questions and marks answers. Then code checks that its evidence is real." aria-pressed="false">Bedrock</button><button type="button" data-used="lyfta dojo" data-says="With Translate, it cut Lyfta’s subtitle work from about four hours to 20 minutes a video." aria-pressed="false">Transcribe</button><button type="button" data-used="lyfta dojo" data-says="It turns StreamDojo’s subtitles into four languages." aria-pressed="false">Translate</button><button type="button" data-used="lyfta dojo" data-says="I led Lyfta’s move to it, so lessons play better on slow school internet." aria-pressed="false">MediaConvert</button></div>
+  </div>
 </section>
 
 <section id="about" aria-labelledby="about-h">
@@ -267,7 +278,7 @@
       <h2 id="about-h">I build for the day something breaks</h2>
       <p>I was a professional music artist before I moved into tech about five years ago. Since then I’ve worked in a start-up, a government department and as a freelancer, across DevOps, security and architecture.</p>
       <p>I define infrastructure as code and release it through automated pipelines with security checks built in. That makes changes repeatable, and easier to undo when something goes wrong.</p>
-      <p>I’ve also taught three AWS re/Start groups. If I can’t explain a design in plain English, I don’t think it’s finished.</p>
+      <p>I’ve also taught three AWS re/Start cohorts. If I can’t explain a design in plain English, I don’t think it’s finished.</p>
       <p class="facts">Based in London. Remote, hybrid or office. English and Spanish.</p>
     </div>
     <div class="map">
@@ -281,7 +292,26 @@
 
 <!-- Personal hobbies: a second small assistant, run by hobbies.js -->
 <section id="hobbies" class="assistant tinted" aria-labelledby="fun-h">
-  <div class="top-of"><h2 id="fun-h">Personal hobbies</h2><p>There’s more to me than AWS. Ask away, and see how each question is checked.</p></div>
+  <div class="stage">
+    <img src="stage.webp" alt="Morithi on stage with a microphone at a dance event" width="1440" height="960" loading="lazy">
+    <div class="acts">
+      <h2 id="fun-h">Personal hobbies</h2>
+      <ul>
+        <li><button type="button" class="act" aria-expanded="false" aria-controls="act-0">Dance</button>
+          <div class="more-on" id="act-0" hidden><p>I teach bachata in the UK and abroad with my dance partner, Paula. I also DJ, and run my own dance company and large events.</p><p class="at-work"><b>At work</b> Teaching beginners is good practice for explaining architecture. If people look lost, I find a clearer way to say it.</p><button type="button" class="try" data-ask="What does he teach?">Ask my assistant about this</button></div></li>
+        <li><button type="button" class="act" aria-expanded="true" aria-controls="act-1">Music</button>
+          <div class="more-on" id="act-1"><p>I was a professional artist before tech. I performed at Glastonbury and the Prague Hip Hop Festival, and had a couple of songs on radio and TV.</p><p class="at-work"><b>At work</b> A live show is like a big launch. You prepare for what could go wrong, because you can’t ask the crowd to wait.</p><button type="button" class="try" data-ask="Did he really perform at Glastonbury?">Ask my assistant about this</button></div></li>
+        <li><button type="button" class="act" aria-expanded="false" aria-controls="act-2">Languages</button>
+          <div class="more-on" id="act-2" hidden><p>I speak English and fluent Spanish, and I’m a little obsessed with languages.</p><p class="at-work"><b>At work</b> I’m used to getting things wrong out loud and trying again. That’s how you learn anything new.</p><button type="button" class="try" data-ask="Say something in Spanish">Ask my assistant about this</button></div></li>
+        <li><button type="button" class="act" aria-expanded="false" aria-controls="act-3">Martial arts</button>
+          <div class="more-on" id="act-3" hidden><p>I train in kickboxing and Thai boxing, and I’ve done a bit of MMA.</p><p class="at-work"><b>At work</b> It teaches you to stay calm under pressure and keep your guard up. Both help in security work.</p><button type="button" class="try" data-ask="Does he do martial arts?">Ask my assistant about this</button></div></li>
+        <li><button type="button" class="act" aria-expanded="false" aria-controls="act-4">Games</button>
+          <div class="more-on" id="act-4" hidden><p>I play chess, and I’ve reached Platinum in League of Legends.</p><p class="at-work"><b>At work</b> Both reward thinking a few moves ahead and knowing what you’re giving up. That’s most of an architect’s job.</p><button type="button" class="try" data-ask="Is he any good at League of Legends?">Ask my assistant about this</button></div></li>
+      </ul>
+    </div>
+    <p class="credit">On stage at Dale Sensual, Montpellier. Photo: Alfil Photography</p>
+  </div>
+  <div class="chat-top"><h3>Ask about life outside work</h3><p>Every question passes five checks before it gets an answer.</p></div>
   <div class="box">
     <div class="left"><div class="talk">
       <div id="me-log" role="log" aria-label="Conversation about hobbies" tabindex="0"></div>
@@ -304,6 +334,7 @@
 <footer><div class="wrap"><p>Morithi Makgoba, London</p><p><a href="https://github.com/morithii">GitHub</a><a href="https://www.linkedin.com/in/morithi">LinkedIn</a><a href="#top">Back to top</a></p></div></footer>
 <script src="script.js"></script>
 <script src="assistant.js"></script>
+<script src="skills.js"></script>
 <script src="hobbies.js"></script>
 <script src="site.js"></script>
 </body>
