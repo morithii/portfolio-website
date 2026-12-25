@@ -256,6 +256,8 @@ header.bar-top.sub .small-btn { display: inline-flex; white-space: nowrap; }
 .costs { display: grid; gap: 18px; margin-bottom: 28px; }
 .costs dt { font-weight: 600; }
 .costs dd { display: grid; grid-template-columns: 1fr 6.5em; gap: 16px; align-items: center; }
+.panel .release-name { font-size: 25px; }
+.costs .w100 { width: 100%; } .costs .w50 { width: 50%; } .costs .w40 { width: 40%; } .costs .w24 { width: 24%; } .costs .w1 { width: 1%; }
 .costs .track { display: block; height: 12px; border-radius: 6px; background: var(--tint); }
 .costs i { display: block; height: 100%; border-radius: 6px; background: var(--link); }
 .costs b { font-weight: 600; text-align: right; white-space: nowrap; }

@@ -158,6 +158,9 @@ jobs:
           grep -qi "^content-security-policy:" headers.txt
           grep -qi "^strict-transport-security:" headers.txt
           grep -qi "^x-content-type-options: nosniff" headers.txt
+          grep -qi "^permissions-policy:" headers.txt
+          grep -qi "^cross-origin-opener-policy: same-origin" headers.txt
+          if grep -qi "unsafe-inline" headers.txt; then echo "The security policy allows inline code"; exit 1; fi
           curl --fail --silent --show-error --output /dev/null "https://$DOMAIN/streamdojo.html"
           curl --fail --silent --show-error --output /dev/null "https://$DOMAIN/morithi-makgoba-cv.pdf"
 
@@ -168,11 +171,15 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       # The baseline scan only looks, it doesn't attack, so it's safe to run against the live site.
       # Report only: by this point the site is already live. The report is attached to the run as "zap-report"
       - uses: zaproxy/action-baseline@7c4deb10e6261301961c86d65d54a516394f9aed # v0.14.0
         with:
           target: https://morithi.cloudclub.io/
+          rules_file_name: .zap/rules.tsv       # alerts that don't apply to this site, each with a reason
           allow_issue_writing: false
           fail_action: false
           artifact_name: zap-report

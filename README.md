@@ -48,7 +48,8 @@ flowchart LR
 | SCA | pip-audit, Dependabot | Known vulnerabilities in the tools. The website itself has no packages | Report, and weekly update requests |
 | DAST | OWASP ZAP | Problems only visible on the live site, such as missing headers | Report |
 
-- **Browser protections:** a content security policy, HSTS and framing protection on every response.
+- **Browser protections:** a content security policy with no inline code or styles, HSTS, framing protection, isolation from other sites, and no access to the camera, microphone or location. The pipeline checks the main ones on the live site after each release.
+- **Accepted alerts are written down.** ZAP alerts that don't apply to a static site are listed in `.zap/rules.tsv`, each with a reason.
 
 ## Repository
 

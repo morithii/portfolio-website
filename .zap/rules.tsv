@@ -1,0 +1,5 @@
+10202	IGNORE	(Forms are handled in the browser and never sent anywhere, and form-action none blocks it)
+10015	IGNORE	(Every page is public, so caching is wanted)
+10049	IGNORE	(Every page is public, so caching is wanted)
+10050	IGNORE	(Shows that the CDN cache is working)
+10027	IGNORE	(The code is public, and its comments hold no secrets)

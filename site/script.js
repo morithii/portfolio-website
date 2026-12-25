@@ -192,7 +192,7 @@
     const to = { blue: `M220 120 ${bend(220, 110, 175)} L110 236`, green: `M220 120 ${bend(220, 330, 175)} L330 236` };
     const box = (id, x, colour, name, n) => `<g class="version" id="${id}">
       <rect x="${x - 88}" y="232" width="176" height="112" rx="20" fill="${colour}"/>
-      <text x="${x}" y="282" style="font-size:25px">${name}</text><text x="${x}" y="312">Version ${n}</text></g>`;
+      <text x="${x}" y="282" class="release-name">${name}</text><text x="${x}" y="312">Version ${n}</text></g>`;
     let live = 'blue';
 
     svg.innerHTML = `
