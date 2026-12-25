@@ -1,0 +1,145 @@
+# The assistant's backend. Runs in London (eu-west-2), separate from the website's own stack.
+#   question -> Lambda -> DynamoDB (spending limits) -> Bedrock Guardrails -> Claude -> checked answer
+# There is no public address yet. The website is connected in the next step.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Portfolio assistant - answers questions about Morithi from approved facts only
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: eu.anthropic.claude-haiku-4-5-20251001-v1:0
+    Description: Bedrock inference profile. Run evaluate.py before changing it, and update the two prices
+  FoundationModel:
+    Type: String
+    Default: anthropic.claude-haiku-4-5-20251001-v1:0
+    Description: The model behind the profile, used to limit permissions
+  PriceIn:
+    Type: String
+    Default: "1.10"
+    Description: US dollars for a million input tokens
+  PriceOut:
+    Type: String
+    Default: "5.50"
+    Description: US dollars for a million output tokens
+  VisitorLimit:
+    Type: Number
+    Default: 100000
+    Description: What one visitor can spend in a day, in millionths of a US dollar (100000 is 10 cents)
+  MonthLimit:
+    Type: Number
+    Default: 10000000
+    Description: What everyone together can spend in a month, in millionths of a US dollar (10000000 is $10). 0 switches it off
+
+Resources:
+  # Counters only. Rows delete themselves, and no question or IP address is ever stored
+  Counters:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_28
+            comment: Short-lived counters. Losing them only resets the limits, so backups add nothing
+          - id: CKV_AWS_119
+            comment: Encrypted with the AWS-owned key. The table holds no personal data, so a paid key isn't justified
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: expires, Enabled: true }
+
+  # Screens every question before the model sees it
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: portfolio-assistant
+      Description: Stops prompt attacks and abuse before they reach the model
+      BlockedInputMessaging: Blocked
+      BlockedOutputsMessaging: Blocked
+      ContentPolicyConfig:
+        FiltersConfig:
+          - { Type: PROMPT_ATTACK, InputStrength: MEDIUM, OutputStrength: NONE }
+          - { Type: HATE, InputStrength: MEDIUM, OutputStrength: MEDIUM }
+          - { Type: INSULTS, InputStrength: MEDIUM, OutputStrength: MEDIUM }
+          - { Type: SEXUAL, InputStrength: MEDIUM, OutputStrength: MEDIUM }
+          - { Type: VIOLENCE, InputStrength: MEDIUM, OutputStrength: MEDIUM }
+
+  GuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_158
+            comment: Logs are encrypted by default, and hold no questions or personal data
+          - id: CKV_AWS_338
+            comment: 30 days is enough to investigate a problem, and keeps less data
+    Properties:
+      LogGroupName: /aws/lambda/portfolio-assistant
+      RetentionInDays: 30
+
+  Ask:
+    Type: AWS::Serverless::Function
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_115
+            comment: The account's concurrency limit is low, so reserving some would starve other projects. DynamoDB caps the spending
+          - id: CKV_AWS_116
+            comment: Called directly, so the caller sees any error. A dead-letter queue only helps background calls
+          - id: CKV_AWS_117
+            comment: It only calls AWS services over HTTPS with IAM. A private network would add cost and protect nothing
+          - id: CKV_AWS_173
+            comment: Settings are limits and names, not secrets
+    Properties:
+      FunctionName: portfolio-assistant
+      Description: Answers one question about Morithi from approved facts
+      CodeUri: src/
+      Handler: app.handler
+      Runtime: python3.13
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 28
+      Tracing: Active
+      LoggingConfig: { LogGroup: !Ref Logs }
+      Environment:
+        Variables:
+          TABLE: !Ref Counters
+          MODEL_ID: !Ref ModelId
+          PRICE_IN: !Ref PriceIn
+          PRICE_OUT: !Ref PriceOut
+          GUARDRAIL: !GetAtt Guardrail.GuardrailId
+          GUARDRAIL_VERSION: !GetAtt GuardrailVersion.Version
+          VISITOR_LIMIT: !Ref VisitorLimit
+          MONTH_LIMIT: !Ref MonthLimit
+          PER_MINUTE: "10"
+      # Only what it needs: one table, one guardrail and one model
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Sid: Counters
+              Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt Counters.Arn
+            - Sid: Guardrail
+              Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !GetAtt Guardrail.GuardrailArn
+            - Sid: Model                 # an EU profile can send the call to any EU region, so the model is allowed in those
+              Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}
+                - !Sub arn:aws:bedrock:eu-*::foundation-model/${FoundationModel}
+
+Outputs:
+  FunctionName:
+    Value: !Ref Ask

@@ -14,7 +14,7 @@ repos:
       - id: detect-private-key
       - id: check-merge-conflict
       - id: check-yaml
-        exclude: ^infra/                   # CloudFormation's short tags aren't plain YAML; cfn-lint checks those
+        exclude: ^(infra/|assistant/template)                  # CloudFormation's short tags aren't plain YAML; cfn-lint checks those
       - id: check-added-large-files
         args: [--maxkb=500]                # keeps the site quick to load
       - id: end-of-file-fixer
@@ -24,7 +24,7 @@ repos:
     rev: v1.64.0
     hooks:
       - id: cfn-lint                       # template mistakes
-        files: ^infra/.*\.yaml$
+        files: ^(infra/.*|assistant/template)\.yaml$
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.33.1

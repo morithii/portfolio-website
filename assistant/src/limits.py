@@ -1,0 +1,85 @@
+"""Keeps the bill down. Every limit is checked before the model is called, because an AWS budget only emails you afterwards.
+
+Money is counted in millionths of a US dollar, in whole numbers, so nothing is lost to rounding.
+The visitor's IP address is never stored. It's mixed with a random value that changes every day, then hashed.
+"""
+from __future__ import annotations
+
+import hashlib
+import random
+import secrets
+import time
+
+DAY = 86400
+
+
+class LimitReached(Exception):
+    """Carries which limit it was: minute, visitor or month."""
+
+
+class Limits:
+    def __init__(self, db, table: str, visitor_limit: int, month_limit: int, per_minute: int):
+        self.db, self.table = db, table
+        self.visitor_limit, self.month_limit, self.per_minute = visitor_limit, month_limit, per_minute
+        self._salt = ("", "")
+
+    def _daily_salt(self, day: str) -> str:
+        if self._salt[0] != day:
+            # Whichever copy of the function gets here first today sets the value, and the rest read it
+            item = self.db.update_item(
+                TableName=self.table, Key={"id": {"S": f"salt#{day}"}},
+                UpdateExpression="SET salt = if_not_exists(salt, :new), expires = :end",
+                ExpressionAttributeValues={":new": {"S": secrets.token_hex(16)}, ":end": {"N": str(int(time.time()) + 2 * DAY)}},
+                ReturnValues="ALL_NEW")
+            self._salt = (day, item["Attributes"]["salt"]["S"])
+        return self._salt[1]
+
+    def keys(self, address: str) -> dict:
+        now = time.gmtime()
+        day = time.strftime("%Y-%m-%d", now)
+        who = hashlib.sha256(f"{self._daily_salt(day)}{address}".encode()).hexdigest()[:24]
+        return {"minute": f"minute#{time.strftime('%Y-%m-%dT%H:%M', now)}#{who}", "visitor": f"visitor#{day}#{who}",
+                "month": f"month#{time.strftime('%Y-%m', now)}"}
+
+    def _add(self, key: str, amount: int, limit: int, keep_days: int) -> dict:
+        return {"Update": {
+            "TableName": self.table, "Key": {"id": {"S": key}},
+            "UpdateExpression": "SET expires = :end ADD used :amount",
+            "ConditionExpression": "attribute_not_exists(used) OR used <= :room",
+            "ExpressionAttributeValues": {":amount": {"N": str(amount)}, ":room": {"N": str(limit - amount)},
+                                          ":end": {"N": str(int(time.time()) + keep_days * DAY)}}}}
+
+    def reserve(self, address: str, most: int) -> dict:
+        """Sets aside the most this question could cost. All three limits pass together, or nothing is written.
+
+        Without this, two questions arriving at the same moment could both see room for one.
+        """
+        keys = self.keys(address)
+        if most > self.visitor_limit or most > self.month_limit:
+            raise LimitReached("month")
+        counters = [self._add(keys["minute"], 1, self.per_minute, 1),
+                    self._add(keys["visitor"], most, self.visitor_limit, 2),
+                    self._add(keys["month"], most, self.month_limit, 62)]
+        for attempt in range(5):
+            try:
+                self.db.transact_write_items(TransactItems=counters)
+                return keys
+            except self.db.exceptions.TransactionCanceledException as error:
+                reasons = [r.get("Code") for r in error.response.get("CancellationReasons", [])]
+                for name, reason in zip(keys, reasons):
+                    if reason == "ConditionalCheckFailed":
+                        raise LimitReached(name) from None
+                # Everyone shares the monthly counter, so two visitors can collide. Wait a moment and try again
+                if "TransactionConflict" not in reasons or attempt == 4:
+                    raise
+                time.sleep(random.uniform(0.02, 0.08) * 2 ** attempt)   # noqa: S311  spreading out retries, not a secret
+
+    def settle(self, keys: dict, reserved: int, cost: int) -> int:
+        """Swaps the amount set aside for the real cost. Returns what this visitor has left today."""
+        spent = 0
+        for name in ("month", "visitor"):
+            item = self.db.update_item(
+                TableName=self.table, Key={"id": {"S": keys[name]}}, UpdateExpression="ADD used :change",
+                ExpressionAttributeValues={":change": {"N": str(cost - reserved)}}, ReturnValues="UPDATED_NEW")
+            spent = int(item["Attributes"]["used"]["N"])
+        return max(0, self.visitor_limit - spent)

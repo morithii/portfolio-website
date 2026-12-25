@@ -1,0 +1,277 @@
+[
+  {
+    "id": "ons-ingest",
+    "source": "ONS",
+    "text": "At the Office for National Statistics he was one of a four-person DevOps team. He led the evaluation of AWS options for moving data ingest off local servers. The move automated over half of the manual work."
+  },
+  {
+    "id": "cost-spike",
+    "source": "Lyfta",
+    "text": "He fixed a mistake in Lyfta’s release pipeline that had caused a jump in CloudFront costs, then set up budget alerts so the next one would be spotted sooner."
+  },
+  {
+    "id": "scaling",
+    "source": "Lyfta",
+    "text": "He prepared Lyfta for Cognita’s Global Be Well Day in September 2022, with up to 4,000 teachers expected across four time zones. He warmed up capacity before each region’s wave, 10% above the highest demand seen before. No throttling was seen."
+  },
+  {
+    "id": "role-gwepa",
+    "source": "GWEPA",
+    "text": "He designed GWEPA’s move to AWS with its founder and now leads the build, starting with a working prototype. It covers self-service media delivery, downloads that unlock after payment, and automatic archiving."
+  },
+  {
+    "id": "terraform",
+    "source": "Skills",
+    "text": "He used Terraform at the Office for National Statistics, and is using it now to build GWEPA’s setup."
+  },
+  {
+    "id": "certs",
+    "source": "Certifications",
+    "text": "He has earned AWS Solutions Architect – Associate and Cloud Practitioner, and is recertifying the Associate."
+  },
+  {
+    "id": "availability",
+    "source": "Availability",
+    "text": "He is available from February 2027. His current freelance work finishes at the end of January."
+  },
+  {
+    "id": "music",
+    "source": "Outside work",
+    "text": "He was a professional music artist before tech. He performed at Glastonbury and the Prague Hip Hop Festival, and had a couple of songs on radio and TV."
+  },
+  {
+    "id": "ons-storage",
+    "source": "ONS",
+    "text": "He led the work on where ONS data should be stored in S3. He used S3 Storage Lens to review every bucket and choose the right storage class, including long-term archiving."
+  },
+  {
+    "id": "initiative",
+    "source": "Lyfta",
+    "text": "One of his first ideas at Lyfta, without being asked, was to replace Elastic Transcoder with MediaConvert, so video would adapt to slow school internet."
+  },
+  {
+    "id": "location",
+    "source": "Quick facts",
+    "text": "He is based in London."
+  },
+  {
+    "id": "role-wanted",
+    "source": "Quick facts",
+    "text": "He is looking for a full-time Solutions Architect role in London."
+  },
+  {
+    "id": "working-style",
+    "source": "Quick facts",
+    "text": "He is open to remote, hybrid or office work."
+  },
+  {
+    "id": "right-to-work",
+    "source": "Quick facts",
+    "text": "He has the right to work in the UK and doesn’t need sponsorship. He is a British citizen."
+  },
+  {
+    "id": "clearance",
+    "source": "Quick facts",
+    "text": "He is eligible for SC clearance and has held it before, but doesn’t hold it now. He has an enhanced DBS check."
+  },
+  {
+    "id": "experience-length",
+    "source": "Quick facts",
+    "text": "He has worked in cloud engineering and DevSecOps for five years, since 2021."
+  },
+  {
+    "id": "contact",
+    "source": "Contact",
+    "text": "The best ways to reach him are LinkedIn, or the email and phone number on his CV."
+  },
+  {
+    "id": "languages",
+    "source": "Quick facts",
+    "text": "He speaks English and fluent Spanish."
+  },
+  {
+    "id": "role-lyfta-sa",
+    "source": "Lyfta",
+    "text": "He has been Lyfta’s part-time freelance Solutions Architect since September 2022. Lyfta is an education platform."
+  },
+  {
+    "id": "role-lyfta-devops",
+    "source": "Lyfta",
+    "text": "He was a DevOps Engineer at Lyfta from September 2021 to March 2022."
+  },
+  {
+    "id": "graviton",
+    "source": "Lyfta",
+    "text": "He moved Lyfta’s Lambda functions to Graviton, which cut their cost by 20% and made them 19% faster."
+  },
+  {
+    "id": "archive",
+    "source": "Lyfta",
+    "text": "He moved about 30% of Lyfta’s video library to Glacier Deep Archive, which cut the cost of storing those videos by over 90%. Getting one back takes hours, not seconds, which is fine for videos nobody is watching."
+  },
+  {
+    "id": "subtitles",
+    "source": "Lyfta",
+    "text": "He automated subtitles and translation with Amazon Transcribe and Translate. A 15-minute video went from about four hours of work to 20 minutes."
+  },
+  {
+    "id": "video",
+    "source": "Lyfta",
+    "text": "He led the move from Elastic Transcoder to MediaConvert, so video adapts to slow connections. Teachers complained less about playback."
+  },
+  {
+    "id": "access-security",
+    "source": "Lyfta",
+    "text": "He secured the root account and moved all six engineers to their own sign-ins with MFA and only the access they need. Senior leaders backed the plan."
+  },
+  {
+    "id": "analytics",
+    "source": "Lyfta",
+    "text": "He built video usage dashboards from CloudFront logs with Athena and QuickSight, and helped connect AWS to Google BigQuery."
+  },
+  {
+    "id": "lyfta-cicd",
+    "source": "Lyfta",
+    "text": "He set up Lyfta’s automated release pipeline with GitHub Actions."
+  },
+  {
+    "id": "incident",
+    "source": "Client work",
+    "text": "In 2024, bots flooded a client’s site with fake sign-ups. He set out the options and recommended AWS WAF, with reCAPTCHA as a cheaper choice. The client chose reCAPTCHA, and it solved the problem."
+  },
+  {
+    "id": "role-ons",
+    "source": "ONS",
+    "text": "He was a DevSecOps Engineer at the Office for National Statistics from April 2022 to January 2024."
+  },
+  {
+    "id": "ons-files",
+    "source": "ONS",
+    "text": "He built data flows with Apache NiFi that handled about 30,000 files a month."
+  },
+  {
+    "id": "ons-cost",
+    "source": "ONS",
+    "text": "He built daily reporting that showed what every AWS account was spending, matched to its team."
+  },
+  {
+    "id": "role-caretilt",
+    "source": "Caretilt",
+    "text": "He has worked with Caretilt, a UK social care platform, since June 2024. He runs its deployments and automated security checks."
+  },
+  {
+    "id": "caretilt-upgrade",
+    "source": "Caretilt",
+    "text": "He won the Caretilt CEO’s approval for a major upgrade by comparing the options on cost and disruption."
+  },
+  {
+    "id": "teaching",
+    "source": "Leadership",
+    "text": "He taught three 16-week AWS re/Start cohorts between October 2024 and December 2025. All but one learner graduated."
+  },
+  {
+    "id": "gwepa-volunteer",
+    "source": "Leadership",
+    "text": "In 2022 he led eight AWS re/Start graduates on a volunteer project for GWEPA."
+  },
+  {
+    "id": "community",
+    "source": "Leadership",
+    "text": "He founded a cloud careers community of around 600 members on LinkedIn called AWS re/Start Club, and mentors career changers."
+  },
+  {
+    "id": "leadership",
+    "source": "Leadership",
+    "text": "He runs his own dance company and leads the people behind large events."
+  },
+  {
+    "id": "role-cube19",
+    "source": "Earlier work",
+    "text": "At cube19, now Bullhorn Analytics, he cut client onboarding from one or two months to about a week in 2021."
+  },
+  {
+    "id": "education",
+    "source": "Training",
+    "text": "He completed AWS re/Start in 2021 and Le Wagon’s Web Development Bootcamp in 2024."
+  },
+  {
+    "id": "weakness",
+    "source": "Skills",
+    "text": "Kubernetes is his main gap. He has run containers on ECS Fargate, at the Office for National Statistics and in his own projects, and is now studying Kubernetes."
+  },
+  {
+    "id": "cicd",
+    "source": "Skills",
+    "text": "He uses GitHub Actions with temporary AWS credentials, so no keys are stored."
+  },
+  {
+    "id": "proj-streamdojo",
+    "source": "StreamDojo",
+    "text": "StreamDojo is his personal project: an AI teaching assistant for video courses, built on Amazon Bedrock. It adds subtitles, drafts questions and marks answers."
+  },
+  {
+    "id": "streamdojo-ai",
+    "source": "StreamDojo",
+    "text": "StreamDojo’s AI must quote the learner’s own words as evidence, and code checks that each quote is real."
+  },
+  {
+    "id": "streamdojo-security",
+    "source": "StreamDojo",
+    "text": "StreamDojo keeps model answers in a separate table that learner-facing functions have no permission to read."
+  },
+  {
+    "id": "streamdojo-cost",
+    "source": "StreamDojo",
+    "text": "Processing a ten-minute lesson in StreamDojo costs about $2, an estimate from AWS list prices."
+  },
+  {
+    "id": "tradeoff-streamdojo",
+    "source": "StreamDojo",
+    "text": "StreamDojo’s live classes check for updates every 2.5 seconds instead of using WebSockets. It’s simpler, and fast enough for 10 to 20 learners."
+  },
+  {
+    "id": "challenge",
+    "source": "StreamDojo",
+    "text": "StreamDojo’s alarms couldn’t send alerts, because CloudWatch can’t publish to a topic encrypted with the default AWS key. He moved it to a key he manages, and the alerts arrived."
+  },
+  {
+    "id": "proj-orders",
+    "source": "Projects",
+    "text": "Personal project: an order system built with SQS, Lambda and EventBridge, so orders aren’t lost when something fails."
+  },
+  {
+    "id": "proj-containers",
+    "source": "Projects",
+    "text": "Personal project: containers on ECS Fargate, with releases that can switch back to the previous version."
+  },
+  {
+    "id": "proj-serverless",
+    "source": "Projects",
+    "text": "Personal project: a serverless API copied from London to Ireland."
+  },
+  {
+    "id": "proj-threetier",
+    "source": "Projects",
+    "text": "Personal project: WordPress across two zones that replaces failed servers automatically."
+  },
+  {
+    "id": "proj-shop",
+    "source": "Projects",
+    "text": "Personal project: a static shop delivered worldwide with S3 and CloudFront."
+  },
+  {
+    "id": "proj-portfolio",
+    "source": "Projects",
+    "text": "This website runs on S3 and CloudFront. Its pipeline checks for leaked secrets, unsafe code and risky AWS settings before each release, then scans the live site."
+  },
+  {
+    "id": "dance",
+    "source": "Outside work",
+    "text": "He is an international bachata instructor, and also DJs and organises events."
+  },
+  {
+    "id": "hobbies",
+    "source": "Outside work",
+    "text": "He trains in kickboxing, Thai boxing and a bit of MMA. He plays chess and League of Legends, where he reached Platinum."
+  }
+]

@@ -175,7 +175,7 @@ textarea{width:100%;min-height:190px;padding:14px 16px;border:1.5px solid var(--
 /* once it has started */
 .box.started{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:40px;max-width:none;align-items:start}
 .started .route{display:block;border-radius:16px}
-.started :is(#ai-log,#me-log){display:flex;flex:none;height:clamp(380px,56vh,560px);gap:20px;padding:4px 14px 4px 0;position:relative}
+.started :is(#ai-log,#me-log){display:flex;flex:none;height:auto;min-height:190px;max-height:clamp(340px,50vh,560px);gap:20px;padding:4px 14px 4px 0;position:relative}
 .started .chips{justify-content:start}
 .stay{position:static;padding:22px 24px;gap:14px}
 :is(#ai-log,#me-log) div{padding:0;border-radius:0}
@@ -190,7 +190,7 @@ textarea{width:100%;min-height:190px;padding:14px 16px;border:1.5px solid var(--
 .result .acts button{display:inline-block;margin:0;background:none;border:1px solid var(--rule);color:var(--ink)}
 /* the switches only matter when you attack it */
 .box:not(.lab) :is(.switch,#ai-all,#ai-score){display:none}
-#me-box.started #me-log{height:320px}
+#me-box.started #me-log{max-height:340px}
 .route .name{font-size:16px}
 .route .purse{margin-top:4px;padding-top:16px;border-top:1px solid #ffffff2e;color:#b7c6dc}
 .route .purse b{color:#fff}
@@ -200,7 +200,7 @@ textarea{width:100%;min-height:190px;padding:14px 16px;border:1.5px solid var(--
 .small{max-width:800px;margin-inline:auto;text-align:center}
 @media(max-width:860px){
 .box.started{grid-template-columns:minmax(0,1fr);gap:20px}
-.started :is(#ai-log,#me-log){height:min(56vh,460px);padding-right:0}
+.started :is(#ai-log,#me-log){max-height:min(56vh,460px);padding-right:0}
 }
 @media(max-width:560px){
 .cards{gap:10px}.cards button{padding:14px}.cards b{font-size:16px}.cards span{display:none}

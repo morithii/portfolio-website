@@ -42,7 +42,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | Secrets | Gitleaks | Keys and passwords in every new commit | Stops the deployment |
 | Private details | A small script of mine | Phone numbers and email addresses anywhere except my CV | Stops the deployment |
-| SAST | CodeQL | Unsafe JavaScript and unsafe workflow code | High or critical stops the deployment |
+| SAST | CodeQL | Unsafe JavaScript, Python and workflow code | High or critical stops the deployment |
 | Infrastructure | cfn-lint, Checkov | Template mistakes and risky AWS settings | Stops the deployment |
 | Pipeline | zizmor | Weaknesses in the GitHub Actions workflow | Stops the deployment |
 | SCA | pip-audit, Dependabot | Known vulnerabilities in the tools. The website itself has no packages | Report, and weekly update requests |
@@ -58,6 +58,7 @@ flowchart LR
 | `site/` | The website. `photo.jpg` is the portrait, and `morithi-makgoba-cv.pdf` is the public CV. `streamdojo.html` is the case study |
 | `infra/bootstrap.yaml` | DNS zone and deployment roles, deployed once by hand |
 | `infra/website.yaml` | Certificate, bucket, CloudFront, DNS records and dashboard |
+| `assistant/` | The real AI assistant, being built on Amazon Bedrock. See its own README |
 | `scripts/` | The private details check and the CodeQL gate |
 | `.github/workflows/deploy.yml` | Scan, deploy, then check the live site |
 

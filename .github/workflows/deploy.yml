@@ -1,7 +1,7 @@
 # DevSecOps pipeline
 #
 #   scan  (secrets, private details, template, pipeline and package checks) ─┐
-#   sast  (CodeQL reads the JavaScript and this workflow) ───────────────────┴─> deploy ─> dast (OWASP ZAP)
+#   sast  (CodeQL reads the JavaScript, the Python and this workflow) ───────┴─> deploy ─> dast (OWASP ZAP)
 #
 # Every push and pull request is scanned. Only a push to main is deployed, and only if both scan jobs pass.
 # Every action is pinned to a full commit, so a moved tag can't change what runs. Dependabot proposes updates.
@@ -52,7 +52,11 @@ jobs:
         env:
           SKIP: gitleaks
       - name: Infrastructure, risky AWS settings (Checkov)
-        run: checkov --directory infra --framework cloudformation --compact --quiet
+        run: |   # one run for each folder, because a second --directory in the same command is ignored
+          checkov --directory infra --framework cloudformation --compact --quiet
+          checkov --directory assistant --framework cloudformation --compact --quiet
+      - name: Test the assistant's safety checks
+        run: python -m unittest discover assistant/tests
       - name: Check the JavaScript parses
         run: for f in site/*.js; do node --check "$f"; done
       # The website itself has no packages. These are the scanners' own dependencies, which never reach visitors,
@@ -78,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [javascript-typescript, actions]
+        language: [javascript-typescript, python, actions]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
