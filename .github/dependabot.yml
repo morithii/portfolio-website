@@ -1,0 +1,22 @@
+# Weekly pull requests that keep the scanners and the pinned GitHub Actions up to date.
+# The 7-day wait gives the community time to spot a bad release first.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      scanners:
+        patterns: ["*"]

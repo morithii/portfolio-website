@@ -1,0 +1,178 @@
+# DevSecOps pipeline
+#
+#   scan  (secrets, private details, template, pipeline and package checks) ─┐
+#   sast  (CodeQL reads the JavaScript and this workflow) ───────────────────┴─> deploy ─> dast (OWASP ZAP)
+#
+# Every push and pull request is scanned. Only a push to main is deployed, and only if both scan jobs pass.
+# Every action is pinned to a full commit, so a moved tag can't change what runs. Dependabot proposes updates.
+name: Scan and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-website-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOMAIN: morithi.cloudclub.io
+  STACK: portfolio-website
+
+jobs:
+  scan:
+    name: Security and quality checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0                  # Gitleaks needs the history to compare commits
+          persist-credentials: false      # don't leave GitHub's token on disk for later steps
+      - name: Secrets, every new commit (Gitleaks)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Install the scanners
+        run: pip install --quiet -r requirements-security.txt
+      # The same list as on a laptop. Gitleaks is skipped here because it has already run above
+      - name: Private details, templates and the pipeline itself (pre-commit)
+        run: pre-commit run --all-files --show-diff-on-failure
+        env:
+          SKIP: gitleaks
+      - name: Infrastructure, risky AWS settings (Checkov)
+        run: checkov --directory infra --framework cloudformation --compact --quiet
+      - name: Check the JavaScript parses
+        run: for f in site/*.js; do node --check "$f"; done
+      # The website itself has no packages. These are the scanners' own dependencies, which never reach visitors,
+      # so a finding is reported without blocking a deployment. Some can't be fixed yet: Checkov needs an older
+      # "packaging", which holds back virtualenv
+      - name: Packages with known vulnerabilities (SCA, report only)
+        continue-on-error: true
+        run: pip-audit -r requirements-security.txt
+      - name: List every component (SBOM)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: spdx-json
+          artifact-name: portfolio-sbom.spdx.json
+          upload-release-assets: false
+
+  sast:
+    name: Code scanning (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write              # lets CodeQL show results in the repository's Security tab
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
+          output: codeql-results
+      - name: Stop if anything is rated high or critical
+        run: python3 scripts/check_codeql_results.py codeql-results
+
+  deploy:
+    name: Deploy
+    needs: [scan, sast]                   # nothing reaches AWS unless every check has passed
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write                     # lets the job ask GitHub for an OIDC token
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Get temporary AWS credentials
+        uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Create or update the infrastructure
+        env:                              # passed as variables, so a value can never run as a command
+          CFN_ROLE_ARN: ${{ vars.AWS_CFN_ROLE_ARN }}
+          HOSTED_ZONE_ID: ${{ vars.HOSTED_ZONE_ID }}
+        run: |
+          aws cloudformation deploy \
+            --stack-name "$STACK" \
+            --template-file infra/website.yaml \
+            --role-arn "$CFN_ROLE_ARN" \
+            --parameter-overrides DomainName="$DOMAIN" HostedZoneId="$HOSTED_ZONE_ID" \
+            --no-fail-on-empty-changeset
+
+      # The stack says where the files go, so no bucket name is typed by hand
+      - name: Read the bucket and distribution from the stack
+        run: |
+          output() {
+            aws cloudformation describe-stacks --stack-name "$STACK" \
+              --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text
+          }
+          echo "BUCKET=$(output BucketName)" >> "$GITHUB_ENV"
+          echo "DISTRIBUTION=$(output DistributionId)" >> "$GITHUB_ENV"
+
+      # The whole folder is uploaded, so a new file can't be forgotten
+      - name: Upload the website
+        run: |
+          aws s3 sync site "s3://$BUCKET" --delete --cache-control "public,max-age=0,must-revalidate"
+          aws s3 cp site/instrument-sans.woff2 "s3://$BUCKET/" \
+            --content-type font/woff2 --cache-control "public,max-age=31536000,immutable"
+          # Set the type by hand, because not every version of the AWS CLI recognises .webp
+          aws s3 cp site "s3://$BUCKET/" --recursive --exclude "*" --include "*.webp" \
+            --content-type image/webp --cache-control "public,max-age=0,must-revalidate"
+
+      - name: Clear the CloudFront cache
+        run: |
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*" \
+            --query Invalidation.Id --output text
+
+      # A green tick should mean the site works, not only that files were copied
+      - name: Check the live site
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-delay 15 --retry-all-errors \
+            --dump-header headers.txt --output page.html "https://$DOMAIN/"
+          grep -q "Morithi Makgoba" page.html
+          grep -qi "^content-security-policy:" headers.txt
+          grep -qi "^strict-transport-security:" headers.txt
+          grep -qi "^x-content-type-options: nosniff" headers.txt
+          curl --fail --silent --show-error --output /dev/null "https://$DOMAIN/streamdojo.html"
+          curl --fail --silent --show-error --output /dev/null "https://$DOMAIN/morithi-makgoba-cv.pdf"
+
+  dast:
+    name: Scan the live site (OWASP ZAP)
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # The baseline scan only looks, it doesn't attack, so it's safe to run against the live site.
+      # Report only: by this point the site is already live. The report is attached to the run as "zap-report"
+      - uses: zaproxy/action-baseline@7c4deb10e6261301961c86d65d54a516394f9aed # v0.14.0
+        with:
+          target: https://morithi.cloudclub.io/
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-report

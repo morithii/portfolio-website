@@ -1,0 +1,42 @@
+# Checks that run on your own computer before every commit, so a mistake never leaves the laptop.
+# Set up once:   brew install pre-commit && pre-commit install
+# Run by hand:   pre-commit run --all-files
+# The pipeline runs the same list again, because a local hook can be skipped.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks                       # passwords, keys and tokens
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-yaml
+        exclude: ^infra/                   # CloudFormation's short tags aren't plain YAML; cfn-lint checks those
+      - id: check-added-large-files
+        args: [--maxkb=500]                # keeps the site quick to load
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: https://github.com/aws-cloudformation/cfn-lint
+    rev: v1.64.0
+    hooks:
+      - id: cfn-lint                       # template mistakes
+        files: ^infra/.*\.yaml$
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor                         # weaknesses in the pipeline itself
+        args: [--offline]
+
+  - repo: local
+    hooks:
+      - id: private-details
+        name: No phone numbers or email addresses in public files
+        entry: python scripts/check_private_details.py
+        language: python
+        additional_dependencies: [pypdf==6.21.4]
+        files: \.(html|js|css|md|svg|pdf|ya?ml|txt)$

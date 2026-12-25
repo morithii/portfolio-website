@@ -1,0 +1,67 @@
+# Portfolio website on AWS
+
+My personal site, [morithi.cloudclub.io](https://morithi.cloudclub.io): plain HTML, CSS and JavaScript, served worldwide from a private S3 bucket and deployed by GitHub Actions without stored AWS keys.
+
+## The problem
+
+A hiring manager may give a portfolio a minute or less. The site has to load quickly anywhere, show how I think about architecture rather than only describe it, and cost very little to run. It also has to be safe to update often, because it changes as my work does.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  V[Visitor] -->|HTTPS| C[CloudFront]
+  D[Route 53] -.->|finds the site| V
+  A[ACM certificate] -.-> C
+  C -->|Origin Access Control| S[(Private S3 bucket)]
+  C --> M[CloudWatch dashboard]
+  G[Push to main] --> P[GitHub Actions: scan, deploy, check]
+  P -->|temporary credentials through OIDC| F[CloudFormation]
+  P -->|upload| S
+```
+
+## Design decisions
+
+| Decision | Why | Trade-off |
+| --- | --- | --- |
+| Private bucket behind CloudFront | S3 is never public, and every visit uses HTTPS | Slightly more setup than S3 website hosting |
+| One stack in us-east-1 | CloudFront only accepts certificates from there, so one region avoids passing values between two stacks | Files are stored in the US, which is fine for public content cached near visitors |
+| No WAF | There are no forms, API or database to attack | To be reviewed when a contact form is added |
+| No second-region copy | Git holds everything, and the pipeline can rebuild the site from it | Slower recovery than a standby copy, acceptable for a portfolio |
+| No framework or build step | Fewer dependencies to patch, and a small page | Repeated markup is edited by hand |
+| Subdomain in its own DNS zone | This account controls only its own address, not the whole domain | One extra hosted zone to pay for |
+
+## Security
+
+- **No stored keys.** GitHub Actions gets temporary credentials, and AWS trusts only this repository's `main` branch, matched by GitHub's permanent repository ID.
+- **The pipeline can't widen its own access.** The role that creates resources has no IAM permissions.
+- **Checks start on the laptop.** Pre-commit hooks look for secrets, private details, template mistakes and pipeline weaknesses before a commit is made. The pipeline runs them again, because a local hook can be skipped.
+- **Nothing deploys unless every check passes,** apart from the package audit and the live scan, which report only:
+
+| Check | Tool | What it looks for | If it finds something |
+| --- | --- | --- | --- |
+| Secrets | Gitleaks | Keys and passwords in every new commit | Stops the deployment |
+| Private details | A small script of mine | Phone numbers and email addresses, including inside PDFs | Stops the deployment |
+| SAST | CodeQL | Unsafe JavaScript and unsafe workflow code | High or critical stops the deployment |
+| Infrastructure | cfn-lint, Checkov | Template mistakes and risky AWS settings | Stops the deployment |
+| Pipeline | zizmor | Weaknesses in the GitHub Actions workflow | Stops the deployment |
+| SCA | pip-audit, Dependabot | Known vulnerabilities in the tools. The website itself has no packages | Report, and weekly update requests |
+| DAST | OWASP ZAP | Problems only visible on the live site, such as missing headers | Report |
+
+- **Browser protections:** a content security policy, HSTS and framing protection on every response.
+
+## Repository
+
+| Path | What it holds |
+| --- | --- |
+| `site/` | The website. `photo.jpg` is the portrait, and `morithi-makgoba-cv.pdf` is the public CV. `streamdojo.html` is the case study |
+| `infra/bootstrap.yaml` | DNS zone and deployment roles, deployed once by hand |
+| `infra/website.yaml` | Certificate, bucket, CloudFront, DNS records and dashboard |
+| `scripts/` | The private details check and the CodeQL gate |
+| `.github/workflows/deploy.yml` | Scan, deploy, then check the live site |
+
+Before your first commit: `brew install pre-commit && pre-commit install`
+
+## Remove it
+
+Delete the `portfolio-website` stack in us-east-1, then empty and delete the bucket, which is kept on purpose. Delete the `portfolio-bootstrap` stack last, then its hosted zone, which is also kept.

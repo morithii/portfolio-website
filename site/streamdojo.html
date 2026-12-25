@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamDojo case study, Morithi Makgoba</title>
+<meta name="description" content="How I designed an AI teaching assistant on AWS: the problem, what I chose, what I turned down, what went wrong and what it costs.">
+<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg hidden><symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/></symbol></svg>
+<a class="skip" href="#story">Skip to content</a>
+<header class="bar-top sub"><div class="wrap">
+  <a class="brand" href="./"><b>Morithi Makgoba</b><span>AWS Solutions Architect</span></a>
+  <button class="icon" id="theme" type="button" aria-label="Switch between light and dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  <a class="btn small-btn" href="./#projects">All projects</a>
+</div></header>
+<main id="story" class="case">
+<section class="open">
+  <p class="soft">Case study</p>
+  <h1>StreamDojo: AI marking you can check</h1>
+  <p class="lead">An AI teaching assistant for video courses. This is how I designed it on AWS, what I turned down, what went wrong and what I’d do next.</p>
+  <dl class="creds">
+    <div><dt>What it is</dt><dd>A personal project and working prototype. The code is public.</dd></div>
+    <div><dt>Built with</dt><dd>Lambda, Step Functions, DynamoDB, Bedrock and AWS SAM, in London.</dd></div>
+    <div><dt>Cost to run</dt><dd>About $2 to process a ten-minute lesson, and a few dollars a month when nobody uses it.</dd></div>
+  </dl>
+</section>
+
+<section class="tinted">
+  <div class="side-by">
+    <div class="stick"><h2>The problem</h2></div>
+    <div class="prose">
+      <p>Instructors spend hours writing quizzes and marking answers. That’s time they could spend finding out who is struggling.</p>
+      <p>Learners have the opposite problem. Watching a lesson feels like learning, but most of it fades within days unless they have to recall it.</p>
+      <p>AI can write the questions and mark the answers. The hard part is that it can also be wrong with complete confidence, and a wrong mark costs a teacher’s trust. So I set four rules before choosing any services:</p>
+      <ul>
+        <li>Every mark can be checked by a person.</li>
+        <li>Learners can never reach the model answers.</li>
+        <li>It costs almost nothing when nobody is using it.</li>
+        <li>There are no servers to look after.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="top-of"><h2>How it works</h2><p>One address for everything, and one workflow for each uploaded video.</p></div>
+  <div class="diagram" tabindex="0"><img src="diagram-streamdojo.webp" width="1500" height="879" alt="Architecture diagram: visitors sign in with Cognito and use the site through CloudFront, API Gateway and Lambda, while uploads run through EventBridge, Step Functions, MediaConvert, Transcribe, Translate and Bedrock"></div>
+  <ol class="steps">
+    <li><h3>Upload</h3><p>The video goes straight from the browser to private storage, so large files never pass through my code.</p></li>
+    <li><h3>Prepare</h3><p>A workflow checks the video is safe, converts it for streaming, and adds and translates subtitles.</p></li>
+    <li><h3>Draft</h3><p>The AI drafts questions and a lesson plan. Nothing is published until the instructor approves it.</p></li>
+    <li><h3>Practise</h3><p>Learners answer from memory. Each idea comes back days later, just as it starts to fade.</p></li>
+  </ol>
+</section>
+
+<section class="tinted">
+  <div class="top-of"><h2>What I chose, and what I turned down</h2><p>Every option had something going for it.</p></div>
+  <div class="choices-made">
+    <article><h3>How do I trust the AI’s marking?</h3><div><h4>I chose</h4><p>Code checks the AI. For every point it credits, the model must quote the learner’s own words. If the quote isn’t really in the answer, the mark becomes “uncertain” and a person looks at it.</p></div><div><h4>I turned down</h4><p>Trusting the model’s verdict, or only improving the prompt. A model can confidently quote words nobody wrote.</p></div></article>
+    <article><h3>How do I keep the answers secret?</h3><div><h4>I chose</h4><p>Model answers live in their own database table. The functions learners use have no permission to read it, so even a bug in my code can’t leak one.</p></div><div><h4>I turned down</h4><p>One table for everything. AWS permissions couldn’t have protected only the answers, so it would all have rested on my code being perfect.</p></div></article>
+    <article><h3>Servers or serverless?</h3><div><h4>I chose</h4><p>Serverless. Lessons arrive in bursts, and it costs almost nothing when nobody is learning.</p></div><div><h4>I turned down</h4><p>Containers that run all day. I’d have paid for them around the clock for work that comes and goes.</p></div></article>
+    <article><h3>How do I run a long video job?</h3><div><h4>I chose</h4><p>Step Functions. Every stage can be seen, timed and retried, and the slow parts run side by side.</p></div><div><h4>I turned down</h4><p>Functions that call each other. It’s simpler to start, but hard to see what failed or to pick up from the middle.</p></div></article>
+    <article><h3>How do live classes update?</h3><div><h4>I chose</h4><p>Each screen asks for news every 2.5 seconds. For 10 to 20 learners that feels instant and reuses code I already had.</p></div><div><h4>I turned down</h4><p>WebSockets. They’re the right next step for a large audience, but they add moving parts a small class doesn’t need.</p></div></article>
+    <article><h3>Which AI model?</h3><div><h4>I chose</h4><p>Claude Haiku 4.5 on Amazon Bedrock. It’s quick, marks an answer for well under a cent, and requests stay in the EU.</p></div><div><h4>I turned down</h4><p>A larger model. It would be slower, and several times the price for each answer.</p></div></article>
+  </div>
+</section>
+
+<section>
+  <div class="top-of"><h2>What went wrong</h2><p>Three problems, and how I fixed them.</p></div>
+  <ul class="pillars">
+    <li><h3>The alarms couldn’t raise the alarm</h3><p>CloudWatch wasn’t allowed to send messages through a topic encrypted with the default AWS key. I switched to a key I manage. It taught me to test that an alert arrives, not only that it exists.</p></li>
+    <li><h3>Practice made progress look better than it was</h3><p>Pressing “Try again” counted towards a learner’s progress. Now only the first counted attempt does, so instructors can trust what they see.</p></li>
+    <li><h3>The subtitles “corrected” the wrong language</h3><p>A film in Galician was transcribed as Spanish, then a check turned good Galician into Spanish. Instructors can now choose the spoken language, and the check never converts one language into another.</p></li>
+  </ul>
+</section>
+
+<section class="tinted">
+  <div class="side-by">
+    <div class="stick"><h2>What it costs</h2><p>To process one ten-minute lesson. Estimates from AWS list prices, in US dollars.</p></div>
+    <div>
+      <dl class="costs">
+        <div><dt>Safety check on the video</dt><dd><span class="track"><i style="width:100%"></i></span><b>$1.00</b></dd></div>
+        <div><dt>Translation into four languages</dt><dd><span class="track"><i style="width:50%"></i></span><b>$0.50</b></dd></div>
+        <div><dt>Converting the video</dt><dd><span class="track"><i style="width:40%"></i></span><b>$0.40</b></dd></div>
+        <div><dt>Subtitles</dt><dd><span class="track"><i style="width:24%"></i></span><b>$0.24</b></dd></div>
+        <div><dt>Drafting the questions</dt><dd><span class="track"><i style="width:1%"></i></span><b>under $0.01</b></dd></div>
+      </dl>
+      <p class="soft">The AI is the cheapest part. The safety check is nearly half the bill, so making it optional for trusted instructors is the first thing I’d change if costs grew.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div class="words"><h2>Security from the start</h2>
+      <p>Every push is scanned for leaked secrets, unsafe code, vulnerable packages and risky settings. A serious finding stops the release.</p>
+      <p>GitHub deploys with temporary access, so there are no AWS keys to steal. Videos and answers sit in private storage, and visitors only reach them through one HTTPS address.</p>
+      <p>Alarms email me when something fails, and a budget alert emails me before costs run away.</p></div>
+    <div class="words"><h2>What I’d do next</h2><ul class="next"><li>Protect the video links themselves. Signing in protects the app today, but not a copied video link.</li><li>Give each school its own separate space. For now, one deployment serves one team.</li><li>Practise recovery in a second region. It’s designed, but not built or tested yet.</li><li>Score the AI’s lesson drafts against real teachers’ plans, so I can prove how good they are.</li></ul></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div><h2>Want to talk it through?</h2><p>I’m happy to defend any of these decisions, or hear a better one.</p></div>
+  <p class="actions"><a class="btn white" href="https://www.linkedin.com/in/morithi">Message me on LinkedIn</a><a class="btn line" href="https://github.com/morithii/streamdojo">Read the code</a><a class="btn line" href="./#assistant">Ask my AI assistant</a></p>
+</section>
+</main>
+<footer><div class="wrap"><p>Morithi Makgoba, London</p><p><a href="./">Home</a><a href="https://github.com/morithii">GitHub</a><a href="https://www.linkedin.com/in/morithi">LinkedIn</a></p></div></footer>
+<script src="theme.js"></script>
+</body>
+</html>

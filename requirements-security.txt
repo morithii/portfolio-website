@@ -1,0 +1,6 @@
+# Security scanners used by the pipeline. They never ship to AWS or to visitors: the website has no packages at all.
+# Versions are pinned so results don't change underneath us, and Dependabot proposes updates.
+cfn-lint==1.64.0       # CloudFormation mistakes
+checkov==3.4.17        # risky AWS settings
+pip-audit==2.10.1      # known vulnerabilities in the tools listed here (SCA)
+pre-commit==4.7.0      # runs the same checks here as on a laptop

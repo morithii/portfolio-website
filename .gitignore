@@ -1,0 +1,6 @@
+.DS_Store
+.vscode/
+*.pem
+.env
+headers.txt
+page.html

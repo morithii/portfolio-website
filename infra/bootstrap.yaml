@@ -1,0 +1,174 @@
+# =============================================================================
+# Bootstrap: deployed ONCE, by hand, before the pipeline can run.
+# Creates:
+#   1. HostedZone      - DNS zone for the site's subdomain
+#   2. DeployRole      - what GitHub Actions becomes when it deploys (no stored keys)
+#   3. ExecutionRole   - what CloudFormation uses to create the website resources
+# =============================================================================
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Portfolio website - DNS zone and keyless GitHub Actions deployment roles
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: morithi.cloudclub.io
+    Description: The subdomain the website will live on
+  SubjectPrefix:
+    Type: String
+    Description: >-
+      The sub_claim_prefix GitHub reports for this repository. Get it with
+      gh api repos/OWNER/REPO/actions/oidc/customization/sub
+    AllowedPattern: ^repo:.+/.+$
+  CreateOIDCProvider:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: Only "true" if this AWS account has never been connected to GitHub Actions
+
+Conditions:
+  ShouldCreateProvider: !Equals [!Ref CreateOIDCProvider, "true"]
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # 1. DNS zone. The account that owns cloudclub.io points to this zone with an
+  #    NS record, so this account controls only its own subdomain.
+  # ---------------------------------------------------------------------------
+  HostedZone:
+    Type: AWS::Route53::HostedZone
+    DeletionPolicy: Retain          # a new zone would get new name servers and break the link
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: !Ref DomainName
+
+  GitHubOIDCProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  # ---------------------------------------------------------------------------
+  # 2. Role for GitHub Actions: may update this one stack, upload website files
+  #    and clear the cache. Nothing else.
+  # ---------------------------------------------------------------------------
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: portfolio-website-deploy
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                # Exact match: only this repository, only its main branch
+                token.actions.githubusercontent.com:sub: !Sub ${SubjectPrefix}:ref:refs/heads/main
+      Policies:
+        - PolicyName: deploy-website
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: UpdateWebsiteStack
+                Effect: Allow
+                Action:
+                  - cloudformation:CreateChangeSet
+                  - cloudformation:DescribeChangeSet
+                  - cloudformation:ExecuteChangeSet
+                  - cloudformation:DeleteChangeSet
+                  - cloudformation:DescribeStacks
+                  - cloudformation:DescribeStackEvents
+                  - cloudformation:GetTemplateSummary
+                Resource: !Sub arn:aws:cloudformation:us-east-1:${AWS::AccountId}:stack/portfolio-website/*
+              - Sid: PassExecutionRole
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt ExecutionRole.Arn
+                Condition:
+                  StringEquals:
+                    iam:PassedToService: cloudformation.amazonaws.com
+              - Sid: UploadWebsiteFiles
+                Effect: Allow
+                Action: [s3:ListBucket, s3:PutObject, s3:DeleteObject]
+                Resource:
+                  - !Sub arn:aws:s3:::portfolio-website-${AWS::AccountId}
+                  - !Sub arn:aws:s3:::portfolio-website-${AWS::AccountId}/*
+              - Sid: ClearCache
+                Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/*
+
+  # ---------------------------------------------------------------------------
+  # 3. Role for CloudFormation: limited to the services the website uses.
+  #    It has no IAM permissions, so the pipeline can't grant itself more access.
+  # ---------------------------------------------------------------------------
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: portfolio-website-cfn
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudformation.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: website-resources
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: WebsiteBucket
+                Effect: Allow
+                Action: s3:*
+                Resource: !Sub arn:aws:s3:::portfolio-website-${AWS::AccountId}
+              - Sid: DnsRecords
+                Effect: Allow
+                Action:
+                  - route53:ChangeResourceRecordSets
+                  - route53:GetHostedZone
+                  - route53:ListResourceRecordSets
+                Resource: !Sub arn:aws:route53:::hostedzone/${HostedZone}
+              - Sid: DnsStatus
+                Effect: Allow
+                Action: [route53:GetChange, route53:ListHostedZones, route53:ListHostedZonesByName]
+                Resource: "*"
+              - Sid: Certificate
+                Effect: Allow
+                Action:
+                  - acm:DescribeCertificate
+                  - acm:DeleteCertificate
+                  - acm:AddTagsToCertificate
+                  - acm:ListTagsForCertificate
+                Resource: !Sub arn:aws:acm:us-east-1:${AWS::AccountId}:certificate/*
+              - Sid: Cdn
+                Effect: Allow
+                Action: cloudfront:*
+                Resource: !Sub arn:aws:cloudfront::${AWS::AccountId}:*
+              - Sid: Dashboard
+                Effect: Allow
+                Action:
+                  - cloudwatch:PutDashboard
+                  - cloudwatch:GetDashboard
+                  - cloudwatch:DeleteDashboards
+                Resource: !Sub arn:aws:cloudwatch::${AWS::AccountId}:dashboard/portfolio-website
+              - Sid: ActionsWithoutResourceLimits    # AWS can't restrict these to one resource
+                Effect: Allow
+                Action: [acm:RequestCertificate, cloudfront:List*]
+                Resource: "*"
+
+Outputs:
+  HostedZoneId:
+    Description: Save as the GitHub variable HOSTED_ZONE_ID
+    Value: !Ref HostedZone
+  NameServers:
+    Description: Put these four in an NS record in the account that owns cloudclub.io
+    Value: !Join [", ", !GetAtt HostedZone.NameServers]
+  DeployRoleArn:
+    Description: Save as the GitHub variable AWS_DEPLOY_ROLE_ARN
+    Value: !GetAtt DeployRole.Arn
+  ExecutionRoleArn:
+    Description: Save as the GitHub variable AWS_CFN_ROLE_ARN
+    Value: !GetAtt ExecutionRole.Arn
