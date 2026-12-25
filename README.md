@@ -36,7 +36,7 @@ flowchart LR
 - **No stored keys.** GitHub Actions gets temporary credentials, and AWS trusts only this repository's `main` branch, matched by GitHub's permanent repository ID.
 - **The pipeline can't widen its own access.** The role that creates resources has no IAM permissions.
 - **Checks start on the laptop.** Pre-commit hooks look for secrets, private details, template mistakes and pipeline weaknesses before a commit is made. The pipeline runs them again, because a local hook can be skipped.
-- **Nothing deploys unless every check passes,** apart from the package audit and the live scan, which report only:
+- **Nothing deploys unless every check passes,** apart from the package audit, which reports only, and the live scan, which runs after the release:
 
 | Check | Tool | What it looks for | If it finds something |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ flowchart LR
 | Infrastructure | cfn-lint, Checkov | Template mistakes and risky AWS settings | Stops the deployment |
 | Pipeline | zizmor | Weaknesses in the GitHub Actions workflow | Stops the deployment |
 | SCA | pip-audit, Dependabot | Known vulnerabilities in the tools. The website itself has no packages | Report, and weekly update requests |
-| DAST | OWASP ZAP | Problems only visible on the live site, such as missing headers | Report |
+| DAST | OWASP ZAP | Problems only visible on the live site, such as missing headers | The run turns red |
 
 - **Browser protections:** a content security policy with no inline code or styles, HSTS, framing protection, isolation from other sites, and no access to the camera, microphone or location. The pipeline checks the main ones on the live site after each release.
 - **Accepted alerts are written down.** ZAP alerts that don't apply to a static site are listed in `.zap/rules.tsv`, each with a reason.

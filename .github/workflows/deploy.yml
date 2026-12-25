@@ -175,11 +175,12 @@ jobs:
         with:
           persist-credentials: false
       # The baseline scan only looks, it doesn't attack, so it's safe to run against the live site.
-      # Report only: by this point the site is already live. The report is attached to the run as "zap-report"
+      # The site is already live by this point, so a new alert can't stop the release. It turns the run red instead,
+      # so it gets noticed. The full report is attached to the run as "zap-report"
       - uses: zaproxy/action-baseline@7c4deb10e6261301961c86d65d54a516394f9aed # v0.14.0
         with:
           target: https://morithi.cloudclub.io/
           rules_file_name: .zap/rules.tsv       # alerts that don't apply to this site, each with a reason
           allow_issue_writing: false
-          fail_action: false
+          fail_action: true
           artifact_name: zap-report
