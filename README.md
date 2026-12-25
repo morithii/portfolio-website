@@ -41,7 +41,7 @@ flowchart LR
 | Check | Tool | What it looks for | If it finds something |
 | --- | --- | --- | --- |
 | Secrets | Gitleaks | Keys and passwords in every new commit | Stops the deployment |
-| Private details | A small script of mine | Phone numbers and email addresses, including inside PDFs | Stops the deployment |
+| Private details | A small script of mine | Phone numbers and email addresses anywhere except my CV | Stops the deployment |
 | SAST | CodeQL | Unsafe JavaScript and unsafe workflow code | High or critical stops the deployment |
 | Infrastructure | cfn-lint, Checkov | Template mistakes and risky AWS settings | Stops the deployment |
 | Pipeline | zizmor | Weaknesses in the GitHub Actions workflow | Stops the deployment |

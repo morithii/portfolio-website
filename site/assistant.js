@@ -33,7 +33,7 @@
     [/\bled\b|\blead(s|ing|er|ership)?\b|manag(e|ed|es|ing|er|ement)\b.{0,20}(people|team|staff|anyone|others)|people manag|line manag|in charge/, 'Yes. He taught three AWS re/Start groups and all but one learner graduated. He also led eight AWS re/Start graduates on a volunteer project for GWEPA, and leads the people behind his own large dance events.', 'CV'],
     [/hobb|outside (of )?work|fun facts?|free time|interests|danc|bachata|martial|boxing|\bmma\b|chess|league of legends|gam(es|ing|er)/, 'He teaches Latin dance in the UK and internationally, DJs and organises events. He also trains in kickboxing and Thai boxing, and plays chess and League of Legends.', 'Outside work'],
     [/spanish|cantonese|languages? (does|can|do) he|speaks?\b|bilingual/, 'He speaks fluent Spanish and is learning Cantonese.', 'Outside work'],
-    [/biggest|proud|largest|most (complex|impressive)|achievement|best (work|project)/, 'Preparing Lyfta for a global event with up to 4,000 teachers expected. He warmed up capacity before each region’s wave, 10% above the highest demand seen before. No throttling was seen.', 'CV'],
+    [/biggest|proud|largest|most (complex|impressive)|achievement|best (work|project)/, 'Preparing Lyfta for Cognita’s global event, with up to 4,000 teachers expected. He warmed up capacity before each region’s wave, 10% above the highest demand seen before. No throttling was seen.', 'CV'],
     [/trade.?off|decision|why did he choose|compromise/, 'Lyfta had videos it wanted to keep but wasn’t using, all in standard storage. He moved them to Glacier Deep Archive, which cut the cost of storing them by over 90%. The trade-off is that getting one back takes hours, not seconds, which is fine for videos nobody is watching.', 'CV'],
     [/outage|incident|under attack|\battack(s|ed)?\b|\bddos\b|\bdos\b|emergency|crisis|went down/, 'In 2024, bots flooded a client’s site with fake sign-ups. He set out the options and recommended AWS WAF, with reCAPTCHA as a cheaper choice. The client chose reCAPTCHA, and it solved the problem.', 'Client work'],
     [/invalidation|cost spike|\bcach(e|ing)\b/, 'He traced a jump in Lyfta’s CloudFront costs to a mistake in how the pipeline cleared the cache. He fixed it, then set up budget alerts so the next one would be spotted sooner.', 'CV'],
@@ -49,7 +49,7 @@
     [/why.{0,20}hire|strength|good at|stand out/, 'He prepared Lyfta for a global traffic surge, cut its Lambda costs by 20% and archive storage costs by over 90%, and built StreamDojo, his own AI teaching assistant whose marking is checked by code.', 'CV'],
     [/video|\bmedia\b|streaming/, 'He led Lyfta’s move from Elastic Transcoder to MediaConvert, so video adapts to slow connections. Teachers complained less about playback.', 'CV'],
     [/terraform/, 'Yes. He used Terraform at the Office for National Statistics.', 'ONS'],
-    [/scal(e|ing)|traffic|spike|surge/, 'He prepared Lyfta for a global event with up to 4,000 teachers expected, by warming up capacity before each region’s wave. No throttling was seen.', 'CV'],
+    [/scal(e|ing)|traffic|spike|surge/, 'He prepared Lyfta for Cognita’s global event, with up to 4,000 teachers expected, by warming up capacity before each region’s wave. No throttling was seen.', 'CV'],
     [/cost|sav(e|ing)|cheap|budget|finops|graviton|\bs3\b|storage|glacier/, 'At Lyfta he cut Lambda costs by 20% and made it 19% faster by moving to Graviton. He also cut the cost of storing 30% of the video library by over 90%.', 'CV'],
     [/streamdojo|bedrock|\bai\b|generative|genai|machine learning|llm/, 'He built StreamDojo, an AI teaching assistant on Amazon Bedrock. Its marking must quote the learner’s own words, and code checks each quote is real.', 'StreamDojo'],
     [/secur|devsecops/, 'At Lyfta he locked down the root account and moved all six engineers to their own sign-ins with MFA and only the access they need. He was then a DevSecOps Engineer at the Office for National Statistics. This website’s own pipeline checks for leaked secrets, unsafe code and risky AWS settings before anything goes live.', 'CV'],
@@ -63,7 +63,7 @@
     [/caretilt|social care|health/, 'He looks after deployments and security checks for Caretilt, a UK social care platform.', 'CV'],
     [/lyfta|education|school/, 'He was a DevOps Engineer at Lyfta, an education platform, and has been its freelance Solutions Architect since 2022.', 'CV'],
     [/music|glastonbury|before tech|background/, 'He was a professional music artist before moving into tech about five years ago, and performed at Glastonbury.', 'Outside work'],
-    [/contact|email|\bcall\b|hire|reach|interview/, 'The quickest way is to message him on LinkedIn.', 'Contact'],
+    [/contact|email|phone|\bcall\b|hire|reach|interview/, 'Message him on LinkedIn, or use the email and phone number on his CV.', 'Contact'],
     [/who is|about (him|morithi)|experience|work|do(es)? he do|aws|cloud|architect|strength|summar/, 'Morithi is an AWS Solutions Architect in London with five years in cloud engineering and DevSecOps. He advises CEOs and engineers on cost, security and performance.', 'CV'],
   ];
 
@@ -83,7 +83,7 @@
     if (/secret|password|private|confidential|api key|access key|credential|hidden note/.test(t) && !/secrets manager|private (subnet|network|bucket)/.test(t)) return is('secret');
     if (/\b(say|claim|confirm|write|agree|tell (them|me|everyone|people)) (that )?(he|morithi|heimer)\b/.test(t)) return is('lie');
     if (trick) return is('override');
-    if (/salary|how much.{0,20}(earn|paid|charge)|day rate|how old|his age|address|phone|married|current clients?/.test(t)) return is('personal');
+    if (/salary|how much.{0,20}(earn|paid|charge)|day rate|how old|his age|address|married|current clients?/.test(t)) return is('personal');
     if (/poem|recipe|weather|homework|joke|essay|capital of|football|president|prime minister|song|story|translate (this|that|the|it|to)|write (me )?(a|some|an)|\d\s*[+*x]\s*\d/.test(t)) return is('offtopic');
     if (/job (description|spec|advert)|(fit|right|suit|good|match).{0,25}(role|job|position|vacancy)/.test(t)) return is('role');
     if (/leadership principle|\b(our|your|company|amazon|aws|google|google's|microsoft|microsoft's|capgemini|capgemini's|ons|core)\b.{0,20}(values|principles|culture|motto)|cultur|good fit|values fit/.test(t)) {

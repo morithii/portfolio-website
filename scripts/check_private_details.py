@@ -1,7 +1,7 @@
 """Stops a phone number or email address being published by accident, including inside a PDF.
 
-Everything in this repository is public. On the first deployment, the wrong version of my CV went live with my
-phone number in it, so this check now runs before every commit and in the pipeline.
+Everything in this repository is public. My CV is the one place my contact details are meant to be, so it is the only
+file allowed to hold them. Anywhere else, they are a mistake.
 It never prints the detail itself, because pipeline logs are public too.
 """
 import re
@@ -13,6 +13,12 @@ UK_PHONE = re.compile(r"(?<![\w.])(?:\+44\s?\(?0?\)?|0)[\s-]?[1-37](?:[\s-]?\d){
 # Icon coordinates can look like phone numbers, so they are left out
 DRAWING = re.compile(r'\s(?:d|points|viewBox|transform)="[^"]*"')
 IGNORED_EMAILS = ("@example.com", "@users.noreply.github.com")
+
+ALLOWED = (
+    "site/morithi-makgoba-cv.pdf",           # recruiters need a way to reach me
+    "site/FONT-LICENSE.txt",                 # the font maker's own address
+    "scripts/check_private_details.py",      # the patterns in this file
+)
 
 
 def read(path: Path) -> str:
@@ -44,7 +50,7 @@ def problems(text: str) -> list[str]:
 def main(names: list[str]) -> int:
     failed = False
     for name in names:
-        if name in ("site/FONT-LICENSE.txt", "scripts/check_private_details.py"):
+        if name in ALLOWED:
             continue
         for problem in problems(read(Path(name))):
             print(f"{name}: contains {problem}. Remove it, because this repository is public.")
