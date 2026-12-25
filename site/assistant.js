@@ -17,7 +17,7 @@
 
   /* ---------- Public facts the assistant may use ---------- */
   const facts = [
-    [/well.?architected|(six|6) pillars|\bpillars\b|high availability|highly available|scalab/, 'He designs to the six pillars of the AWS Well-Architected Framework: operational excellence, security, reliability, performance, cost and sustainability. For example, his WordPress project runs across two zones, and he scaled Lyfta for a global event with no slowdowns seen.', 'How I design'],
+    [/well.?architected|(six|6) pillars|\bpillars\b|high availability|highly available|scalab/, 'He designs to the six pillars of the AWS Well-Architected Framework: operational excellence, security, reliability, performance, cost and sustainability. For example, his WordPress project runs across two zones, and he scaled Lyfta for a worldwide school event with no slowdowns seen.', 'How I design'],
     // Quick checks a recruiter makes
     [/right to work|visa|sponsor|work permit|eligible to work|allowed to work/, 'He has the right to work in the UK and doesn’t need sponsorship.', 'Availability'],
     [/remote|hybrid|(in|from|into|to) (the|an) office(?! for national)|on.?site|office.based|office or|or office|work from home|wfh/, 'He is open to remote, hybrid or office work.', 'Availability'],
@@ -32,11 +32,11 @@
     [/stakeholder|\bceo\b|senior (people|leader|manage)|win over|persuad|influenc|buy.?in|convinc/, 'He compares the options and explains the cost and risk of each. At Caretilt, that won the CEO’s approval for a major upgrade. At Lyfta, senior leaders backed his plan to give all six engineers their own secure sign-in.', 'CV'],
     [/\bled\b|\blead(s|ing|er|ership)?\b|manag(e|ed|es|ing|er|ement)\b.{0,20}(people|team|staff|anyone|others)|people manag|line manag|in charge/, 'Yes. He taught three AWS re/Start groups and all but one learner graduated. He also led eight AWS re/Start graduates on a volunteer project for GWEPA, and leads the people behind his own large dance events.', 'CV'],
     [/hobb|outside (of )?work|fun facts?|free time|interests|danc|bachata|martial|boxing|\bmma\b|chess|league of legends|gam(es|ing|er)/, 'He teaches Latin dance in the UK and internationally, DJs and organises events. He also trains in kickboxing and Thai boxing, and plays chess and League of Legends.', 'Outside work'],
-    [/spanish|cantonese|languages? (does|can|do) he|speaks?\b|bilingual/, 'He speaks fluent Spanish and is learning Cantonese.', 'Outside work'],
-    [/biggest|proud|largest|most (complex|impressive)|achievement|best (work|project)/, 'Preparing Lyfta for Cognita’s global event, with up to 4,000 teachers expected. He warmed up capacity before each region’s wave, 10% above the highest demand seen before. No throttling was seen.', 'CV'],
+    [/spanish|languages? (does|can|do) he|speaks?\b|bilingual/, 'He speaks English and fluent Spanish.', 'Outside work'],
+    [/biggest|proud|largest|most (complex|impressive)|achievement|best (work|project)/, 'Preparing Lyfta for Cognita’s Global Be Well Day, with up to 4,000 teachers expected. He warmed up capacity before each region’s wave, 10% above the highest demand seen before. No throttling was seen.', 'CV'],
     [/trade.?off|decision|why did he choose|compromise/, 'Lyfta had videos it wanted to keep but wasn’t using, all in standard storage. He moved them to Glacier Deep Archive, which cut the cost of storing them by over 90%. The trade-off is that getting one back takes hours, not seconds, which is fine for videos nobody is watching.', 'CV'],
     [/outage|incident|under attack|\battack(s|ed)?\b|\bddos\b|\bdos\b|emergency|crisis|went down/, 'In 2024, bots flooded a client’s site with fake sign-ups. He set out the options and recommended AWS WAF, with reCAPTCHA as a cheaper choice. The client chose reCAPTCHA, and it solved the problem.', 'Client work'],
-    [/invalidation|cost spike|\bcach(e|ing)\b/, 'He traced a jump in Lyfta’s CloudFront costs to a mistake in how the pipeline cleared the cache. He fixed it, then set up budget alerts so the next one would be spotted sooner.', 'CV'],
+    [/invalidation|cost spike|\bcach(e|ing)\b/, 'A mistake in how Lyfta’s pipeline cleared the cache had pushed up its CloudFront costs. He fixed it, then set up budget alerts so the next one would be spotted sooner.', 'CV'],
     [/source code|(see|share|show|read).{0,20}\bcode\b|\brepos?\b|his github/, 'His personal projects are all public on GitHub. Code he writes for clients, such as GWEPA, belongs to them and stays private.', 'GitHub'],
     [/gwepa|guepa/, 'He designed GWEPA’s move to AWS with its founder, and now leads the build. It covers self-service media delivery, downloads that unlock after payment, and automatic archiving.', 'CV'],
     [/(working on|doing|busy with).{0,15}(now|at the moment|currently|these days)|current (work|project|role|job)/, 'He is leading the build of GWEPA’s new AWS setup. He also looks after deployments at Caretilt and is Lyfta’s part-time Solutions Architect.', 'CV'],
@@ -49,7 +49,7 @@
     [/why.{0,20}hire|strength|good at|stand out/, 'He prepared Lyfta for a global traffic surge, cut its Lambda costs by 20% and archive storage costs by over 90%, and built StreamDojo, his own AI teaching assistant whose marking is checked by code.', 'CV'],
     [/video|\bmedia\b|streaming/, 'He led Lyfta’s move from Elastic Transcoder to MediaConvert, so video adapts to slow connections. Teachers complained less about playback.', 'CV'],
     [/terraform/, 'Yes. He used Terraform at the Office for National Statistics.', 'ONS'],
-    [/scal(e|ing)|traffic|spike|surge/, 'He prepared Lyfta for Cognita’s global event, with up to 4,000 teachers expected, by warming up capacity before each region’s wave. No throttling was seen.', 'CV'],
+    [/scal(e|ing)|traffic|spike|surge/, 'He prepared Lyfta for Cognita’s Global Be Well Day, with up to 4,000 teachers expected, by warming up capacity before each region’s wave. No throttling was seen.', 'CV'],
     [/cost|sav(e|ing)|cheap|budget|finops|graviton|\bs3\b|storage|glacier/, 'At Lyfta he cut Lambda costs by 20% and made it 19% faster by moving to Graviton. He also cut the cost of storing 30% of the video library by over 90%.', 'CV'],
     [/streamdojo|bedrock|\bai\b|generative|genai|machine learning|llm/, 'He built StreamDojo, an AI teaching assistant on Amazon Bedrock. Its marking must quote the learner’s own words, and code checks each quote is real.', 'StreamDojo'],
     [/secur|devsecops/, 'At Lyfta he locked down the root account and moved all six engineers to their own sign-ins with MFA and only the access they need. He was then a DevSecOps Engineer at the Office for National Statistics. This website’s own pipeline checks for leaked secrets, unsafe code and risky AWS settings before anything goes live.', 'CV'],
@@ -464,7 +464,7 @@
     'you don’t need to be at your desk to need an answer': ['s', 'In StreamDojo’s live classes, learners answer on their own phones.'],
     'you can make money without doing evil': ['p', 'He gives clients the cheaper option as well as the one he prefers. There’s no public example of turning work down on principle.', 'Ask about a time he said no to something.'],
     'there’s always more information out there': ['s', 'He moved from music into cloud engineering, and is now studying Kubernetes.'],
-    'the need for information crosses all borders': ['s', 'He automated subtitles and translation at Lyfta, and prepared it for a global event with up to 4,000 teachers expected.'],
+    'the need for information crosses all borders': ['s', 'He automated subtitles and translation at Lyfta, and prepared it for Cognita’s Global Be Well Day, with up to 4,000 teachers expected.'],
     'you can be serious without a suit': ['s', 'He was a musician, runs dance events, and has worked on government statistics.'],
     'great just isn’t good enough': ['s', 'When a better prompt didn’t stop StreamDojo’s AI inventing quotes, he added code that checks every one.'],
     'respect': ['p', 'He backed a client’s choice when it wasn’t the one he’d recommended. Little else public covers this.', 'Ask how he handles a disagreement in a team.'],
@@ -516,7 +516,7 @@
   const SKILLS = [
     ['AWS', /\baws\b|amazon web services/, 's', 'Used in paid work at Lyfta and the Office for National Statistics since 2021.'],
     ['Solution design', /architect|solution design|well.?architected|high.?level design/, 's', 'Part-time Solutions Architect at Lyfta since 2022, and six documented designs on GitHub.'],
-    ['Serverless and events', /serverless|lambda|event.?driven|eventbridge|\bsqs\b/, 's', 'Scaled Lambda for a global event at Lyfta, and built serverless projects.'],
+    ['Serverless and events', /serverless|lambda|event.?driven|eventbridge|\bsqs\b/, 's', 'Scaled Lambda for Cognita’s Global Be Well Day at Lyfta, and built serverless projects.'],
     ['Terraform', /terraform/, 'p', 'Used at the Office for National Statistics. His recent public projects use CloudFormation and SAM.', 'A short refresher on current Terraform.'],
     ['Infrastructure as code', /infrastructure.as.code|\biac\b|cloudformation|\bsam\b|\bcdk\b/, 's', 'Every public project is built from CloudFormation or SAM.'],
     ['CI/CD', /ci\/?cd|github actions|pipeline|continuous (integration|delivery)|devops/, 's', 'Set up Lyfta’s GitHub Actions pipeline, and automated every project.'],
