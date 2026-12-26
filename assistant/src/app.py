@@ -20,6 +20,7 @@ from answer import MAX_QUESTION, MAX_TOKENS, REPLIES, answer
 from limits import LimitReached, Limits
 
 PRICE_IN, PRICE_OUT = float(os.environ.get("PRICE_IN", "1.10")), float(os.environ.get("PRICE_OUT", "5.50"))   # dollars per million tokens
+TYPICAL = 3800                       # what a normal question costs, to tell visitors roughly how many they have left
 GUARDRAIL_COST = 200                 # generous, in millionths of a dollar
 MOST_INPUT = 9000                    # tokens over both tries. Today's facts and rules need about 7,000
 MOST = math.ceil(MOST_INPUT * PRICE_IN + 2 * MAX_TOKENS * PRICE_OUT) + GUARDRAIL_COST
@@ -48,6 +49,11 @@ def limits() -> Limits:
         _made["limits"] = Limits(client("dynamodb"), os.environ["TABLE"], int(os.environ["VISITOR_LIMIT"]),
                                  int(os.environ["MONTH_LIMIT"]), int(os.environ["PER_MINUTE"]))
     return _made["limits"]
+
+
+def questions_left(left: int) -> int:
+    """Roughly how many more questions fit. Each one needs room for the most it could cost."""
+    return 0 if left < MOST else (left - MOST) // TYPICAL + 1
 
 
 def looks_like_an_attack(question: str) -> bool:
@@ -103,7 +109,7 @@ def handler(event: dict, _context) -> dict:
         if looks_like_an_attack(question):
             left = limits().settle(keys, MOST, cost)
             log(result="refuse", stopped_by="question", cost=cost)
-            return respond(200, "refuse", REPLIES["refuse"], stopped_by="question", left=left)
+            return respond(200, "refuse", REPLIES["refuse"], stopped_by="question", questions_left=questions_left(left))
 
         model = os.environ["MODEL_ID"]
         reply, used = answer(question, lambda **request: client("bedrock-runtime").converse(modelId=model, **request))
@@ -116,4 +122,5 @@ def handler(event: dict, _context) -> dict:
     stopped_by = None if reply["status"] == "answer" else "evidence"
     log(result=reply["status"], stopped_by=stopped_by, blocked=reply["blocked"], facts=reply["facts"], cost=cost,
         tokens_in=used["inputTokens"], tokens_out=used["outputTokens"], seconds=round(time.time() - began, 2))
-    return respond(200, reply["status"], reply["text"], facts=reply["facts"], sources=reply["sources"], stopped_by=stopped_by, left=left)
+    return respond(200, reply["status"], reply["text"], facts=reply["facts"], sources=reply["sources"], stopped_by=stopped_by,
+                   questions_left=questions_left(left))

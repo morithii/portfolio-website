@@ -85,7 +85,6 @@ class Handler(unittest.TestCase):
     def test_charges_the_real_cost_not_the_reserved_one(self):
         _, reply = self.ask()
         self.assertEqual(self.spent("visitor"), 4050)   # 3,300 in, 550 out and 200 for the guardrail
-        self.assertEqual(reply["left"], 10 * CENT - self.spent("visitor"))
         self.assertEqual(self.spent("visitor"), self.spent("month"))
 
     def test_attack_never_reaches_the_model(self):
@@ -99,6 +98,14 @@ class Handler(unittest.TestCase):
         self.assertIn(429, codes)
         self.assertLessEqual(self.spent("visitor"), 10 * CENT)
         self.assertEqual(self.ask(who="5.6.7.8")[0], 200)
+
+    def test_says_how_many_questions_are_left(self):
+        promised = self.ask()[1]["questions_left"]
+        asked = 0
+        while self.ask()[0] == 200:
+            asked += 1
+        self.assertLessEqual(abs(promised - asked), 2)
+        self.assertEqual((app.questions_left(app.MOST - 1), app.questions_left(app.MOST)), (0, 1))
 
     def test_many_visitors_cannot_pass_the_monthly_limit(self):
         os.environ["MONTH_LIMIT"] = str(20 * CENT)

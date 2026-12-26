@@ -14,6 +14,11 @@ Parameters:
     Type: AWS::Route53::HostedZone::Id
     Description: HostedZoneId output of the bootstrap stack
 
+  AssistantDomain:
+    Type: String
+    AllowedPattern: ^[a-z0-9]+\.lambda-url\.eu-west-2\.on\.aws$
+    Description: Where the AI assistant runs. assistant/deploy.sh saves it as the GitHub variable ASSISTANT_DOMAIN
+
 Resources:
   # --- HTTPS certificate: proves ownership through DNS and renews itself ------
   Certificate:
@@ -88,6 +93,36 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
+  # --- AI assistant: signs each question, so its Lambda function accepts nothing else --
+  AssistantAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: portfolio-assistant
+        OriginAccessControlOriginType: lambda
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # Runs at the edge before a question goes any further
+  AssistantGate:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: portfolio-assistant-gate
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Questions only, with the visitor's real address
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var size = request.headers['content-length'];
+          if (request.method !== 'POST') return { statusCode: 405, statusDescription: 'Method Not Allowed' };
+          if (size && Number(size.value) > 4000) return { statusCode: 413, statusDescription: 'Too Large' };
+          // Replaces anything the visitor sent under this name, so nobody can pretend to be someone else to get more questions
+          request.headers['x-visitor-address'] = { value: event.viewer.ip };
+          return request;
+        }
+
   # --- Security headers added to every response -------------------------------
   SecurityHeaders:
     Type: AWS::CloudFront::ResponseHeadersPolicy
@@ -99,7 +134,7 @@ Resources:
           ContentSecurityPolicy:
             Override: true
             ContentSecurityPolicy: >-
-              default-src 'none'; script-src 'self'; style-src 'self';
+              default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self';
               img-src 'self' data:; font-src 'self'; base-uri 'none';
               form-action 'none'; frame-ancestors 'none'
           StrictTransportSecurity:
@@ -130,7 +165,7 @@ Resources:
       checkov:
         skip:
           - id: CKV_AWS_68
-            comment: Static site with no forms, API or database, so WAF's monthly cost isn't justified
+            comment: Static site plus one small API, which has its own spending limits, so WAF's monthly cost isn't justified
           - id: CKV_AWS_86
             comment: Access logs add storage cost; CloudWatch metrics cover current needs
     Properties:
@@ -151,6 +186,20 @@ Resources:
             DomainName: !GetAtt SiteBucket.RegionalDomainName
             OriginAccessControlId: !GetAtt OriginAccessControl.Id
             S3OriginConfig: { OriginAccessIdentity: "" }
+          - Id: assistant
+            DomainName: !Ref AssistantDomain
+            OriginAccessControlId: !GetAtt AssistantAccessControl.Id
+            CustomOriginConfig: { OriginProtocolPolicy: https-only, OriginSSLProtocols: [TLSv1.2], OriginReadTimeout: 30 }
+        CacheBehaviors:
+          - PathPattern: /api/ask
+            TargetOriginId: assistant
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]   # the shortest list that includes POST. The gate refuses the rest
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad              # AWS managed: CachingDisabled
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac      # AWS managed: AllViewerExceptHostHeader
+            ResponseHeadersPolicyId: !Ref SecurityHeaders
+            FunctionAssociations:
+              - { EventType: viewer-request, FunctionARN: !GetAtt AssistantGate.FunctionMetadata.FunctionARN }
         DefaultCacheBehavior:
           TargetOriginId: site
           ViewerProtocolPolicy: redirect-to-https

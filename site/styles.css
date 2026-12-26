@@ -356,9 +356,10 @@ footer a:first-child { margin-left: 0; }
 
 /* ---------- Assistant: a greeting, then one prompt bar ---------- */
 #assistant { padding: clamp(72px, 9vw, 128px) var(--side); background: var(--bg); }
-.hello { max-width: 720px; margin: 0 auto 36px; text-align: center; }
-.hello h2 { font-size: clamp(36px, 4.6vw, 58px); }
-#assistant:has(.started) .hello { margin-bottom: 28px; }
-#assistant:has(.started) .hello h2 { font-size: clamp(28px, 3vw, 36px); }
+.hello { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+.hello h2 { font-size: clamp(32px, 3.6vw, 46px); }
+.hello p { margin-top: 12px; font-size: 18px; color: var(--soft); text-wrap: balance; }
+#assistant:has(.started) .hello { max-width: 1002px; margin-bottom: 36px; text-align: start; }
+#assistant:has(.started) .hello h2 { font-size: 24px; letter-spacing: -.01em; }
 #assistant:has(.started) .hello p { display: none; }
-.hello p { margin-top: 14px; font-size: 19px; color: var(--soft); text-wrap: balance; }
+@media (max-width: 980px) { #assistant:has(.started) .hello { max-width: 680px; } }

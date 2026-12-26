@@ -149,62 +149,111 @@ textarea{width:100%;min-height:190px;padding:14px 16px;border:1.5px solid var(--
 
 /* ---------- One prompt bar. The first message turns it into a chat, with the checks beside it ---------- */
 .assistant {
-.box{display:block;max-width:800px;margin:0 auto;border:0;background:none;box-shadow:none}
-.left{padding:0;gap:18px}
+.box{display:block;max-width:680px;margin:0 auto;border:0;background:none;box-shadow:none}
+.left{padding:0;gap:20px}
 .route,:is(#ai-log,#me-log){display:none}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cards button{display:grid;align-content:start;gap:3px;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);text-align:start;cursor:pointer;transition:border-color .2s}
-.cards button:hover,.chips button:hover{border-color:var(--link)}
-.cards b{font-size:17px;font-weight:600;line-height:1.35}
-.cards span{font-size:15px;color:var(--soft)}
-.prompt{display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px 20px;border:1.5px solid light-dark(#b9c5d6,#46557a);border-radius:22px;background:var(--card);box-shadow:0 18px 44px -30px light-dark(#14233a80,#000);transition:border-color .2s}
+
+/* suggestions are plain words, so the bar is the only shape on the page */
+.cards,.chips,.modes{display:flex;flex-wrap:wrap;gap:0 28px}
+.cards{justify-content:center}
+.cards button,.chips button,.modes button{min-height:44px;padding:0;border:0;border-radius:4px;background:none;color:var(--soft);font-size:16px;font-weight:500;text-align:start;cursor:pointer;transition:color .2s}
+.cards button:hover,.chips button:hover,.modes button:hover{background:none;color:var(--ink)}
+.chips .more{color:var(--link)}
+#ai-log .wait{color:var(--soft)}
+.modes{margin-top:-8px}
+.modes button{font-size:15px}
+.modes [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+#ai-new{margin-left:auto}
+
+.prompt{display:flex;align-items:flex-end;gap:10px;padding:9px 9px 9px 24px;border:1px solid light-dark(#b9c5d6,#46557a);border-radius:30px;background:var(--card);transition:border-color .2s}
 .prompt:focus-within{border-color:var(--link)}
-.prompt :is(textarea,input[type=text]){width:100%;min-height:36px;max-height:200px;padding:4px 0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:18px;font-weight:400;line-height:1.5;resize:none;outline:0}
+.prompt :is(textarea,input[type=text]){flex:1;width:100%;min-height:42px;max-height:200px;padding:7px 0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:18px;font-weight:400;line-height:28px;resize:none;outline:0}
 .prompt ::placeholder{color:var(--soft);opacity:1}
-.tray{display:flex;align-items:center;gap:8px}
-.tool{min-height:38px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;color:var(--soft);font-size:15px;font-weight:600;cursor:pointer}
-.tool:hover{color:var(--ink);border-color:var(--link)}
-.prompt .tool{min-height:38px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;background:none;color:var(--soft);font-weight:600}
-.prompt .tool[aria-pressed=true]{border-color:var(--link);background:var(--tint);color:var(--ink)}
-.prompt .send{display:grid;place-items:center;width:42px;min-height:42px;margin-left:auto;padding:0;border-radius:50%;background:var(--blue);color:#fff}
-.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#me-form{flex-direction:row;align-items:center;padding-block:10px}
-.chips{justify-content:center}
-.chips button{min-height:40px;padding:7px 15px;border:1px solid var(--rule);border-radius:99px}
+.prompt .send{flex:none;display:grid;place-items:center;width:42px;min-height:42px;padding:0;border-radius:50%;background:var(--ink);color:var(--bg);transition:background .2s,color .2s}
+.prompt :placeholder-shown ~ .send{background:var(--tint);color:var(--soft)}
+.send svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* once it has started */
-.box.started{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:40px;max-width:none;align-items:start}
-.started .route{display:block;border-radius:16px}
-.started :is(#ai-log,#me-log){display:flex;flex:none;height:auto;min-height:190px;max-height:clamp(340px,50vh,560px);gap:20px;padding:4px 14px 4px 0;position:relative}
-.started .chips{justify-content:start}
-.stay{position:static;padding:22px 24px;gap:14px}
+.box.started{display:grid;grid-template-columns:minmax(0,680px) 250px;justify-content:center;gap:72px;max-width:none;align-items:start}
+.started .route{display:block}
+.started :is(#ai-log,#me-log){display:flex;flex:none;height:auto;max-height:clamp(340px,50vh,560px);gap:28px;padding:0 14px 8px 0;position:relative}
 :is(#ai-log,#me-log) div{padding:0;border-radius:0}
-:is(#ai-log,#me-log) .you{max-width:80%;padding:10px 18px;border-radius:20px;background:var(--tint);color:var(--ink)}
-:is(#ai-log,#me-log) .ai{max-width:100%;background:none;font-size:18px;line-height:1.6}
-:is(#ai-log,#me-log) .bad{padding:12px 18px;border-radius:12px}
-:is(#ai-log,#me-log) small{color:var(--soft);opacity:1}
-:is(#ai-log,#me-log) .result{align-self:stretch;display:grid;gap:14px;padding:0;border:0;font-size:17px}
+:is(#ai-log,#me-log) .you{max-width:80%;padding:9px 18px;border-radius:21px;background:var(--tint);color:var(--ink)}
+:is(#ai-log,#me-log) .ai{max-width:100%;background:none;font-size:18px;line-height:1.65}
+:is(#ai-log,#me-log) .bad{padding:0;background:none;box-shadow:none;color:light-dark(#a3123f,#ffb3cb)}
+:is(#ai-log,#me-log) small{margin-top:8px;color:var(--soft);opacity:1}
+:is(#ai-log,#me-log) .result{align-self:stretch;display:grid;gap:18px;padding:0;border:0;font-size:17px}
 .result h3{font-size:24px}
-.result :is(.warn,.ask){padding:14px 18px;border-radius:10px}
-.result .label{padding:1px 9px;border-radius:6px}
-.result .acts button{display:inline-block;margin:0;background:none;border:1px solid var(--rule);color:var(--ink)}
-/* the switches only matter when you attack it */
-.box:not(.lab) :is(.switch,#ai-all,#ai-score){display:none}
+.result .warn{padding:0;background:none}
+.result .ask{padding:0;background:none}
+.result .label{padding:0;margin-right:12px;background:none;box-shadow:none}
+.result .acts button{display:inline-block;margin:0;background:none;border:1px solid var(--rule);border-radius:99px;color:var(--ink)}
+.result .split{height:4px}
+
+/* the checks: a short quiet list, not a second panel */
+.route,#hobbies & .route{background:none;color:var(--ink)}
+.stay{position:static;padding:0;gap:18px}
+.route .head{min-height:36px}
+.route h3{font-size:16px;font-weight:600}
+#ai-all{min-height:36px;padding:0;border:0;color:var(--link);font-size:15px}
+:is(#ai-line,#me-line){display:grid;gap:0}
+:is(#ai-line,#me-line)>li{padding-left:22px}
+:is(#ai-line,#me-line)>li:not(:last-child)::before{display:none}
+:is(#ai-line,#me-line)>li::after{top:14px;width:8px;height:8px;border:0;background:var(--rule);box-shadow:none;transform:none}
+:is(#ai-line,#me-line)>.passed::after{background:light-dark(#1d8a55,#5fd39a)}
+:is(#ai-line,#me-line)>.now::after{background:var(--link)}
+:is(#ai-line,#me-line)>.stopped::after{background:light-dark(#c2184f,#ff8fb1)}
+.row{min-height:36px}
+.route .name{min-height:36px;font-size:15px;font-weight:500;color:var(--soft)}
+.route :is(.passed,.stopped,.now) .name{color:var(--ink)}
+.route .off .name{opacity:1}
+.route .name::after{opacity:0}
+.route .name:is(:hover,:focus-visible,[aria-expanded=true])::after{opacity:.8}
+.info,.info b{color:var(--soft)}
+.info b{color:var(--ink)}
+.switch{width:38px;height:36px;padding:8px 0}
+.switch i{width:36px;height:20px;border:0;background:light-dark(#a9b5c6,#46557a)}
+.switch i::after{left:3px;top:3px;width:14px;height:14px}
+.switch[aria-checked=true] i{background:var(--blue)}
+.switch[aria-checked=true] i::after{background:#fff;transform:translateX(16px)}
+:is(#ai-verdict,#me-verdict),:is(#ai-verdict,#me-verdict):is(.held,.breach){padding:16px 0 0;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;color:var(--soft);font-size:15px;line-height:1.5}
+:is(#ai-verdict,#me-verdict)>b{font-size:16px;color:var(--ink)}
+:is(#ai-verdict,#me-verdict).breach>b{color:light-dark(#a3123f,#ffb3cb)}
+#ai-report{border-color:var(--rule)}
+#ai-report .tabs{flex-wrap:wrap;gap:0 16px}
+#ai-report .tabs button{min-height:40px;color:var(--soft);font-size:15px}
+#ai-report .tabs button[aria-pressed=true]{color:var(--ink);text-decoration-thickness:2px}
+#ai-report .page{min-height:0}
+#ai-report .fixes{gap:0 18px;margin-top:14px}
+#ai-report .fixes b{color:var(--ink)}
+#ai-report .fixes button,#ai-report .fixes button:hover{min-height:40px;padding:0;background:none;color:var(--link);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.route .note{color:var(--soft)}
+.route .purse{display:block;margin:0;color:var(--soft);line-height:1.55}
+.purse button{display:none;min-height:0;font-size:14px}
+.over .purse button,.purse.over button{display:inline}
+
+/* the switches and the running costs only matter when you attack it */
+.box:not(.lab) :is(.switch,#ai-all,#ai-score,#ai-pot){display:none}
+.box.lab{grid-template-columns:minmax(0,640px) 300px;gap:64px}
 #me-box.started #me-log{max-height:340px}
-.route .name{font-size:16px}
-.route .purse{margin-top:4px;padding-top:16px;border-top:1px solid #ffffff2e;color:#b7c6dc}
-.route .purse b{color:#fff}
-.route .bar{background:#ffffff2b}
-.route .bar i{background:#93b7f5}
-.route .purse p{grid-column:1 / -1;display:flex;gap:22px}
-.small{max-width:800px;margin-inline:auto;text-align:center}
-@media(max-width:860px){
-.box.started{grid-template-columns:minmax(0,1fr);gap:20px}
+.small{max-width:680px;margin:28px auto 0;text-align:center}
+.started ~ .small{max-width:1002px;text-align:start}
+
+@media(max-width:980px){
+.box.started,.box.lab{grid-template-columns:minmax(0,680px);gap:32px}
 .started :is(#ai-log,#me-log){max-height:min(56vh,460px);padding-right:0}
+.stay{padding-top:24px;border-top:1px solid var(--rule)}
+.started ~ .small{max-width:680px}
 }
 @media(max-width:560px){
-.cards{gap:10px}.cards button{padding:14px}.cards b{font-size:16px}.cards span{display:none}
-.prompt{padding-left:16px}.prompt :is(textarea,input[type=text]){font-size:17px}
+.cards{flex-direction:column;align-items:center;gap:0}
+.chips,.modes{column-gap:22px}
+.prompt{padding-left:18px}.prompt :is(textarea,input[type=text]){font-size:17px}
 }
 }
 #hobbies .route .purse{display:none}
+#hobbies .route{background:none}
+#hobbies #me-line>:is(li,.passed,.now,.stopped)::after{box-shadow:none}
+#hobbies #me-line>.passed::after{background:light-dark(#1d8a55,#5fd39a)}
+#hobbies #me-line .name{font-size:15px}
+#hobbies #me-verdict,#hobbies #me-verdict.held{border:0;border-top:1px solid var(--rule);background:none}

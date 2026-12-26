@@ -14,6 +14,9 @@ flowchart LR
   D[Route 53] -.->|finds the site| V
   A[ACM certificate] -.-> C
   C -->|Origin Access Control| S[(Private S3 bucket)]
+  C -->|signed questions| L[Lambda in London]
+  L --> T[(DynamoDB spending limits)]
+  L --> B[Claude on Amazon Bedrock]
   C --> M[CloudWatch dashboard]
   G[Push to main] --> P[GitHub Actions: scan, deploy, check]
   P -->|temporary credentials through OIDC| F[CloudFormation]
@@ -26,7 +29,8 @@ flowchart LR
 | --- | --- | --- |
 | Private bucket behind CloudFront | S3 is never public, and every visit uses HTTPS | Slightly more setup than S3 website hosting |
 | One stack in us-east-1 | CloudFront only accepts certificates from there, so one region avoids passing values between two stacks | Files are stored in the US, which is fine for public content cached near visitors |
-| No WAF | There are no forms, API or database to attack | To be reviewed when a contact form is added |
+| No WAF | The one API has its own limits: 10 questions a minute and 10 cents a day for each visitor, and $10 a month for everyone | A determined attacker could use up the month's questions, but not run up the bill |
+| The assistant's address only accepts requests signed by CloudFront | No API Gateway, and no secret header to store or leak | The page has to send a hash of each question |
 | No second-region copy | Git holds everything, and the pipeline can rebuild the site from it | Slower recovery than a standby copy, acceptable for a portfolio |
 | No framework or build step | Fewer dependencies to patch, and a small page | Repeated markup is edited by hand |
 | Subdomain in its own DNS zone | This account controls only its own address, not the whole domain | One extra hosted zone to pay for |
@@ -58,7 +62,7 @@ flowchart LR
 | `site/` | The website. `photo.jpg` is the portrait, and `morithi-makgoba-cv.pdf` is the public CV. `streamdojo.html` is the case study |
 | `infra/bootstrap.yaml` | DNS zone and deployment roles, deployed once by hand |
 | `infra/website.yaml` | Certificate, bucket, CloudFront, DNS records and dashboard |
-| `assistant/` | The real AI assistant, being built on Amazon Bedrock. See its own README |
+| `assistant/` | The AI assistant, on Amazon Bedrock. Deployed with `assistant/deploy.sh`. See its own README |
 | `scripts/` | The private details check and the CodeQL gate |
 | `.github/workflows/deploy.yml` | Scan, deploy, then check the live site |
 
@@ -66,4 +70,4 @@ Before your first commit: `brew install pre-commit && pre-commit install`
 
 ## Remove it
 
-Delete the `portfolio-website` stack in us-east-1, then empty and delete the bucket, which is kept on purpose. Delete the `portfolio-bootstrap` stack last, then its hosted zone, which is also kept.
+Delete the `portfolio-assistant` stack in eu-west-2. Delete the `portfolio-website` stack in us-east-1, then empty and delete the bucket, which is kept on purpose. Delete the `portfolio-bootstrap` stack last, then its hosted zone, which is also kept.

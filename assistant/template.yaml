@@ -1,11 +1,15 @@
 # The assistant's backend. Runs in London (eu-west-2), separate from the website's own stack.
-#   question -> Lambda -> DynamoDB (spending limits) -> Bedrock Guardrails -> Claude -> checked answer
-# There is no public address yet. The website is connected in the next step.
+#   website -> CloudFront -> Lambda -> DynamoDB (spending limits) -> Bedrock Guardrails -> Claude -> checked answer
+# Only the website's own CloudFront distribution can call it. Nobody can reach the function directly.
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: Portfolio assistant - answers questions about Morithi from approved facts only
 
 Parameters:
+  SiteDistribution:
+    Type: String
+    AllowedPattern: ^E[A-Z0-9]+$
+    Description: The ID of the website's CloudFront distribution, the only thing allowed to ask questions
   ModelId:
     Type: String
     Default: eu.anthropic.claude-haiku-4-5-20251001-v1:0
@@ -110,6 +114,8 @@ Resources:
       Timeout: 28
       Tracing: Active
       LoggingConfig: { LogGroup: !Ref Logs }
+      # A web address that refuses anything not signed by AWS. CloudFront signs each question for the visitor
+      FunctionUrlConfig: { AuthType: AWS_IAM, InvokeMode: BUFFERED }
       Environment:
         Variables:
           TABLE: !Ref Counters
@@ -140,6 +146,27 @@ Resources:
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}
                 - !Sub arn:aws:bedrock:eu-*::foundation-model/${FoundationModel}
 
+  # CloudFront needs both of these to call a function's web address, and only this one distribution gets them
+  LetWebsiteUseAddress:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Ask
+      Action: lambda:InvokeFunctionUrl
+      FunctionUrlAuthType: AWS_IAM
+      Principal: cloudfront.amazonaws.com
+      SourceArn: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}
+  LetWebsiteAsk:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Ask
+      Action: lambda:InvokeFunction
+      InvokedViaFunctionUrl: true
+      Principal: cloudfront.amazonaws.com
+      SourceArn: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}
+
 Outputs:
+  Address:
+    Description: Saved as the GitHub variable ASSISTANT_DOMAIN, so the website knows where to send questions
+    Value: !Select [2, !Split ["/", !GetAtt AskUrl.FunctionUrl]]
   FunctionName:
     Value: !Ref Ask

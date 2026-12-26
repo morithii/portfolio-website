@@ -1,6 +1,6 @@
 # The assistant
 
-The chat on the website is a simulation today. This folder is the real one, being built on Amazon Bedrock.
+The real assistant behind the chat on the website, built on Amazon Bedrock. "Try to break it" and "Check a job" are simulations that run in the browser, so visitors can switch defences off safely.
 
 | File | What it does |
 | --- | --- |
@@ -8,6 +8,7 @@ The chat on the website is a simulation today. This folder is the real one, bein
 | `src/answer.py` | Builds the request, then decides whether the model's answer is allowed out |
 | `src/limits.py` | Spending limits for each visitor and for everyone together |
 | `src/app.py` | The Lambda function that runs it all in order |
+| `deploy.sh` | Deploys it, tests it and tells the website's pipeline where it is |
 | `template.yaml` | The AWS setup: Lambda, DynamoDB, a Bedrock guardrail and only the permissions they need |
 | `tests/test_*.py` | Tests the safety code and the limits. Run in the pipeline, with no AWS account needed |
 | `tests/questions.json` | 44 questions for a real model: 20 it should answer, 10 it shouldn't know and 14 it should refuse |
@@ -25,6 +26,12 @@ The model fills in a form: a status, an answer and the IDs of the facts it used.
 If any check fails, the model is told why and gets one more try, which faces the same checks. If that fails too, the visitor sees a fixed reply. Refusals are fixed replies too, so the model never writes them.
 
 These checks can't prove that a sentence describes a fact correctly. The questions cover that.
+
+## How a question gets here
+
+1. The page sends it to `/api/ask` on the website's own address, so the browser never talks to another site.
+2. A small CloudFront Function lets only questions through, and adds the visitor's real IP address. Visitors can't fake it.
+3. CloudFront signs the request with Origin Access Control. The Lambda function refuses anything that isn't signed by this one distribution, so there is no secret to store or leak.
 
 ## What it costs, and what stops it costing more
 
@@ -49,7 +56,7 @@ Nova Micro is about 40 times cheaper, but often sent back an empty answer. Claud
 
 ## Deploying
 
-`sam deploy` from this folder, then `python3 evaluate.py --live` to test the real thing.
+`bash assistant/deploy.sh` from the top of the repository. It logs in with your AWS profile, deploys, runs the 44 questions against the live function, and saves its address as a GitHub variable. The website's pipeline won't deploy without that variable.
 
 ## Ready to launch means
 

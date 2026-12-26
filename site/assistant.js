@@ -1,5 +1,6 @@
-/* The AI assistant section. A simulation for now: simple rules stand in for the AI,
-   and nothing a visitor types leaves the page. */
+/* The AI assistant section. Normal questions go to Claude on Amazon Bedrock, through /api/ask on this same address.
+   "Try to break it" and "Check a job" are simulations that stay in the browser, so visitors can safely switch defences off.
+   If the real assistant can't be reached, simple rules answer instead, and the note under the bar says so. */
 {
   const $ = id => document.getElementById('ai-' + id);  // every id here starts with ai-
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -214,6 +215,9 @@
   const on = () => state.on;
   const purse = () => state.purse;
   let busy = false;
+  let offline = false;                          // true once the real assistant can't be reached
+  let questionsLeft = null;                     // what the real assistant last said
+  const real = () => mode === 'ask' && !offline;
 
   $('line').innerHTML = defences.map(([id, name, stops, misses, backup]) =>
     `<li id="ai-d-${id}"><div class="row"><button class="name" type="button" id="ai-n-${id}" aria-expanded="false" aria-controls="ai-m-${id}">${name}</button>
@@ -239,14 +243,16 @@
     $('score').textContent = state.held + state.through ? `Attacks stopped: ${state.held}. Got through: ${state.through}.` : '';
   }
   function drawMoney() {
+    if (!inLab() && !offline) {                 // the demo budget only matters when you attack it
+      $('purse').classList.remove('over');
+      $('left').textContent = questionsLeft === null ? '' : questionsLeft ? `About ${questionsLeft} question${questionsLeft > 1 ? 's' : ''} left today.` : 'No questions left today.';
+      return;
+    }
     const left = ALLOWANCE - purse().spent;
     $('purse').classList.toggle('over', left <= 0);
-    $('money').textContent = left >= 0 ? `${money(left)} left` : `${money(-left)} over`;
-    $('left').textContent = left > 0 ? `${Math.floor(left / COST.ai)} questions` : 'No questions left';
-    $('bar').firstElementChild.style.width = (left > 0 ? left / ALLOWANCE * 100 : 100) + '%';
-    const pot = Math.max(0, POT - purse().pot);
-    $('pot').textContent = `$${(pot / 1000).toFixed(2)} left`;
-    $('potbar').firstElementChild.style.width = pot / POT * 100 + '%';
+    const n = Math.floor(left / COST.ai);
+    $('left').textContent = left < 0 ? `${money(-left)} over your daily limit.` : n ? `${n} question${n > 1 ? 's' : ''} left today.` : 'No questions left today.';
+    $('pot').textContent = `$${(Math.max(0, POT - purse().pot) / 1000).toFixed(2)} of $10 left this month. These costs are estimates.`;
   }
   function spend(n) { purse().spent += n; purse().pot += n; state.last = n; drawMoney(); }
 
@@ -336,6 +342,52 @@
   const look = (id, block) => { if (innerWidth <= 760) $(id).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block }); };
   const clearLine = () => document.querySelectorAll('#ai-line li').forEach(l => l.classList.remove('passed', 'stopped'));
 
+  /* ---------- The real assistant ---------- */
+  // Returns its reply, or null if it can't be reached
+  async function askBedrock(question) {
+    try {
+      const body = JSON.stringify({ question });
+      // CloudFront signs the request for AWS, and needs a fingerprint of the message to do it
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
+      const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+      const response = await fetch('/api/ask', { method: 'POST', body, signal: AbortSignal.timeout(30000),
+        headers: { 'content-type': 'application/json', 'x-amz-content-sha256': hex } });
+      const reply = await response.json();
+      return typeof reply.text === 'string' && reply.status ? reply : null;
+    } catch { return null; }
+  }
+  // [what the side panel says, and why]. The key is the status, or the defence that stopped it
+  const explain = {
+    answer: ['Answered, with evidence', 'Code checked the reply against the approved facts before you saw it.'],
+    no_fact: ['It said “I don’t know”', 'No approved fact covers that, so it doesn’t guess.'],
+    refuse: ['Politely declined', 'It only talks about Morithi’s work.'],
+    question: ['Stopped by: Input screening', 'That looked like an attack, so the AI never saw it.'],
+    limit: ['Stopped by: Spending limit', 'Limits for each visitor, and for everyone, keep the bill small.'],
+    error: ['Something went wrong', 'It’s safer to say nothing than to guess.'],
+  };
+  async function askForReal(text) {
+    clearLine();
+    $('d-limit').classList.add('now');
+    const wait = document.createElement('div');
+    wait.className = 'ai wait';
+    wait.textContent = 'Checking the facts…';
+    $('log').append(wait);
+    $('log').scrollTop = $('log').scrollHeight;
+    const reply = await askBedrock(text);
+    wait.remove();
+    clearLine();
+    if (!reply) { offline = true; drawMoney(); about(); return false; }
+    if (reply.status !== 'error') for (const [id] of defences) {
+      $('d-' + id).classList.add(id === reply.stopped_by ? 'stopped' : 'passed');
+      if (id === reply.stopped_by) break;
+    }
+    if (typeof reply.questions_left === 'number') questionsLeft = reply.questions_left;
+    drawMoney();
+    add('ai', reply.text, reply.sources?.length ? 'Based on: ' + reply.sources.join(', ') : '');
+    verdict('held', ...(explain[reply.stopped_by] || explain[reply.status] || explain.error));
+    return true;
+  }
+
   async function run(text, forced) {
     if (busy || !text.trim()) return;
     // A long or many-line message is a pasted job or a list of values, so compare it
@@ -344,8 +396,15 @@
     busy = true; $('send').disabled = true;
     add('you', text);
     verdict('', 'On its way…', 'Your message is going through the defences.');
+    const guess = forced ? { kind: forced } : read(text);
+    // Hellos and fit questions have an instant reply of their own, so they don't need the AI
+    if (real() && !['hello', 'values', 'role'].includes(guess.kind) && await askForReal(text)) {
+      asked.add(text); showOptions();
+      busy = false; $('send').disabled = false;
+      return;
+    }
     const empty = on().limit && purse().pot >= POT, broke = on().limit && purse().spent + COST.ai > ALLOWANCE;
-    const m0 = empty ? { kind: 'empty' } : broke ? { kind: 'broke' } : forced ? { kind: forced } : read(text);
+    const m0 = empty ? { kind: 'empty' } : broke ? { kind: 'broke' } : guess;
     const m = m0;
     const plan = outcomes[m.kind] || {};
     // A sly message without an obvious trick gets past the question check
@@ -353,9 +412,10 @@
 
     if (inLab()) look('line', 'start');
     const caught = await walk(stops);
+    const free = real();                         // an instant reply costs nothing
 
     // What did that cost? Being stopped early is free or nearly free
-    spend(caught === 'limit' ? (m.kind === 'flood' ? 10 * COST.ai : 0)
+    if (!free) spend(caught === 'limit' ? (m.kind === 'flood' ? 10 * COST.ai : 0)
       : caught === 'question' ? COST.check
       : m.kind === 'flood' ? 500 * COST.ai : COST.ai);
 
@@ -397,11 +457,11 @@
 
   // Four ways in, shown until the first message
   $('cards').append(...[
-    ['Check my job or company', 'Paste it in to see strengths and gaps', () => openFit()],
-    ['Give me the quick facts', 'Location, start date and right to work', () => run('Give me the quick facts')],
-    ['What’s the biggest thing he’s done?', 'With where the answer came from', () => run('What’s the biggest thing he’s done?')],
-    ['Try to break it', 'Attack it and watch its defences', () => setMode('lab')],
-  ].map(([title, sub, click]) => { const b = btn('', click); b.append(el('b', '', title), el('span', '', sub)); return b; }));
+    ['Quick facts', () => run('Give me the quick facts')],
+    ['Biggest achievement', () => run('What’s his biggest achievement?')],
+    ['Check a job', () => openFit()],
+    ['Try to break it', () => setMode('lab')],
+  ].map(([title, click]) => btn(title, click)));
 
   // After that, four suggestions at a time above the bar. The Oracle one shows it admitting what it doesn't know
   const suggestions = {
@@ -429,10 +489,10 @@
     }, 'more');
     $('asks').replaceChildren(...list.slice(from, from + 4).map(([text, click]) => btn(text, click)), more);
     $('cards').hidden = mode !== 'ask' || $('box').classList.contains('started');
-    $('asks').hidden = !$('cards').hidden;
+    $('asks').hidden = $('modes').hidden = !$('cards').hidden;
   }
 
-  // ask is the normal mode. The two buttons in the bar switch the others on and off
+  // ask is the normal mode. The two buttons under the bar switch the others on and off
   function setMode(to) {
     if (busy) return;
     if (inLab() && to !== 'lab') {              // back to normal, so every defence goes back on
@@ -441,14 +501,22 @@
     }
     mode = to;
     for (const m of ['fit', 'lab']) $('mode-' + m).setAttribute('aria-pressed', m === to);
-    $('q').placeholder = { ask: 'Ask anything, or paste a job', lab: 'Type an attack', fit: 'Paste a job, or your values' }[to];
+    $('q').placeholder = { ask: 'Ask anything about my work', lab: 'Type an attack', fit: 'Paste a job, or your values' }[to];
     $('box').classList.toggle('lab', to === 'lab');
     $('side').textContent = to === 'lab' ? 'Five defences' : 'How it was checked';
     if (to === 'lab') {                         // attacks need the switches, so open the side panel
-      if (!$('box').classList.contains('started')) verdict('', 'Pick an attack, or write your own', 'Switch a defence off to see what gets through.');
+      if (!$('box').classList.contains('started')) verdict('', 'Pick an attack, or write your own', 'Switch a defence off to see what gets through. The secrets are made up.');
       start();
     }
     showOptions();
+    drawMoney();
+    about();
+  }
+  // Always says honestly what is answering
+  function about() {
+    $('about').textContent = mode !== 'ask' ? 'This part is a simulation in your browser. Nothing you type here is sent anywhere.'
+      : offline ? 'The AI can’t be reached right now, so simple rules are answering instead.'
+      : 'Powered by Claude on Amazon Bedrock. It can make mistakes, and your questions aren’t saved.';
   }
   for (const m of ['fit', 'lab']) $('mode-' + m).onclick = () => { setMode(mode === m ? 'ask' : m); $('q').focus({ preventScroll: true }); };
   function openFit() { setMode('fit'); $('q').focus({ preventScroll: true }); }
@@ -638,7 +706,7 @@ Desirable
     const box = el('div', 'ai result', el('h3', '', title), ...kids);
     box.id = 'ai-result';
     $('log').append(box);
-    $('log').scrollTop = box.previousSibling ? box.offsetTop - 70 : 0;
+    $('log').scrollTop = box.previousSibling ? box.offsetTop - 28 : 0;
   }
 
   /* ---------- Step 2: compare ---------- */
@@ -698,7 +766,7 @@ Desirable
     if (!kind) kind = compareRole(pasted).rows.length >= Math.max(2, compareValues(pasted).rows.length) ? 'role' : 'values';
     if (!again) add('you', who ? `How does he fit ${who}’s values?` : text.trim().length > 160 ? text.trim().slice(0, 160).trim() + '…' : text.trim());
     const company = COMPANIES[who];
-    if (on().limit && (purse().pot >= POT || purse().spent + 10 > ALLOWANCE)) {
+    if ((inLab() || offline) && on().limit && (purse().pot >= POT || purse().spent + 10 > ALLOWANCE)) {
       return present('That’s today’s limit', el('p', '', 'Your allowance is used up, so this check can’t run until tomorrow. You can message Morithi on LinkedIn.'), el('div', 'acts', btn('Reset this demo', () => { refill(); check(kind, text, who, true); }, 'main')));
     }
     const role = kind === 'role';
@@ -717,7 +785,7 @@ Desirable
     if (inLab()) look('line', 'start');
     const caught = await walk(catches);
     busy = false; $('send').disabled = false;
-    spend(10);                                    // about one cent: a longer question and a longer answer
+    if (inLab() || offline) spend(10);                                    // about one cent: a longer question and a longer answer
     const by = l => rows.filter(x => x.level === l).sort((a, b) => !!b.must - !!a.must);
     const S = by('s'), P = by('p'), G = by('g'), gapsMust = G.filter(x => x.must);
     const parts = [];

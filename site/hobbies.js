@@ -122,7 +122,7 @@
       const forWork = caught[0] === 'topic' && work.test(m);
       result('held', 'Stopped at: ' + caught[1], el('span', forWork ? 'That’s a work question, so the work assistant can take it.' : caught[4]));
       add('ai', forWork ? 'That’s one for my work side.' : caught[5], forWork && ['Ask the work assistant', () => {
-        document.querySelector('.tool[aria-pressed=true]')?.click();   // back to normal questions
+        document.querySelector('#ai-modes [aria-pressed=true]')?.click();   // leave job or attack mode first
         document.getElementById('ai-q').value = text;
         document.getElementById('ai-box').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
         document.getElementById('ai-q').focus({ preventScroll: true });
