@@ -367,3 +367,5 @@ footer a:first-child { margin-left: 0; }
 /* CloudClub logo beside the name */
 .brand { grid-template-columns: auto 1fr; column-gap: 14px; }
 .brand .mark { grid-row: 1 / 3; align-self: center; width: 66px; height: 44px; }
+.explore { margin-top: 14px; color: var(--soft); }
+.explore a { font-weight: 600; }

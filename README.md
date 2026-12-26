@@ -71,3 +71,8 @@ Before your first commit: `brew install pre-commit && pre-commit install`
 ## Remove it
 
 Delete the `portfolio-assistant` stack in eu-west-2. Delete the `portfolio-website` stack in us-east-1, then empty and delete the bucket, which is kept on purpose. Delete the `portfolio-bootstrap` stack last, then its hosted zone, which is also kept.
+
+## Icons
+
+The AWS service icons on the Experience page come from the official AWS Architecture Icons. The others come from
+[Simple Icons](https://simpleicons.org) and [Devicon](https://devicon.dev). Each logo belongs to its owner.

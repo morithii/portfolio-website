@@ -78,8 +78,22 @@ class Limits:
         """Swaps the amount set aside for the real cost. Returns what this visitor has left today."""
         spent = 0
         for name in ("month", "visitor"):
-            item = self.db.update_item(
+            item = self._update(
                 TableName=self.table, Key={"id": {"S": keys[name]}}, UpdateExpression="ADD used :change",
                 ExpressionAttributeValues={":change": {"N": str(cost - reserved)}}, ReturnValues="UPDATED_NEW")
             spent = int(item["Attributes"]["used"]["N"])
         return max(0, self.visitor_limit - spent)
+
+    def _update(self, **change) -> dict:
+        """Changes one counter. If another question is changing it at that moment, waits and tries again.
+
+        DynamoDB rejects the change without making it, so trying again can't count anything twice.
+        """
+        for attempt in range(5):
+            try:
+                return self.db.update_item(**change)
+            except self.db.exceptions.TransactionConflictException:
+                if attempt == 4:
+                    raise
+                time.sleep(random.uniform(0.02, 0.08) * 2 ** attempt)   # noqa: S311  spreading out retries, not a secret
+        raise AssertionError("not reached")

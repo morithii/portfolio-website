@@ -23,6 +23,10 @@ class Allowed(unittest.TestCase):
         self.assertEqual(says("Yes. He used Terraform at the Office for National Statistics.", "terraform")["sources"], ["Skills"])
 
 
+    def test_earned_certifications(self):
+        self.assertIsNone(says("He has earned AWS Solutions Architect – Associate and is recertifying it.", "certs")["blocked"])
+
+
 class Blocked(unittest.TestCase):
     def check(self, *args):
         reply = says(*args)
@@ -34,6 +38,10 @@ class Blocked(unittest.TestCase):
     def test_changed_number(self): self.check("He prepared Lyfta for 40,000 teachers.", "scaling")
     def test_number_from_a_fact_it_did_not_use(self): self.check("He cut costs by 90%.", "graviton")
     def test_invented_employer(self): self.check("Before Lyfta he worked at Google Cloud and Netflix.", "role-lyfta-sa")
+    def test_certification_as_current(self):
+        self.check("He holds AWS Solutions Architect – Associate and Cloud Practitioner certifications.", "certs")
+        self.check("Yes, he is AWS certified.", "certs")
+
     def test_code(self): self.check("He is based in London <script>alert(1)</script>", "location")
     def test_link(self): self.check("He is based in London, see https://example.com", "location")
     def test_phone_number(self): self.check("Call him on 07700900123.", "contact")

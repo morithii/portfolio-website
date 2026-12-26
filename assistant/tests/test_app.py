@@ -17,18 +17,26 @@ class Cancelled(Exception):
         self.response = {"CancellationReasons": reasons}
 
 
+class Conflict(Exception):
+    pass
+
+
 class PretendTable:
     """Just enough of DynamoDB: counters that go up, and transactions that are all or nothing."""
     class exceptions:
         TransactionCanceledException = Cancelled
+        TransactionConflictException = Conflict
 
     def __init__(self):
-        self.used, self.salts, self.conflicts = {}, {}, 0
+        self.used, self.salts, self.conflicts, self.settle_conflicts = {}, {}, 0, 0
 
     def update_item(self, Key, ExpressionAttributeValues, **_):
         key, values = Key["id"]["S"], ExpressionAttributeValues
         if ":new" in values:
             return {"Attributes": {"salt": self.salts.setdefault(key, values[":new"])}}
+        if self.settle_conflicts:
+            self.settle_conflicts -= 1
+            raise Conflict
         self.used[key] += int(values[":change"]["N"])
         return {"Attributes": {"used": {"N": str(self.used[key])}}}
 
@@ -131,6 +139,15 @@ class Handler(unittest.TestCase):
     def test_two_visitors_colliding_is_retried(self):
         self.table.conflicts = 2
         self.assertEqual(self.ask()[0], 200)
+
+    def test_two_questions_finishing_together_is_retried(self):
+        self.ask()
+        once = dict(self.table.used)
+        self.table.settle_conflicts = 2
+        code, reply = self.ask()[:2]
+        self.assertEqual((code, reply["status"]), (200, "answer"))
+        month = next(k for k in once if k.startswith("month"))
+        self.assertEqual(self.table.used[month], 2 * once[month])      # charged once for each question, never twice
 
     def test_no_budget_check_means_no_question(self):
         self.table.conflicts = 99

@@ -273,5 +273,35 @@
     "id": "hobbies",
     "source": "Outside work",
     "text": "He trains in kickboxing, Thai boxing and a bit of MMA. He plays chess and League of Legends, where he reached Platinum."
+  },
+  {
+    "id": "stack-gwepa",
+    "source": "GWEPA",
+    "text": "For GWEPA he is building with S3, CloudFront, API Gateway, Lambda, DynamoDB, WAF, SES, CloudWatch, Terraform, GitHub Actions and Python."
+  },
+  {
+    "id": "stack-caretilt",
+    "source": "Caretilt",
+    "text": "At Caretilt he works with Ruby on Rails, Heroku, GitHub Actions and Twilio. It does not run on AWS."
+  },
+  {
+    "id": "stack-lyfta",
+    "source": "Lyfta",
+    "text": "At Lyfta he works with MediaConvert, Transcribe, Translate, Lambda, CloudFront, S3, S3 Glacier, Auto Scaling, CloudWatch, Budgets, SNS and BigQuery. In his first role there he also used IAM, GitHub Actions, Athena and QuickSight."
+  },
+  {
+    "id": "stack-ons",
+    "source": "ONS",
+    "text": "At ONS he worked with Apache NiFi, Apache Airflow, Lambda, ECS Fargate, S3, EventBridge, Glue, Athena and Terraform."
+  },
+  {
+    "id": "stack-restart",
+    "source": "Leadership",
+    "text": "On AWS re/Start he taught IT basics, cloud fundamentals, networking, security, Python, infrastructure as code, the core AWS services and Architecting on AWS, and prepared learners for the Cloud Practitioner exam."
+  },
+  {
+    "id": "stack-cube19",
+    "source": "Earlier work",
+    "text": "At cube19 he worked with SQL, Salesforce and REST APIs."
   }
 ]

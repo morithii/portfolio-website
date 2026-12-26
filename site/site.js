@@ -61,9 +61,25 @@
     });
   }
 
-  // Select a diagram to see it large
+  // Select a diagram to see it large. A project with several diagrams gets a button for each
   document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
-    $('zoom').querySelector('.diagram').replaceChildren(b.firstElementChild.cloneNode());
+    const card = b.firstElementChild, holder = $('zoom').querySelector('.diagram');
+    const views = b.dataset.zoom ? b.dataset.zoom.split(',').map(v => v.split('|')) : [];
+    const show = (src, name, button) => {
+      const img = new Image();
+      img.src = src;
+      img.alt = name ? `${name} diagram` : card.alt;
+      holder.replaceChildren(img);
+      for (const o of $('views').children) o.setAttribute('aria-pressed', o === button);
+    };
+    $('views').replaceChildren(...views.map(([src, name]) => {
+      const o = document.createElement('button');
+      o.type = 'button';
+      o.textContent = name;
+      o.onclick = () => show(src, name, o);
+      return o;
+    }));
+    views.length ? show(...views[0], $('views').firstChild) : show(card.src);
     $('zoom').showModal();
   });
 

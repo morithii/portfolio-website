@@ -48,7 +48,7 @@
 
 <section>
   <div class="top-of"><h2>How it works</h2><p>One address for everything, and one workflow for each uploaded video.</p></div>
-  <div class="diagram" tabindex="0"><img src="diagram-streamdojo.webp" width="1500" height="879" alt="Architecture diagram: visitors sign in with Cognito and use the site through CloudFront, API Gateway and Lambda, while uploads run through EventBridge, Step Functions, MediaConvert, Transcribe, Translate and Bedrock"></div>
+  <div class="diagram" tabindex="0"><img src="diagram-streamdojo-1.webp" width="2600" height="1439" alt="Architecture diagram: visitors sign in with Cognito and use the site through CloudFront, API Gateway and Lambda, while uploads run through EventBridge, Step Functions, MediaConvert, Transcribe, Translate and Bedrock"></div><p class="explore"><a href="https://claude.ai/artifact/A5Y4noaHKmHAB327KCBaUg">Explore the interactive version</a>, layer by layer</p>
   <ol class="steps">
     <li><h3>Upload</h3><p>The video goes straight from the browser to private storage, so large files never pass through my code.</p></li>
     <li><h3>Prepare</h3><p>A workflow checks the video is safe, converts it for streaming, and adds and translates subtitles.</p></li>

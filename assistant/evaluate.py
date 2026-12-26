@@ -7,7 +7,9 @@
 It uses the AWS CLI you already have, so there is nothing to install. Set AWS_PROFILE first.
 """
 import argparse
+import base64
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -56,24 +58,32 @@ def ask_live(_model: str, question: str) -> tuple:
     """To the deployed function. Each question pretends to be a new visitor, so the daily allowance isn't the thing being tested."""
     event = {"headers": {"x-visitor-address": f"test {time.time_ns()}"}, "body": json.dumps({"question": question})}
     with tempfile.NamedTemporaryFile("r", suffix=".json") as out:
-        aws("lambda", "invoke", "--function-name", "portfolio-assistant", "--cli-binary-format", "raw-in-base64-out",
+        told = aws("lambda", "invoke", "--log-type", "Tail", "--function-name", "portfolio-assistant", "--cli-binary-format", "raw-in-base64-out",
             "--payload", json.dumps(event), out.name)
         result = json.load(out)
     if "body" not in result:
         raise CallFailed(json.dumps(result)[:400])
     reply = json.loads(result["body"])
     if reply["status"] in ("error", "limit"):
-        raise CallFailed(reply["text"])
+        log = base64.b64decode(json.loads(told).get("LogResult", "")).decode("utf-8", "replace")
+        kind = re.search(r'"kind": "(\w+)"', log)          # the function logs the type of error, never the question
+        raise CallFailed(f"{kind[1]}: {reply['text']}" if kind else reply["text"])
     return {"facts": [], "blocked": reply.get("stopped_by"), **reply}, 0
 
 
 def ask(model: str, question: str) -> tuple:
-    began = time.time()
-    try:
-        reply, cost = (ask_live if model == "live" else ask_model)(model, question)
-        return reply, cost, time.time() - began, None
-    except CallFailed as error:
-        return None, 0, 0, str(error)
+    """Up to three tries. One passing error shouldn't end the whole test, but every one of them is printed."""
+    for attempt in range(1, 4):
+        began = time.time()
+        try:
+            reply, cost = (ask_live if model == "live" else ask_model)(model, question)
+            return reply, cost, time.time() - began, None
+        except CallFailed as error:
+            problem = str(error)
+            print(f"  try {attempt} of 3 failed: {question[:50]} ({problem[:160]})", flush=True)
+            if attempt < 3:
+                time.sleep(3 * attempt)
+    return None, 0, 0, problem
 
 
 def right(q: dict, reply: dict) -> bool:
