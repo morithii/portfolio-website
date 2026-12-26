@@ -23,32 +23,48 @@
   $('menu').onclick = () => menu(!$('nav').classList.contains('open'));
   $('nav').onclick = e => { if (e.target.closest('a')) menu(false); };
 
-  // Underline the section being read
-  const links = [...$('nav').querySelectorAll('a')];
-  const spy = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) links.forEach(a => a.toggleAttribute('data-on', a.hash === '#' + e.target.id));
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach(a => spy.observe(document.querySelector(a.hash)));
+  // Mark the current page in the menu, name it in the browser tab, and tell screen readers
+  const links = [...$('nav').querySelectorAll('a')], name = document.title;
+  const arrive = moved => {
+    const at = root.dataset.at, group = at === 'job' || at === 'attack' ? 'assistant' : at;   // the assistant has three pages
+    for (const a of links) {
+      const here = a.hash === '#' + group;
+      a.toggleAttribute('data-on', here);
+      here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      if (here) document.title = at === 'home' ? name : a.textContent + ', Morithi Makgoba';
+    }
+    if (moved && !document.querySelector('dialog[open]')) { const page = $(at); page.tabIndex = -1; page.focus({ preventScroll: true }); }
+  };
+  addEventListener('pagechange', () => arrive(true));
+  arrive(false);
 
-  // Projects: one at a time. Arrow keys move through the list
-  const picks = [...document.querySelectorAll('.picks button')];
-  const pick = b => picks.forEach(o => {
-    o.setAttribute('aria-selected', o === b);
-    o.tabIndex = o === b ? 0 : -1;
-    $(o.getAttribute('aria-controls')).hidden = o !== b;
-  });
-  picks.forEach((b, i) => {
-    b.onclick = () => {
-      pick(b);
-      if (innerWidth <= 860) $(b.getAttribute('aria-controls')).scrollIntoView({ block: 'start' });
-    };
-    b.onkeydown = e => {
-      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      const next = picks[(i + step + picks.length) % picks.length];
-      pick(next); next.focus();
-    };
+  // Projects and jobs: one at a time. Arrow keys move through the list
+  for (const list of document.querySelectorAll('.picks')) {
+    const picks = [...list.querySelectorAll('button')];
+    const pick = b => picks.forEach(o => {
+      o.setAttribute('aria-selected', o === b);
+      o.tabIndex = o === b ? 0 : -1;
+      $(o.getAttribute('aria-controls')).hidden = o !== b;
+    });
+    picks.forEach((b, i) => {
+      b.onclick = () => {
+        pick(b);
+        if (innerWidth <= 860) $(b.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest' });
+      };
+      b.onkeydown = e => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = picks[(i + step + picks.length) % picks.length];
+        pick(next); next.focus();
+      };
+    });
+  }
+
+  // Select a diagram to see it large
+  document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
+    $('zoom').querySelector('.diagram').replaceChildren(b.firstElementChild.cloneNode());
+    $('zoom').showModal();
   });
 
   // Project pop-ups. Clicking outside closes them

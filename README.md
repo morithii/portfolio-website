@@ -59,7 +59,7 @@ flowchart LR
 
 | Path | What it holds |
 | --- | --- |
-| `site/` | The website. `photo.jpg` is the portrait, and `morithi-makgoba-cv.pdf` is the public CV. `streamdojo.html` is the case study |
+| `site/` | The website. `photo.jpg` is the portrait, and `morithi-makgoba-cv.pdf` is the public CV. `streamdojo.html` is the case study. `pages.js` and `pages.css` split `index.html` into separate pages that each fit one screen |
 | `infra/bootstrap.yaml` | DNS zone and deployment roles, deployed once by hand |
 | `infra/website.yaml` | Certificate, bucket, CloudFront, DNS records and dashboard |
 | `assistant/` | The AI assistant, on Amazon Bedrock. Deployed with `assistant/deploy.sh`. See its own README |
