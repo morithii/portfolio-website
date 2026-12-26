@@ -2,7 +2,7 @@
   {
     "id": "ons-ingest",
     "source": "ONS",
-    "text": "At the Office for National Statistics he was one of a four-person DevOps team. He led the evaluation of AWS options for moving data ingest off local servers. The move automated over half of the manual work."
+    "text": "At the Office for National Statistics he was one of a four-person DevOps team. He led the evaluation of AWS options for moving data ingest off local servers. The move to AWS automated over half of the manual work."
   },
   {
     "id": "cost-spike",

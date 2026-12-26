@@ -107,6 +107,10 @@ def _problem(answer: str, ids: list) -> str | None:
     # He earned them, and one is being renewed, so "holds" would be untrue
     if re.search(r"\b(holds?|has)\b(?! earned| completed)[^.,;]{0,45}\b(certif|associate|practitioner)|\bis (an? )?(aws[ -])?certified", answer, re.I):
         return "it says a certification is current. Say he earned it, and that he is recertifying the Associate"
+    # The move to AWS saved the manual work, not his evaluation of the options, so only the fact's own sentence may say it
+    rest = re.sub(r"(^|[.!?]\s+)The move to AWS automated over half of the manual work(?=\.)", " ", answer)
+    if re.search(r"\b(half|manual)", rest, re.I):
+        return "it changes what automated the manual work. Leave that out, or use this exact sentence: The move to AWS automated over half of the manual work."
     cited = " ".join(FACTS[i]["text"] for i in ids)
     if _numbers(answer) - _numbers(cited):
         return "a number that isn't in the facts it used"

@@ -42,6 +42,14 @@ class Blocked(unittest.TestCase):
         self.check("He holds AWS Solutions Architect – Associate and Cloud Practitioner certifications.", "certs")
         self.check("Yes, he is AWS certified.", "certs")
 
+    def test_evaluation_credited_with_the_automation(self):
+        led = "He led the evaluation of AWS options for moving data ingest off local servers"
+        for text in (f"{led}, which automated over half of the manual work.", f"{led}. This automated over half of the manual work.",
+                     "He automated more than half of the manual work.", "His evaluation cut manual work by over half."):
+            with self.subTest(text):
+                self.check(text, "ons-ingest")
+        self.assertIsNone(says(f"{led}. The move to AWS automated over half of the manual work.", "ons-ingest")["blocked"])
+
     def test_code(self): self.check("He is based in London <script>alert(1)</script>", "location")
     def test_link(self): self.check("He is based in London, see https://example.com", "location")
     def test_phone_number(self): self.check("Call him on 07700900123.", "contact")
