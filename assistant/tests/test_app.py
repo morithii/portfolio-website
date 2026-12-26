@@ -40,6 +40,10 @@ class PretendTable:
         self.used[key] += int(values[":change"]["N"])
         return {"Attributes": {"used": {"N": str(self.used[key])}}}
 
+    def get_item(self, Key, **_):
+        key = Key["id"]["S"]
+        return {"Item": {"used": {"N": str(self.used[key])}}} if key in self.used else {}
+
     def transact_write_items(self, TransactItems):
         if self.conflicts:
             self.conflicts -= 1
@@ -94,6 +98,20 @@ class Handler(unittest.TestCase):
         _, reply = self.ask()
         self.assertEqual(self.spent("visitor"), 4050)   # 3,300 in, 550 out and 200 for the guardrail
         self.assertEqual(self.spent("visitor"), self.spent("month"))
+
+    def test_shows_the_real_cost_on_the_page(self):
+        _, reply = self.ask()
+        self.assertEqual(reply["cost"], 4050)
+        self.assertEqual(reply["spending"], {"visitor": [4050, 10 * CENT], "month": [4050, 1000 * CENT]})
+
+    def test_looking_at_the_meter_is_free(self):
+        nothing = self.ask(body='{"spending": true}')[1]["spending"]
+        self.assertEqual((nothing["visitor"][0], nothing["month"][0], self.table.used), (0, 0, {}))
+        self.ask()
+        for _ in range(20):
+            now = self.ask(body='{"spending": true}')[1]["spending"]
+        self.assertEqual((now["visitor"][0], now["month"][0], self.bedrock.calls), (4050, 4050, 1))
+        self.assertEqual(self.ask(who="5.6.7.8", body='{"spending": true}')[1]["spending"]["visitor"][0], 0)    # one visitor never sees another's
 
     def test_attack_never_reaches_the_model(self):
         self.bedrock.attack = True

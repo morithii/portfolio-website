@@ -51,9 +51,9 @@ def limits() -> Limits:
     return _made["limits"]
 
 
-def questions_left(left: int) -> int:
+def questions_left(remaining: int) -> int:
     """Roughly how many more questions fit. Each one needs room for the most it could cost."""
-    return 0 if left < MOST else (left - MOST) // TYPICAL + 1
+    return 0 if remaining < MOST else (remaining - MOST) // TYPICAL + 1
 
 
 def looks_like_an_attack(question: str) -> bool:
@@ -73,14 +73,28 @@ def log(**facts) -> None:
     print(json.dumps(facts))
 
 
-def read_question(event: dict) -> str | None:
+def spending(spent: dict) -> dict:
+    """The numbers behind the meter on the page, in millionths of a dollar: [spent, limit]."""
+    return {"visitor": [max(0, spent["visitor"]), limits().visitor_limit], "month": [max(0, spent["month"]), limits().month_limit]}
+
+
+def left(spent: dict) -> int:
+    return max(0, limits().visitor_limit - spent["visitor"])
+
+
+def read_message(event: dict) -> dict:
     body = event.get("body") or ""
     try:
         if event.get("isBase64Encoded"):
             body = base64.b64decode(body).decode("utf-8")
-        question = json.loads(body)["question"]
-    except (ValueError, KeyError, TypeError):
-        return None
+        message = json.loads(body)
+    except ValueError:
+        return {}
+    return message if isinstance(message, dict) else {}
+
+
+def read_question(message: dict) -> str | None:
+    question = message.get("question")
     if not isinstance(question, str) or not question.strip() or len(question) > MAX_QUESTION:
         return None
     return question.strip()
@@ -88,11 +102,20 @@ def read_question(event: dict) -> str | None:
 
 def handler(event: dict, _context) -> dict:
     began = time.time()
-    question = read_question(event)
-    if question is None:
-        return respond(400, "error", f"Please send a question of up to {MAX_QUESTION} characters.")
+    message = read_message(event)
     # Set by CloudFront, which overwrites anything the visitor sends under this name
     address = (event.get("headers") or {}).get("x-visitor-address", "unknown")
+
+    if message.get("spending") is True:          # the page asking what to show on the meter. No AI involved
+        try:
+            return respond(200, "spending", "", spending=spending(limits().spent(address)))
+        except Exception as error:    # noqa: BLE001  the page can manage without it
+            log(result="error", kind=type(error).__name__)
+            return respond(502, "error", PROBLEM)
+
+    question = read_question(message)
+    if question is None:
+        return respond(400, "error", f"Please send a question of up to {MAX_QUESTION} characters.")
 
     try:
         keys = limits().reserve(address, MOST)
@@ -107,14 +130,15 @@ def handler(event: dict, _context) -> dict:
     cost = GUARDRAIL_COST
     try:
         if looks_like_an_attack(question):
-            left = limits().settle(keys, MOST, cost)
+            spent = limits().settle(keys, MOST, cost)
             log(result="refuse", stopped_by="question", cost=cost)
-            return respond(200, "refuse", REPLIES["refuse"], stopped_by="question", questions_left=questions_left(left))
+            return respond(200, "refuse", REPLIES["refuse"], stopped_by="question", questions_left=questions_left(left(spent)),
+                           cost=cost, spending=spending(spent))
 
         model = os.environ["MODEL_ID"]
         reply, used = answer(question, lambda **request: client("bedrock-runtime").converse(modelId=model, **request))
         cost = math.ceil(round(used["inputTokens"] * PRICE_IN + used["outputTokens"] * PRICE_OUT, 6)) + GUARDRAIL_COST
-        left = limits().settle(keys, MOST, cost)
+        spent = limits().settle(keys, MOST, cost)
     except Exception as error:        # noqa: BLE001  the visitor gets a polite reply whatever broke, and the alarm sees the log
         log(result="error", kind=type(error).__name__)
         return respond(502, "error", PROBLEM)
@@ -123,4 +147,4 @@ def handler(event: dict, _context) -> dict:
     log(result=reply["status"], stopped_by=stopped_by, blocked=reply["blocked"], facts=reply["facts"], cost=cost,
         tokens_in=used["inputTokens"], tokens_out=used["outputTokens"], seconds=round(time.time() - began, 2))
     return respond(200, reply["status"], reply["text"], facts=reply["facts"], sources=reply["sources"], stopped_by=stopped_by,
-                   questions_left=questions_left(left))
+                   questions_left=questions_left(left(spent)), cost=cost, spending=spending(spent))

@@ -68,6 +68,7 @@
     <div class="quiet" id="ai-asks" role="group" aria-label="Suggestions"></div>
     <form class="prompt" id="ai-form"><textarea id="ai-q" rows="1" maxlength="8000" aria-label="Your question" placeholder="Ask anything about my work"></textarea><button class="send" id="ai-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>
     <div class="foot"><button type="button" class="plain" id="ai-new" hidden>New chat</button><p class="small" id="ai-about"></p></div>
+    <div class="spend" aria-label="What this costs"><div><p>You, today <b id="ai-mine">10 cents</b></p><i><i id="ai-mine-bar"></i></i></div><div><p>All visitors, this month <b id="ai-all">$10 at most</b></p><i><i id="ai-all-bar"></i></i></div><button type="button" class="plain" id="ai-why">How I keep it cheap and safe</button></div>
   </div></div>
 </section>
 <section id="job" data-page aria-labelledby="job-h">
@@ -101,6 +102,14 @@
   </div>
 </section>
 <dialog class="modal" id="try-panel" aria-labelledby="try-panel-title"><form method="dialog"><button aria-label="Close">×</button></form><h3 id="try-panel-title">The five defences</h3><div id="try-panel-body"></div></dialog>
+<dialog class="modal" id="ai-costs" aria-labelledby="ai-costs-title"><form method="dialog"><button aria-label="Close">×</button></form><h3 id="ai-costs-title">Cheap to run, hard to abuse</h3><div class="costs">
+  <div><h4>Limits that stop, not just warn</h4><p>10 cents a day for each visitor and $10 a month for everyone. The most a question could cost is set aside before the AI is called, so a flood of questions can’t run up a bill.</p></div>
+  <div><h4>The cheapest check goes first</h4><p>The limits come first, then the screening, and only then the AI. An obvious attack is stopped for about 0.02 cents, instead of about 0.4 for an answer.</p></div>
+  <div><h4>Common questions are free</h4><p>I’ve already written answers to the suggested questions. They appear instantly, cost nothing and can’t be tricked.</p></div>
+  <div><h4>No servers waiting</h4><p>It runs on AWS Lambda and DynamoDB, so there’s almost nothing to pay when nobody is asking.</p></div>
+  <div><h4>At 100 times the traffic</h4><p>I’d reuse answers to repeated questions, and split the monthly counter. Every question updates that one row today, so it would be the first thing to slow down.</p></div>
+  <div><h4>The trade-off</h4><p>I tested a model about 40 times cheaper. It answered 7 of 20 fair questions, against 19 of 20 for this one, so I paid for the better model and capped the spending.</p></div>
+</div></dialog>
 
 <!-- Projects: one at a time, led by its architecture diagram -->
 <section id="projects" data-page aria-labelledby="work-h">

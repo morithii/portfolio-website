@@ -40,6 +40,9 @@ About 0.4 US cents a question. The most a question could cost is set aside in Dy
 - 10 cents a day for each visitor, and 10 questions a minute
 - $10 a month for everyone together, which is the limit that protects the bill
 - `MonthLimit=0` switches it off
+- The suggested questions have answers written by hand, so they never call the model. Visitors can still choose to ask the AI
+
+Every reply carries its real cost, and the page shows it, with what the visitor has spent today and what everyone has spent this month. Opening the page reads those two counters and nothing else, so looking is free.
 
 Questions are never stored or logged. IP addresses are hashed with a random value that changes daily.
 

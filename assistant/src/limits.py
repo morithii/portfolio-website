@@ -74,15 +74,21 @@ class Limits:
                     raise
                 time.sleep(random.uniform(0.02, 0.08) * 2 ** attempt)   # noqa: S311  spreading out retries, not a secret
 
-    def settle(self, keys: dict, reserved: int, cost: int) -> int:
-        """Swaps the amount set aside for the real cost. Returns what this visitor has left today."""
-        spent = 0
+    def settle(self, keys: dict, reserved: int, cost: int) -> dict:
+        """Swaps the amount set aside for the real cost. Returns what this visitor and everyone together have now spent."""
+        spent = {}
         for name in ("month", "visitor"):
             item = self._update(
                 TableName=self.table, Key={"id": {"S": keys[name]}}, UpdateExpression="ADD used :change",
                 ExpressionAttributeValues={":change": {"N": str(cost - reserved)}}, ReturnValues="UPDATED_NEW")
-            spent = int(item["Attributes"]["used"]["N"])
-        return max(0, self.visitor_limit - spent)
+            spent[name] = int(item["Attributes"]["used"]["N"])
+        return spent
+
+    def spent(self, address: str) -> dict:
+        """What has been spent so far, for the meter on the page. Only reads, so looking never uses up anyone's allowance."""
+        keys = self.keys(address)
+        found = {name: self.db.get_item(TableName=self.table, Key={"id": {"S": keys[name]}}).get("Item", {}) for name in ("month", "visitor")}
+        return {name: int(item.get("used", {"N": "0"})["N"]) for name, item in found.items()}
 
     def _update(self, **change) -> dict:
         """Changes one counter. If another question is changing it at that moment, waits and tries again.

@@ -13,8 +13,9 @@
   const seeAlso = [[/StreamDojo|project/i, 'projects', 'See the projects'], [/How I design/, 'design', 'See how I design'], [/Outside work/, 'hobbies', 'See my hobbies'],
     [/Skills/, 'skills', 'See my skills'], [/CV|Lyfta|ONS|Caretilt|GWEPA|Training|Earlier|Leadership|Client|Certif/, 'experience', 'See my experience'], [/Contact|Availab|Quick/, 'contact', 'Get in touch']];
 
-  // Adds one message. textContent only, so a message can never become page code. more is one [page, words] link underneath
-  function add(who, text, more) {
+  // Adds one message. textContent only, so a message can never become page code.
+  // more is one [page, words] link underneath, cost is what the answer cost, and again is a button to run next to it
+  function add(who, text, more, cost, again) {
     const d = document.createElement('div');
     d.className = who;
     if (who === 'ai') text.split(' ').forEach((word, i) => {   // answers appear a word at a time
@@ -24,11 +25,11 @@
       d.append(i ? ' ' : '', w);
     });
     else d.textContent = text;
-    if (more) {
-      const s = document.createElement('small'), a = document.createElement('a');
-      a.href = '#' + more[0];
-      a.textContent = more[1];
-      s.append(a);
+    if (more || cost) {
+      const s = document.createElement('small');
+      if (more) { const a = document.createElement('a'); a.href = '#' + more[0]; a.textContent = more[1]; s.append(a); }
+      if (cost) { const c = document.createElement('em'); c.textContent = cost; s.append(c); }
+      if (again) { const b = document.createElement('button'); b.type = 'button'; b.className = 'plain'; b.textContent = again[0]; b.onclick = again[1]; s.append(b); }
       d.append(s);
     }
     $('log').append(d);
@@ -38,10 +39,28 @@
   }
   const linkFor = source => seeAlso.find(([re]) => re.test(source))?.slice(1);
 
-  // Returns the real assistant's reply, or null if it can't be reached
-  async function askBedrock(question) {
+  // The meter: what this visitor has spent today, and what everyone has spent this month. Money arrives in millionths of a dollar
+  const cents = n => (n / 10000).toFixed(n && n < 1000 ? 2 : 1).replace(/\.0$/, '');
+  function meter(spending) {
+    if (!spending) return;
+    const { visitor: [mine, myLimit], month: [all, allLimit] } = spending;
+    $('mine').textContent = `${cents(mine)} of ${cents(myLimit)} cents`;
+    $('all').textContent = `$${(all / 1e6).toFixed(2)} of $${allLimit / 1e6}`;
+    $('mine-bar').style.width = Math.min(100, 100 * mine / myLimit) + '%';
+    $('all-bar').style.width = Math.min(100, 100 * all / allLimit) + '%';
+  }
+  // When the page is opened, the meter is filled with the real numbers. Looking is free
+  let looked = false;
+  async function look() {
+    if (looked || document.documentElement.dataset.at !== 'assistant') return;
+    looked = true;
+    meter((await send({ spending: true }))?.spending);
+  }
+
+  // Sends one message to the real assistant. Returns its reply, or null if it can't be reached
+  async function send(message) {
     try {
-      const body = JSON.stringify({ question });
+      const body = JSON.stringify(message);
       // CloudFront signs the request for AWS, and needs a fingerprint of the message to do it
       const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
       const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -61,7 +80,8 @@
     add('ai', plan[id][1], isAttack(guess.kind) ? ['attack', `Stopped by the ${nameOf(id)}. See how`] : null);
   }
 
-  async function run(text) {
+  // useAI skips the saved answers
+  async function run(text, useAI) {
     text = text.trim();
     if (busy || !text) return;
     // Long or many-line messages are pasted jobs, which have a page of their own
@@ -74,16 +94,23 @@
     gates.clear();
     if (guess.kind === 'hello') add('ai', 'Hello! Ask me anything about Morithi’s work.');
     else if (guess.kind === 'role' || guess.kind === 'values') add('ai', 'I can compare him with your job or your company’s values, and show the gaps as well as the strengths.', ['job', 'Check a job']);
+    // The suggested questions have answers I wrote myself, so they need no AI and cost nothing
+    else if (!useAI && guess.kind === 'fact' && suggestions.includes(text)) {
+      add('ai', guess.fact[1], linkFor(guess.fact[2]), 'Saved answer: instant and free', offline ? null : ['Ask the AI instead', () => run(text, true)]);
+    }
     else {
       busy = true; $('send').disabled = true;
       let reply = null;
       if (!offline) {
         // The first two checks are quick. The third is Claude reading the facts, so it stays lit until the reply comes back
-        const asking = askBedrock(text);
+        const began = performance.now();
+        let seconds = 0;
+        const asking = send({ question: text }).finally(() => { seconds = (performance.now() - began) / 1000; });
         await gates.walk({ to: 2, pace: 260 });
         gates.now('access');
         reply = await asking;
         offline = !reply;
+        if (reply) reply.seconds = seconds;
       }
       if (!reply) await byRules(guess);
       else {
@@ -92,7 +119,9 @@
         else await gates.walk({ from: 2, stopAt, pace: 160 });
         if (typeof reply.questions_left === 'number') left = reply.questions_left;
         add('ai', reply.text, reply.status === 'answer' ? linkFor(reply.sources?.join(', ') || '')
-          : reply.stopped_by === 'question' ? ['attack', 'Stopped by the input screening. See how'] : null);
+          : reply.stopped_by === 'question' ? ['attack', 'Stopped by the input screening. See how'] : null,
+        typeof reply.cost === 'number' ? `Cost ${(reply.cost / 10000).toFixed(2)} cents, took ${reply.seconds.toFixed(1)} seconds` : null);
+        meter(reply.spending);
       }
       busy = false; $('send').disabled = false;
       about();
@@ -133,6 +162,10 @@
     showOptions();
     $('q').focus({ preventScroll: true });
   };
+  $('why').onclick = () => $('costs').showModal();
+  $('costs').addEventListener('click', e => { if (e.target === $('costs')) $('costs').close(); });
+  addEventListener('pagechange', look);
+  look();
   showOptions();
   about();
 }
