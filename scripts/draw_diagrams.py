@@ -1,4 +1,4 @@
-"""Draw project diagrams in the same style as StreamDojo's: AWS frame, dashed groups, numbered steps.
+"""Draw the project diagrams, except StreamDojo's, to match it: AWS frame, dashed groups, numbered steps.
 
 Solid arrows are direct requests, dashed ones happen in the background, and dotted ones are lookups.
 Needs the AWS icon pack (aws.amazon.com/architecture/icons), Google Chrome and cwebp:
@@ -90,6 +90,59 @@ def orders():
         icon("sns", 888, 186, "SNS|alarm emails", "side", 52)]
 
 
+def releases():
+    return [cloud(), region(248, 1326, "AWS Region"),
+        group(14, 110, 122, 160, "Release"), person(75, 188, "Me, on GitHub", True), group(14, 440, 122, 160, "Users"), person(75, 518, "Customers"),
+        group(266, 96, 1290, 200, "Release pipeline"), group(266, 318, 1010, 414, "Network (VPC) · two zones"), group(560, 356, 340, 356, "ECS service"), group(1300, 318, 256, 414, "Support"),
+        arrow([(136, 205), (314, 205)]), label(142, 179, "Push", 1), arrow([(382, 205), (556, 205)]), label(430, 179, "Build", 2), arrow([(624, 205), (816, 205)]), label(680, 179, "Deploy", 4),
+        arrow([(590, 173), (590, 138), (1200, 138), (1200, 171)]), label(840, 138, "Store the image", 3),
+        arrow([(850, 268), (850, 354)]), label(864, 337, "Test, then switch", 5),
+        arrow([(900, 410), (1200, 410), (1200, 268)], DOT), label(985, 410, "Fetch the image"),
+        arrow([(136, 520), (336, 520)]), label(146, 494, "Visit"),
+        arrow([(404, 520), (480, 520), (480, 440), (666, 440)]), label(500, 414, "Live"), arrow([(480, 520), (480, 600), (666, 600)], DASH), label(500, 574, "Test"),
+        arrow([(900, 520), (1086, 520)]), label(935, 494, "Read products"),
+        icon("pipe", 348, 205, "CodePipeline"), icon("build", 590, 205, "CodeBuild"), icon("deploy", 850, 205, "CodeDeploy"), icon("ecr", 1200, 205, "ECR image store"),
+        icon("alb", 370, 520, "Load balancer"), icon("fargate", 700, 440, "Fargate|blue: live now"), icon("fargate", 700, 600, "Fargate|green: new version"), icon("rds", 1120, 520, "RDS MySQL|products"),
+        icon("scale", 1344, 400, "Auto Scaling|2 to 4 copies", "side", 52), icon("secret", 1344, 525, "Secrets Manager|database login", "side", 52), icon("watch", 1344, 650, "CloudWatch|dashboard, logs", "side", 52)]
+
+
+def api():
+    return [cloud(), region(248, 892, "Region: eu-west-2 (London)"), region(1200, 374, "Region: eu-west-1 (Ireland)"),
+        group(14, 300, 122, 160, "Users"), person(75, 378, "Customer"),
+        group(266, 96, 220, 170, "Identity"), group(560, 96, 560, 170, "Monitoring"), group(266, 324, 220, 408, "API"), group(560, 324, 220, 180, "New orders"), group(880, 324, 240, 408, "Orders"), group(1270, 324, 240, 408, "Recovery copy"),
+        arrow([(75, 300), (75, 200), (342, 200)]), label(110, 174, "Sign in", 1), arrow([(136, 410), (340, 410)]), label(140, 384, "Order", 2),
+        arrow([(376, 378), (376, 236)], DOT), label(388, 296, "Check sign-in"),
+        arrow([(408, 410), (634, 410)]), label(500, 384, "Create", 3), arrow([(702, 410), (964, 410)]), label(800, 384, "Save", 4),
+        arrow([(376, 474), (376, 660), (1000, 660), (1000, 500)]), label(560, 660, "Look up an order, no Lambda needed"),
+        arrow([(1034, 410), (1354, 410)], DASH), label(1144, 384, "Copy", 5),
+        icon("users", 376, 200, "Cognito", "above"), icon("api", 376, 410, "API Gateway"), icon("fn", 670, 410, "Lambda"), icon("table", 1000, 410, "DynamoDB|orders"), icon("table", 1390, 410, "DynamoDB|the same orders"),
+        icon("watch", 620, 196, "CloudWatch|dashboard", "side", 52), icon("xray", 880, 196, "X-Ray|traces Lambda", "side", 52)]
+
+
+def wordpress():
+    return [cloud(), region(424, 1150, "Region: eu-west-2 (London)"),
+        group(14, 242, 122, 176, "Users"), person(75, 320, "Visitors"), group(248, 242, 156, 176, "Edge"),
+        group(442, 96, 1114, 490, "Network (VPC) · two zones"), group(670, 130, 200, 436, "Web servers"), group(1016, 130, 520, 436, "Data · kept off the servers"), group(442, 606, 1114, 126, "Looking after it"),
+        arrow([(136, 340), (291, 340)]), label(142, 314, "Visit", 1), arrow([(359, 340), (506, 340)]), label(366, 314, "Only way in", 2),
+        arrow([(574, 340), (622, 340), (622, 225), (734, 225)]), arrow([(622, 340), (622, 430), (734, 430)]),
+        arrow([(870, 340), (1014, 340)]), label(880, 314, "Read, save", 3), arrow([(1144, 225), (1366, 225)], DASH), label(1215, 199, "Copy", 4),
+        icon("cdn", 325, 340, "CloudFront"), icon("alb", 540, 340, "Load balancer"), icon("ec2", 770, 225, "EC2 WordPress|zone A"), icon("ec2", 770, 430, "EC2 WordPress|zone B"),
+        icon("rds", 1110, 225, "RDS MySQL, zone A|takes changes"), icon("rds", 1400, 225, "RDS copy, zone B|answers reads"), icon("efs", 1110, 430, "EFS|shared uploads"), icon("redis", 1400, 430, "ElastiCache|Redis cache"),
+        icon("scale", 650, 676, "Auto Scaling|2 to 3 servers", "side", 52), icon("backup", 950, 676, "AWS Backup|daily, kept 30 days", "side", 52), icon("watch", 1270, 676, "CloudWatch|dashboard", "side", 52)]
+
+
+def shop():
+    return [cloud(), region(604, 500, "Main Region"), region(1136, 438, "Second Region"),
+        group(14, 300, 122, 160, "Users"), person(75, 378, "Customers"), group(248, 96, 336, 636, "Edge · close to customers"),
+        group(622, 96, 464, 636, "Private storage"), group(1154, 96, 402, 636, "Copies"),
+        arrow([(136, 398), (430, 398)]), label(140, 372, "Visit", 1), arrow([(75, 460), (75, 610), (430, 610)], DOT), label(96, 584, "Find the shop"),
+        arrow([(498, 398), (545, 398), (545, 230), (746, 230)]), label(640, 204, "Pages", 2), arrow([(545, 398), (545, 510), (746, 510)]), label(640, 484, "Images", 2),
+        arrow([(814, 230), (1341, 230)], DASH), label(960, 204, "Copy", 3), arrow([(814, 510), (1341, 510)], DASH), label(960, 484, "Copy", 3),
+        icon("cert", 320, 195, "Certificate|for HTTPS"), icon("waf", 480, 195, "WAF|optional"), icon("cdn", 464, 398, "CloudFront"), icon("dns", 464, 610, "Route 53"),  # set up by hand, so it isn't in the templates
+        icon("s3", 780, 230, "S3|website"), icon("s3", 780, 510, "S3|product images"), icon("s3", 1375, 230, "S3|website copy"), icon("s3", 1375, 510, "S3|images copy"),
+        text(780, 640, "cheaper storage after|60 and 180 days", 16, GREY), icon("watch", 930, 650, "CloudWatch|dashboard", "side", 52)]
+
+
 def draw(name, parts, folder=SITE):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif"><defs><marker id="tip" viewBox="0 0 10 10" '
            f'refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="{INK}"/></marker></defs>{"".join(parts)}</svg>')
@@ -103,4 +156,5 @@ def draw(name, parts, folder=SITE):
 
 
 if __name__ == "__main__":
-    draw("orders", orders())
+    for drawing in (orders, releases, api, wordpress, shop):
+        draw(drawing.__name__, drawing())

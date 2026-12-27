@@ -1,4 +1,6 @@
-"""Draw four of the project diagrams in site/ (draw_diagrams.py does Order processing): soft panels, thin arrows and rounded icons, so they don't look like StreamDojo's.
+"""Old style, replaced by draw_diagrams.py. Running this overwrites four of the new diagrams.
+
+Draws the project diagrams in site/: soft panels, thin arrows and rounded icons, so they don't look like StreamDojo's.
 
 Needs the AWS icon pack (aws.amazon.com/architecture/icons), Google Chrome and cwebp:
     python3 scripts/make_diagrams.py ~/Downloads/Icon-package_...
