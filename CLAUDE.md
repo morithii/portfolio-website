@@ -18,6 +18,7 @@ Run from the repository root.
 
 ```bash
 python3 -m http.server -d site 8000                         # preview; /api/ask is missing, so the assistant falls back to rules.js
+AWS_PROFILE=portfolio python3 assistant/preview.py          # the same preview with the real AI, at http://127.0.0.1:8020; about half a US cent a question
 
 python3 -m unittest discover assistant/tests                # all tests; no AWS account needed
 python3 -m unittest discover assistant/tests -k test_too_fast   # one test, or -k test_app for one file
@@ -31,8 +32,9 @@ checkov --directory infra --framework cloudformation --compact --quiet       # r
 These call real AWS and cost money:
 
 ```bash
-python3 assistant/evaluate.py --model haiku-4.5             # the 49 questions against one model (needs AWS_PROFILE=portfolio); --show prints every answer
+python3 assistant/evaluate.py --model haiku-4.5             # the 65 questions against one model (needs AWS_PROFILE=portfolio); --show prints every answer
 python3 assistant/evaluate.py --live                        # against the deployed Lambda
+AWS_PROFILE=portfolio python3 assistant/feedback.py         # save visitors' feedback as a spreadsheet in ~/Downloads
 bash assistant/deploy.sh                                    # deploy the assistant, evaluate it live, save its address to GitHub
 ```
 
@@ -48,11 +50,15 @@ The website and assistant stacks depend on each other: `deploy.sh` reads the web
 
 ## Site architecture
 
-- **`index.html` holds all the pages.** `pages.js` runs in `<head>`, turns the URL hash into `data-at` on `<html>`, and fires a `pagechange` event. `pages.css` shows the matching `[data-page]` section. A new page needs its ID in the `pages` list in `pages.js`, in both selector lists at the top of `pages.css`, and usually in the nav. Pages are designed to fit one desktop screen without scrolling.
-- `404.html` and `streamdojo.html` are standalone. `streamdojo.html` uses `theme.js`, while the home page's theme code is in `site.js`; both share the `look-choice` localStorage key.
-- Scripts are plain, not modules, each wrapped in a block `{ }`. They share code through `window`: `rules.js` sets `window.assistantRules`, which `assistant.js` and `attack.js` read, and `job.js` sets `window.checkJob`. Keep the script order in `index.html`.
+- **`index.html` holds all the pages.** `pages.js` runs in `<head>`, turns the URL hash into `data-at` on `<html>`, and fires a `pagechange` event. `pages.css` shows the matching `[data-page]` section. A new page needs its ID in the `pages` list in `pages.js`, in both selector lists at the top of `pages.css`, and usually in the nav. Experience, Projects and the StreamDojo case study also show one part at a time, named after the hyphen: `#experience-lyfta`, `#projects-shop`, `#streamdojo-cost`. `PARTS` in `site.js` matches these to IDs. Pages are designed to fit one desktop screen without scrolling.
+- `404.html` is standalone. `streamdojo.html` only sends old links to `#streamdojo`.
+- The project diagrams, except StreamDojo's, are drawn by `scripts/make_diagrams.py`, which needs the AWS icon pack, Chrome and `cwebp`. Each arrow matches that project's own templates on GitHub, so check those before changing one. The exception is Route 53 for the shop, which was set up by hand and isn't in its templates.
+- Scripts are plain, not modules, each wrapped in a block `{ }`. They share code through `window`: `rules.js` sets `window.assistantRules`, which `assistant.js` and `attack.js` read, and `summary.js` sets `window.makeSummary`, which builds the PDF summary in the browser. Keep the script order in `index.html`.
 - **The content security policy allows nothing inline and nothing from other origins**, so no `style=""`, `onclick=""`, inline `<script>` or CDN files. The policy is in `infra/website.yaml`. It isn't applied in the local preview, so violations only show once live.
-- Of the assistant's three pages, only "Ask a question" (`assistant.js`) calls the real backend. "Check a job" (`job.js`) and "Try to break it" (`attack.js`) are browser-only simulations.
+- The assistant has two pages: "Ask a question" (`#ask`, `assistant.js`), which the menu opens, and "Test the security" (`#attack`, `attack.js`). "Ask a question" and "Test the security" both call the real backend, through `window.askAssistant`. On the security page only "Running up the bill" is simulated, along with the examples of what could happen without a defence. If the backend can't be reached, every attack falls back to a labelled simulation.
+- "Ask a question" is a session with one thing to do on each screen: start, question, checking, answer, then summary, feedback and thank you. `show()` in `assistant.js` moves between them by setting `data-step` on `#ask`. The menu is hidden during a session, but the Back link stays. Nothing opens or downloads by itself.
+- `site.js` keeps a trail of pages, so every page except Home has a Back link that names the page before it.
+- Design: calm and spacious, one idea on each page, few choices. Each page should make the next step obvious.
 
 ## Assistant architecture
 
@@ -62,7 +68,7 @@ Request path: `assistant.js` → `/api/ask` on CloudFront → a CloudFront Funct
 
 - **The model's output is never trusted.** It fills in a form (status, fact IDs, answer), and `check_reply()` checks IDs, numbers, names, links and wording against `facts.json`. A blocked answer gets one retry, then a fixed reply. Refusals are always fixed text.
 - **Spending is reserved before the model call and settled afterwards.** If the budget can't be checked, nothing is asked. Money is whole millionths of a US dollar. If the facts or rules grow much, check `MOST_INPUT` in `app.py`, which must cover the input tokens of both tries.
-- Never log or store question text or IP addresses.
+- Never log or store question text or IP addresses. Feedback also goes to `/api/ask`, but never to the model: it is saved in the `portfolio-feedback` table for a year, then emailed through SNS. Never log its text, or save anything about the sender. The subscriber's address is added by hand and must stay out of the code.
 - `answer.py` makes no AWS calls, so the tests, `evaluate.py` and Lambda all run the same code.
 - To change the model, run `evaluate.py` first, then update `ModelId`, `FoundationModel`, `PriceIn` and `PriceOut` together in `template.yaml`.
 
@@ -72,12 +78,11 @@ Claims about Morithi are repeated by hand, so a changed fact (availability, cert
 
 - `assistant/src/facts.json`: what the real assistant may say
 - `site/rules.js`: saved answers to the suggested questions, and the offline fallback
-- `site/job.js`: evidence for job and company-values checks
 - `site/index.html`, and the CV PDF
 - `assistant/tests/questions.json`: expected fact IDs and `must_say` words
 - `RULES` in `answer.py`, which names some fact IDs directly
 
-The suggested questions in `assistant.js` only get a free saved answer if a pattern in `rules.js` matches them. Limits and prices are also repeated, in the site's text and the READMEs.
+The `FAQ` questions in `assistant.js` only get a free saved answer if a pattern in `rules.js` matches them. `unclear()` is written twice, in `rules.js` and `answer.py`, so change both. Limits and prices are also repeated, in the site's text and the READMEs.
 
 ## Conventions enforced by checks
 
