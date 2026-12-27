@@ -53,14 +53,12 @@
 </div>
 
 <!-- The AI assistant: a page that explains it, then ask (assistant.js) and test the security (attack.js) -->
-<section id="ask" data-page data-step="start" aria-labelledby="ask-h">
+<section id="ask" data-page data-step="question" data-new aria-labelledby="ask-h">
   <!-- One screen at a time. assistant.js moves between them by changing data-step -->
-  <div class="step" data-for="start"><h2 id="ask-h">Ask my AI about me</h2><p>You have about 20 AI questions a day. When you finish, you can download a summary.</p>
-    <button type="button" class="btn main" id="ai-start">Start</button>
-    <ul class="also-try"><li><a href="#attack">Test the security</a><span>Try to trick the AI</span></li><li><button type="button" id="ai-why">How it’s built</button><span>The design, security and cost</span></li></ul></div>
-  <div class="step" data-for="question"><h2 tabindex="-1">What would you like to know?</h2>
+  <div class="step" data-for="question"><h2 id="ask-h" tabindex="-1">Ask my AI about me</h2><p class="new-only">You have about 20 AI questions a day. When you finish, you can download a summary.</p>
     <form class="prompt" id="ai-form"><textarea id="ai-q" rows="1" maxlength="8000" aria-label="Your question" placeholder="Type your question"></textarea><button class="send" id="ai-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>
-    <p class="links"><button type="button" class="plain" id="ai-all-q">Or choose from common questions</button><button type="button" class="plain" id="ai-stop" hidden>End session</button></p></div>
+    <p class="links"><button type="button" class="plain" id="ai-all-q">Or choose from common questions</button><button type="button" class="plain" id="ai-stop" hidden>End session</button></p>
+    <ul class="also-try new-only"><li><a href="#attack">Test the security</a><span>Try to trick the AI</span></li><li><button type="button" id="ai-why">How it’s built</button><span>The design, security and cost</span></li></ul></div>
   <div class="step" data-for="checking"><p class="asked"></p><div class="now" role="status"><p class="small" id="ai-count"></p><h2 id="ai-check"></h2><p id="ai-found"></p></div><button type="button" class="plain" id="ai-skip-checks">Skip to the answer</button></div>
   <div class="step" data-for="answer"><p class="asked"></p><div id="ai-answer" tabindex="-1"></div><p class="links" id="ai-extras"></p>
     <p class="actions"><button type="button" class="btn main" id="ai-next">Ask another question</button><button type="button" class="btn" id="ai-finish">End session</button></p></div>

@@ -21,15 +21,17 @@ main > :is(#ask, #attack) { justify-content: start !important; padding-block: 14
 
 /* Ask: one screen at a time, with one thing to do on each */
 .step { display: none; width: 100%; max-width: 780px; margin: auto; text-align: center; }
-[data-step=start] [data-for=start], [data-step=question] [data-for=question], [data-step=checking] [data-for=checking], [data-step=answer] [data-for=answer], [data-step=summary] [data-for=summary],
+[data-step=question] [data-for=question], [data-step=checking] [data-for=checking], [data-step=answer] [data-for=answer], [data-step=summary] [data-for=summary],
 [data-step=feedback] [data-for=feedback], [data-step=good] [data-for=good], [data-step=better] [data-for=better], [data-step=done] [data-for=done] { display: grid; justify-items: center; gap: clamp(20px, 3.6vh, 32px); animation: arrive .35s ease-out; }
-.step h2 { font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -.04em; line-height: 1.08; outline: 0; text-wrap: balance; } [data-for=start] h2 { font-size: clamp(42px, 6vw, 80px); }
+.step h2 { font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -.04em; line-height: 1.08; outline: 0; text-wrap: balance; } [data-new] #ask-h { font-size: clamp(42px, 5.6vw, 74px); }
+/* The introduction and the two side doors, only until the first question is answered */
+#ask:not([data-new]) .new-only { display: none; } .step > .new-only:not(ul) { max-width: 30em; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); text-wrap: balance; }
 .step > p:not([class], :empty) { max-width: 30em; font-size: clamp(18px, 1.6vw, 21px); color: var(--soft); text-wrap: balance; } .step p:empty { display: none; }
 .step .prompt, .step > textarea, .step .gates { width: 100%; } .step .prompt { max-width: 640px; padding-block: 13px; border-radius: 36px; }
 .step > textarea { max-width: 560px; padding: 16px 20px; border: 1px solid light-dark(#b9c5d6, #46557a); border-radius: 20px; background: var(--card); color: var(--ink); font: 400 18px/1.5 "Instrument Sans", system-ui, sans-serif; resize: none; } .step > textarea:focus { outline: 0; border-color: var(--link); }
 .step .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; } .step .btn { min-width: 132px; justify-content: center; padding-inline: 28px; border-radius: 99px; }
 .links, .also-try { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 32px; } :is(.links, .also-try) :is(a, button) { min-height: 40px; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 24px; color: var(--link); text-decoration: none; } :is(.links, .also-try) :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
-.also-try { position: relative; gap: 14px 28px; margin-top: clamp(20px, 6vh, 60px); }
+.also-try { position: relative; gap: 14px 28px; margin-top: clamp(12px, 4vh, 44px); }
 .also-try :is(a, button) { display: block; padding: 7px 20px; border: 1px solid var(--rule); border-radius: 99px; background: none; color: var(--ink); } .also-try :is(a, button):hover { border-color: var(--link); text-decoration: none; }
 /* The descriptions share one place, centred under all three buttons, so only one can ever show */
 .also-try span { position: absolute; left: 0; right: 0; top: calc(100% + 14px); font-size: 16px; color: var(--soft); visibility: hidden; pointer-events: none; } .also-try li:hover span, .also-try:not(:has(li:hover)) li:has(:focus-visible) span { visibility: visible; }
@@ -39,8 +41,8 @@ main > :is(#ask, #attack) { justify-content: start !important; padding-block: 14
 #ai-answer > span { animation: arrive .3s both; }
 #ai-about { display: none; } #ask:is([data-step=question], [data-step=checking], [data-step=answer]) #ai-about { display: block; }
 /* During a session the menu steps aside. The logo and the way back stay */
-[data-at=ask]:has(#ask:not([data-step=start], [data-step=done])) .bar-top :is(nav, #menu, .to-ai, .small-btn) { display: none; }
-[data-at=ask]:has(#ask:not([data-step=start], [data-step=done])) .bar-top .brand { margin-right: auto; }
+[data-at=ask]:has(#ask:not([data-new], [data-step=done])) .bar-top :is(nav, #menu, .to-ai, .small-btn) { display: none; }
+[data-at=ask]:has(#ask:not([data-new], [data-step=done])) .bar-top .brand { margin-right: auto; }
 
 /* What it costs, always in view */
 .spend { flex: none; width: 100%; max-width: 720px; margin: 18px auto 0; display: grid; grid-template-columns: 1fr 1.25fr auto; gap: 8px 28px; align-items: end; padding-top: 14px; border-top: 1px solid var(--rule); }

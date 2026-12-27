@@ -37,11 +37,12 @@
   };
 
   /* ---------- One screen at a time ----------
-     start, question, checking, answer (and round again), summary, feedback, good, better, done */
+     question, checking, answer (and round again), summary, feedback, good, better, done */
   const ask = document.getElementById('ask'), screen = name => ask.querySelector(`[data-for=${name}]`);
   let gave = false;                             // feedback is only asked for once in a visit
   function show(step) {
     ask.dataset.step = step;
+    ask.toggleAttribute('data-new', step === 'question' && !chat.length);
     $('stop').hidden = !chat.length;
     $('gates').hidden = !(step === 'checking' || step === 'answer' && checked);
     scrollTo(0, 0);
@@ -108,20 +109,25 @@
     return 'Passed. ' + PASSED[id];
   }
   let skip = () => {};
+  let seen = false;                             // every check is shown in full once in a visit, then quickly
   const say = (count, name, text) => { $('count').textContent = count; $('check').textContent = name; $('found').textContent = text; };
   async function showChecks(reply) {
+    const quick = seen;
+    seen = true;
     let skipped = false, wake = () => {};
     skip = () => { skipped = true; wake(); };
     const pause = ms => skipped ? null : new Promise(done => { wake = done; setTimeout(done, ms); });
     const end = defences.findIndex(([id]) => id === reply.stopped_by);
-    $('skip-checks').hidden = false;
+    $('skip-checks').hidden = quick;
+    if (quick) say('', 'Running the checks…', '');
     for (const [i, [id, name]] of defences.entries()) {
       gates.set(id, 'now');
-      say(`Check ${i + 1} of 5`, name, ASKS[id]);
-      await pause(550);
+      if (!quick) say(`Check ${i + 1} of 5`, name, ASKS[id]);
+      await pause(quick ? 160 : 550);
       gates.set(id, i === end ? 'stopped' : 'passed');
-      $('found').textContent = i === end ? 'Stopped here. ' + whyStopped(reply) : found(id, reply);
-      await pause(i === end ? 1500 : 850);
+      if (i === end) say(`Check ${i + 1} of 5`, name, 'Stopped here. ' + whyStopped(reply));
+      else if (!quick) $('found').textContent = found(id, reply);
+      await pause(i === end ? 1500 : quick ? 60 : 850);
       if (i === end) break;
     }
   }
@@ -259,7 +265,7 @@
   $('q').oninput = grow;
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } };
   $('form').onsubmit = e => { e.preventDefault(); if (busy) return; const t = $('q').value; $('q').value = ''; grow(); run(t); };
-  $('start').onclick = $('next').onclick = $('more').onclick = () => show('question');
+  $('next').onclick = $('more').onclick = () => show('question');
   $('skip-checks').onclick = () => skip();
   $('stop').onclick = $('finish').onclick = end;
   $('new').onclick = restart;

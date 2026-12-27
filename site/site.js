@@ -62,7 +62,7 @@
     $('back').hidden = now === 'home';
     $('back').firstElementChild.hash = to;
     // Stands out when it leads back to a session that is still going
-    $('back').classList.toggle('resume', to === 'ask' && now !== 'ask' && !['start', 'done'].includes($('ask').dataset.step));
+    $('back').classList.toggle('resume', to === 'ask' && now !== 'ask' && !$('ask').matches('[data-new], [data-step=done]'));
     $('back').firstElementChild.textContent = 'Back to ' + called(to);
   };
   const here = moved => { arrive(moved); showPart(); wayBack(); };
