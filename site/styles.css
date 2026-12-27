@@ -261,8 +261,6 @@ footer a:first-child { margin-left: 0; }
 #hobbies .act:hover, #hobbies .act[aria-expanded=true] { color: #fff; }
 #hobbies .act .i { width: .62em; height: .62em; margin-right: .32em; vertical-align: -.02em; } #hobbies .act .i + .i { margin: 0 0 0 .32em; }
 .more-on { display: grid; justify-items: start; gap: 12px; padding: 8px 0 24px; font-size: 18px; line-height: 1.5; }
-.at-work { padding-left: 16px; border-left: 3px solid #93b7f5; color: #c9cede; font-size: 17px; }
-.at-work b { display: block; color: #fff; font-weight: 600; }
 #hobbies .try { margin-top: 4px; padding: 10px 16px; border: 1px solid #ffffff70; border-radius: 7px; background: #0b0a1080; color: #fff; font-size: 16px; font-weight: 600; }
 #hobbies .try:hover { background: #fff; color: #14233a; }
 .stage :focus-visible { outline-color: #fff; }

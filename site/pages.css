@@ -78,7 +78,7 @@ main > #skills { align-items: center; gap: clamp(22px, 5vh, 52px); }
 /* Personal */
 main > #hobbies { padding: 0; }
 #hobbies .stage { flex: 1; min-height: 0; margin: 0; padding-block: 24px; }
-#hobbies .acts { padding-bottom: 20px; }
+#hobbies .acts { padding-bottom: 20px; } .more-on p { text-wrap: pretty; }
 #hobbies .act { font-size: clamp(34px, min(4.8vw, 7.4vh), 66px); }
 #hobbies .more-on { gap: 10px; padding: 6px 0 14px; font-size: 17px; }
 
@@ -121,7 +121,7 @@ main > #hobbies { padding: 0; }
   #home .hero { padding-block: 14px; } #home .hero h1 { margin: 10px 0 6px; font-size: clamp(38px, 4.2vw, 52px); }
   #home .role { font-size: 21px; } #home .lead { margin: 8px 0 18px; font-size: 17px; } #home .hero .btn { min-height: 46px; }
   #home .follow { margin-top: 10px; } #home .tech { padding-block: 12px; } .stack b { font-size: 18px; margin: 0; }
-  #hobbies .stage { padding-block: 14px; } #hobbies .acts h2 { margin-bottom: 8px; font-size: 20px; } #hobbies .act { font-size: clamp(30px, 6.4vh, 46px); padding: 3px 0; } #hobbies .more-on { gap: 7px; padding-bottom: 8px; font-size: 16px; line-height: 1.42; } .at-work { font-size: 15.5px; } #hobbies .try { padding: 6px 13px; font-size: 15px; } #hobbies .acts { padding-bottom: 0; }
+  #hobbies .stage { padding-block: 14px; } #hobbies .acts h2 { margin-bottom: 8px; font-size: 20px; } #hobbies .act { font-size: clamp(30px, 6.4vh, 46px); padding: 3px 0; } #hobbies .more-on { gap: 7px; padding-bottom: 8px; font-size: 16px; line-height: 1.42; } #hobbies .try { padding: 6px 13px; font-size: 15px; } #hobbies .acts { padding-bottom: 0; }
 }
 
 /* Half-width windows */
