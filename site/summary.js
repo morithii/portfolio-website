@@ -2,7 +2,7 @@
    It's written here in the browser, so nothing is sent anywhere. Call window.makeSummary({ chat }) to get the file. */
 {
   const WIDE = 595, TALL = 842, EDGE = 56, ROOM = WIDE - 2 * EDGE;      // an A4 page, measured in points
-  const INK = '0.08 0.14 0.23', SOFT = '0.32 0.38 0.48', BLUE = '0.18 0.37 0.77';
+  const INK = '0.09 0.09 0.11', SOFT = '0.33 0.33 0.37', BLUE = '0.06 0.32 0.86';
   const SITE = 'https://morithi.cloudclub.io', LINKEDIN = 'https://www.linkedin.com/in/morithi';
 
   // The fonts built into every PDF reader know these characters. Anything else loses its accent or becomes a question mark

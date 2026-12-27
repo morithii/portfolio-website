@@ -24,7 +24,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar-top"><div class="wrap">
-  <a class="brand" href="#home"><svg class="mark" role="img" aria-label="CloudClub" viewBox="192 222 524 350" fill="none"><path d="M297 552A85 85 0 0 1 285 382A77 77 0 0 1 402 308A114 114 0 0 1 617 366A93 93 0 0 1 603 552Z" stroke="currentColor" stroke-width="24" stroke-linejoin="round"/><path d="M514.7 381.1A79 79 0 1 0 514.7 486.9" stroke="#4eb4d8" stroke-width="32"/><path d="M480.5 411.9A33 33 0 1 0 480.5 456.1" stroke="currentColor" stroke-width="26"/></svg><b>Morithi Makgoba</b><span>AWS Solutions Architect</span></a>
+  <a class="brand" href="#home"><svg class="mark" role="img" aria-label="CloudClub" viewBox="192 222 524 350" fill="none"><path d="M297 552A85 85 0 0 1 285 382A77 77 0 0 1 402 308A114 114 0 0 1 617 366A93 93 0 0 1 603 552Z" stroke="currentColor" stroke-width="24" stroke-linejoin="round"/><path d="M514.7 381.1A79 79 0 1 0 514.7 486.9" stroke="#4eb4d8" class="c" stroke-width="32"/><path d="M480.5 411.9A33 33 0 1 0 480.5 456.1" stroke="currentColor" stroke-width="26"/></svg><b>Morithi Makgoba</b><span>AWS Solutions Architect</span></a>
   <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#ask">AI assistant</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hobbies">Personal</a><a class="phone" href="#contact">Get in touch</a></nav>
   <button class="icon" id="theme" type="button" aria-label="Switch between light and dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
   <a class="to-ai" href="#ask">AI assistant</a>
@@ -112,14 +112,15 @@
 <!-- Projects: one at a time, led by its architecture diagram -->
 <section id="projects" data-page aria-labelledby="work-h">
   <div id="works">
-  <div class="top-of"><h2 id="work-h">Projects</h2><p>Personal projects. The code is all public.</p></div>
-  <ul class="job-list">
-    <li><a href="#projects-streamdojo"><b>StreamDojo</b><span>Generative AI</span><em>An AI teaching assistant that marks answers and shows its evidence.</em></a></li>
-    <li><a href="#projects-orders"><b>Order processing</b><span>Event-driven</span><em>If one step fails, the orders wait safely until it’s back.</em></a></li>
-    <li><a href="#projects-releases"><b>Container releases</b><span>Containers</span><em>Each new version is tested beside the old one before customers see it.</em></a></li>
-    <li><a href="#projects-api"><b>Orders API</b><span>Serverless</span><em>Every order saved in London is also copied to Ireland.</em></a></li>
-    <li><a href="#projects-wordpress"><b>WordPress hosting</b><span>High availability</span><em>If a web server fails, another one replaces it.</em></a></li>
-    <li><a href="#projects-shop"><b>Online shop</b><span>Web delivery</span><em>A shop that loads quickly, from storage nobody can reach directly.</em></a></li>
+  <h2 id="work-h">Projects</h2><p class="says">Personal projects. The code is all public.</p>
+  <div class="kinds" role="group" aria-label="Show projects by type"><button type="button" data-kind="" aria-pressed="true">All projects</button><button type="button" data-kind="ai" aria-pressed="false">AI</button><button type="button" data-kind="serverless" aria-pressed="false">Serverless</button><button type="button" data-kind="containers" aria-pressed="false">Containers</button><button type="button" data-kind="websites" aria-pressed="false">Websites</button></div>
+  <ul class="tiles">
+    <li data-kinds="ai serverless"><div class="tile"><a href="#projects-streamdojo" aria-label="StreamDojo: An AI teaching assistant"><img src="tile-streamdojo.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Generative AI</small><p>An AI teaching assistant</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/streamdojo" target="_blank" rel="noopener" aria-label="StreamDojo on GitHub">GitHub</a></div></div></div><h3>StreamDojo</h3></li>
+    <li data-kinds="serverless"><div class="tile"><a href="#projects-orders" aria-label="Fault-tolerant order platform: A failed step never loses an order"><img src="tile-orders.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Event-driven architecture</small><p>A failed step never loses an order</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/project4-event-driven" target="_blank" rel="noopener" aria-label="Fault-tolerant order platform on GitHub">GitHub</a></div></div></div><h3>Fault-tolerant order platform</h3></li>
+    <li data-kinds="containers"><div class="tile"><a href="#projects-releases" aria-label="Blue/green container platform: Every release tested before it goes live"><img src="tile-releases.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Containers</small><p>Every release tested before it goes live</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/project5-containers" target="_blank" rel="noopener" aria-label="Blue/green container platform on GitHub">GitHub</a></div></div></div><h3>Blue/green container platform</h3></li>
+    <li data-kinds="serverless"><div class="tile"><a href="#projects-api" aria-label="Multi-region serverless API: Every order kept safe in two regions"><img src="tile-api.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Serverless</small><p>Every order kept safe in two regions</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/project3-serverless" target="_blank" rel="noopener" aria-label="Multi-region serverless API on GitHub">GitHub</a></div></div></div><h3>Multi-region serverless API</h3></li>
+    <li data-kinds="websites"><div class="tile"><a href="#projects-wordpress" aria-label="Self-healing WordPress platform: Failed servers replace themselves"><img src="tile-wordpress.webp" width="1000" height="485" alt=""></a><div class="peek"><small>High availability</small><p>Failed servers replace themselves</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/project2-3tier-architecture" target="_blank" rel="noopener" aria-label="Self-healing WordPress platform on GitHub">GitHub</a></div></div></div><h3>Self-healing WordPress platform</h3></li>
+    <li data-kinds="websites"><div class="tile"><a href="#projects-shop" aria-label="Global e-commerce storefront: Fast worldwide, with private storage"><img src="tile-shop.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Content delivery</small><p>Fast worldwide, with private storage</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/shopme" target="_blank" rel="noopener" aria-label="Global e-commerce storefront on GitHub">GitHub</a></div></div></div><h3>Global e-commerce storefront</h3></li>
   </ul>
   </div>
   <article class="job work" id="work-streamdojo" aria-labelledby="work-streamdojo-h" hidden>
@@ -128,28 +129,28 @@
     <p class="actions"><a class="btn main" href="#streamdojo">Read the case study</a><button class="btn" type="button" data-open="p-streamdojo">Try the marking</button><a class="btn" href="https://github.com/morithii/streamdojo" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-orders" aria-labelledby="work-orders-h" hidden>
-    <h2 id="work-orders-h">Order processing</h2><p class="says">If one step fails, the orders wait safely until it’s back.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Order processing diagram"><img src="diagram-orders.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: orders go through API Gateway into an SQS queue, Lambda saves them, and EventBridge sends them on to fulfilment, email and an event log. Orders that fail three times wait in a dead-letter queue"></button>
+    <h2 id="work-orders-h">Fault-tolerant order platform</h2><p class="says">If one step fails, the orders wait safely until it’s back.</p>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Fault-tolerant order platform diagram"><img src="diagram-orders.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: orders go through API Gateway into an SQS queue, Lambda saves them, and EventBridge sends them on to fulfilment, email and an event log. Orders that fail three times wait in a dead-letter queue"></button>
     <p class="actions"><button class="btn main" type="button" data-open="p-orders">Try to break it</button><button class="btn" type="button" data-open="why-orders">What I chose</button><a class="btn" href="https://github.com/morithii/project4-event-driven" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-releases" aria-labelledby="work-releases-h" hidden>
-    <h2 id="work-releases-h">Container releases</h2><p class="says">Each new version is tested beside the old one before customers see it.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Container releases diagram"><img src="diagram-releases.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: CodePipeline, CodeBuild and CodeDeploy release a green version beside the blue one on ECS Fargate, behind a load balancer, with RDS MySQL"></button>
+    <h2 id="work-releases-h">Blue/green container platform</h2><p class="says">Each new version is tested beside the old one before customers see it.</p>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Blue/green container platform diagram"><img src="diagram-releases.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: CodePipeline, CodeBuild and CodeDeploy release a green version beside the blue one on ECS Fargate, behind a load balancer, with RDS MySQL"></button>
     <p class="actions"><button class="btn main" type="button" data-open="p-releases">Try a release</button><button class="btn" type="button" data-open="why-releases">What I chose</button><a class="btn" href="https://github.com/morithii/project5-containers" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-api" aria-labelledby="work-api-h" hidden>
-    <h2 id="work-api-h">Orders API</h2><p class="says">Every order saved in London is also copied to Ireland.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Orders API diagram"><img src="diagram-api.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: signed-in customers use API Gateway in London, Lambda saves new orders to DynamoDB, and the table is copied to Ireland"></button>
+    <h2 id="work-api-h">Multi-region serverless API</h2><p class="says">Every order saved in London is also copied to Ireland.</p>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Multi-region serverless API diagram"><img src="diagram-api.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: signed-in customers use API Gateway in London, Lambda saves new orders to DynamoDB, and the table is copied to Ireland"></button>
     <p class="actions"><button class="btn main" type="button" data-open="why-api">What I chose</button><a class="btn" href="https://github.com/morithii/project3-serverless" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-wordpress" aria-labelledby="work-wordpress-h" hidden>
-    <h2 id="work-wordpress-h">WordPress hosting</h2><p class="says">If a web server fails, another one replaces it.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the WordPress hosting diagram"><img src="diagram-wordpress.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: CloudFront and a load balancer in front of WordPress servers in two zones, with a main database and a copy that answers reads, shared uploads on EFS and a Redis cache"></button>
+    <h2 id="work-wordpress-h">Self-healing WordPress platform</h2><p class="says">If a web server fails, another one replaces it.</p>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Self-healing WordPress platform diagram"><img src="diagram-wordpress.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: CloudFront and a load balancer in front of WordPress servers in two zones, with a main database and a copy that answers reads, shared uploads on EFS and a Redis cache"></button>
     <p class="actions"><button class="btn main" type="button" data-open="p-wordpress">Take a server offline</button><button class="btn" type="button" data-open="why-wordpress">What I chose</button><a class="btn" href="https://github.com/morithii/project2-3tier-architecture" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-shop" aria-labelledby="work-shop-h" hidden>
-    <h2 id="work-shop-h">Online shop</h2><p class="says">A shop that loads quickly, from storage nobody can reach directly.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Online shop diagram"><img src="diagram-shop.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: Route 53 points customers to CloudFront, which delivers a website bucket and an images bucket, both private and both copied to a second region"></button>
+    <h2 id="work-shop-h">Global e-commerce storefront</h2><p class="says">A shop that loads quickly, from storage nobody can reach directly.</p>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Global e-commerce storefront diagram"><img src="diagram-shop.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: Route 53 points customers to CloudFront, which delivers a website bucket and an images bucket, both private and both copied to a second region"></button>
     <p class="actions"><button class="btn main" type="button" data-open="why-shop">What I chose</button><a class="btn" href="https://github.com/morithii/shopme" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
 </section>
@@ -213,31 +214,31 @@
 </dialog>
 <dialog class="modal choice" id="why-orders" aria-labelledby="wt-orders">
   <form method="dialog"><button aria-label="Close">×</button></form>
-  <h3 id="wt-orders">Order processing</h3>
+  <h3 id="wt-orders">Fault-tolerant order platform</h3>
   <h4>What I chose</h4><p>A queue comes first. If a later step fails, orders wait there instead of getting lost.</p>
   <h4>The trade-off</h4><p>The customer’s order is accepted straight away, but finished a moment later.</p>
 </dialog>
 <dialog class="modal choice" id="why-releases" aria-labelledby="wt-releases">
   <form method="dialog"><button aria-label="Close">×</button></form>
-  <h3 id="wt-releases">Container releases</h3>
+  <h3 id="wt-releases">Blue/green container platform</h3>
   <h4>What I chose</h4><p>Blue/green releases. Going back to the old version takes one switch.</p>
   <h4>The trade-off</h4><p>Both versions run during a release, so it costs a little more for those few minutes.</p>
 </dialog>
 <dialog class="modal choice" id="why-api" aria-labelledby="wt-api">
   <form method="dialog"><button aria-label="Close">×</button></form>
-  <h3 id="wt-api">Orders API</h3>
+  <h3 id="wt-api">Multi-region serverless API</h3>
   <h4>What I chose</h4><p>A second copy of every order, so losing London wouldn’t mean losing the orders.</p>
   <h4>The trade-off</h4><p>Only the data is in Ireland. If London went down, new orders would have to wait.</p>
 </dialog>
 <dialog class="modal choice" id="why-wordpress" aria-labelledby="wt-wordpress">
   <form method="dialog"><button aria-label="Close">×</button></form>
-  <h3 id="wt-wordpress">WordPress hosting</h3>
+  <h3 id="wt-wordpress">Self-healing WordPress platform</h3>
   <h4>What I chose</h4><p>Files and data live away from the web servers, so any server can be replaced.</p>
   <h4>The trade-off</h4><p>I removed the web firewall, AWS WAF, to save money. Common web attacks are no longer filtered out.</p>
 </dialog>
 <dialog class="modal choice" id="why-shop" aria-labelledby="wt-shop">
   <form method="dialog"><button aria-label="Close">×</button></form>
-  <h3 id="wt-shop">Online shop</h3>
+  <h3 id="wt-shop">Global e-commerce storefront</h3>
   <h4>What I chose</h4><p>CloudFront’s cheapest option, to keep the running cost low.</p>
   <h4>The trade-off</h4><p>Customers far from Europe and North America may get slower pages.</p>
 </dialog>
@@ -329,7 +330,7 @@
 </section>
 
 <!-- Skills: pick a skill to see the proof, or a place to see what was used there. Run by skills.js -->
-<section id="skills" data-page class="tinted" aria-labelledby="skills-h">
+<section id="skills" data-page aria-labelledby="skills-h">
   <h2 id="skills-h">Skills</h2>
   <div class="areas" role="tablist" aria-label="Areas"><button type="button" role="tab" id="area-0" aria-controls="kit-0" aria-selected="true">Serverless</button><button type="button" role="tab" id="area-1" aria-controls="kit-1" aria-selected="false" tabindex=-1>Infrastructure</button><button type="button" role="tab" id="area-2" aria-controls="kit-2" aria-selected="false" tabindex=-1>Build and release</button><button type="button" role="tab" id="area-3" aria-controls="kit-3" aria-selected="false" tabindex=-1>Security and monitoring</button><button type="button" role="tab" id="area-4" aria-controls="kit-4" aria-selected="false" tabindex=-1>Data</button><button type="button" role="tab" id="area-5" aria-controls="kit-5" aria-selected="false" tabindex=-1>AI and media</button></div>
   <div class="kit" role="tabpanel" id="kit-0" aria-labelledby="area-0"><button type="button" data-says="I warmed up Lyfta’s functions before each wave of a worldwide school event. No throttling was seen." data-where="Used at Lyfta, ONS, GWEPA, StreamDojo and my own projects" aria-pressed="true"><span class="aws"><img src="icons/lambda.svg" alt="" width="64" height="64"></span>Lambda</button><button type="button" data-says="Every request to StreamDojo and to GWEPA’s new system comes in through one protected front door." data-where="Used at GWEPA, StreamDojo and my own projects" aria-pressed="false"><span class="aws"><img src="icons/apigateway.svg" alt="" width="64" height="64"></span>API Gateway</button><button type="button" data-says="It runs StreamDojo’s video processing, so every stage can be seen, timed and retried." data-where="Used at GWEPA and StreamDojo" aria-pressed="false"><span class="aws"><img src="icons/stepfunctions.svg" alt="" width="64" height="64"></span>Step Functions</button><button type="button" data-says="At ONS it started the spending reports every day, with nobody pressing a button." data-where="Used at ONS, StreamDojo and my own projects" aria-pressed="false"><span class="aws"><img src="icons/eventbridge.svg" alt="" width="64" height="64"></span>EventBridge</button><button type="button" data-says="In my orders project, a queue keeps every order safe until it can be processed." data-where="Used in my own projects" aria-pressed="false"><span class="aws"><img src="icons/sqs.svg" alt="" width="64" height="64"></span>SQS</button><button type="button" data-says="StreamDojo keeps its model answers in their own table, which learner-facing code can’t read." data-where="Used at GWEPA, StreamDojo and my own projects" aria-pressed="false"><span class="aws"><img src="icons/dynamodb.svg" alt="" width="64" height="64"></span>DynamoDB</button></div>
@@ -367,7 +368,7 @@
 <section id="contact" data-page aria-labelledby="contact-h">
   <div><h2 id="contact-h">Looking for a cloud architect?</h2><p>I’m available full-time from February 2027. Send me a message.</p>
 
-  <p class="actions"><a class="btn white" href="https://www.linkedin.com/in/morithi" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn line cv" href="morithi-makgoba-cv.pdf" download>Download CV</a></p><p class="follow"><a href="https://github.com/morithii" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/morithi" target="_blank" rel="noopener">LinkedIn</a></p></div>
+  <p class="actions"><a class="btn main" href="https://www.linkedin.com/in/morithi" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn cv" href="morithi-makgoba-cv.pdf" download>Download CV</a></p><p class="follow"><a href="https://github.com/morithii" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/morithi" target="_blank" rel="noopener">LinkedIn</a></p></div>
   <div class="words"><p>I was a professional music artist before I moved into tech about five years ago. Since then I’ve worked in a start-up, a government department and as a freelancer, across DevOps, security and architecture.</p><p>I define infrastructure as code and release it through automated pipelines with security checks built in. That makes changes repeatable, and easier to undo when something goes wrong.</p><p>I’ve also taught three AWS re/Start cohorts. If I can’t explain a design in plain English, I don’t think it’s finished.</p><p class="facts">Based in London. Remote, hybrid or office.<br>Full right to work in the UK. Eligible for SC clearance.<br>English and Spanish.</p></div>
 </section>
 </main>

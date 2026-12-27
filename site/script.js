@@ -146,7 +146,7 @@
       ${track(intake)}${track(work, 'id="work-track"')}${listeners.map(([x]) => track(fan(x))).join('')}
       <g class="packets"></g>
       ${stop(220, 26, 'New orders')}
-      <rect x="52" y="92" width="336" height="60" rx="16" fill="#2340d6"/>
+      <rect x="52" y="92" width="336" height="60" rx="16" fill="#0f52dc"/>
       ${Array.from({ length: SLOTS }, (_, i) => `<rect class="slot" x="${66 + i * 39.5}" y="106" width="32" height="32" rx="7"/>`).join('')}
       <text x="52" y="82">Queue</text><text id="queue-more" x="388" y="82" text-anchor="end"></text>
       <circle class="stop" id="processor" cx="220" cy="222" r="14"/><text id="processor-label" x="246" y="229">Processing</text>
@@ -199,7 +199,7 @@
       ${track(top)}${track(to.blue, 'id="track-blue"')}${track(to.green, 'id="track-green"')}
       <g class="packets"></g>
       ${stop(220, 26, 'Customers')}${stop(220, 120, 'Load balancer')}
-      ${box('blue', 110, '#2340d6', 'Blue', 1)}${box('green', 330, '#08775a', 'Green', 2)}`;
+      ${box('blue', 110, '#0f52dc', 'Blue', 1)}${box('green', 330, '#08775a', 'Green', 2)}`;
 
     function show(greenRunning) {
       for (const v of ['blue', 'green']) $('track-' + v).classList.toggle('off', live !== v);
@@ -243,7 +243,7 @@
     };
     const ideas = ['A whole zone can fail', 'Traffic moves to the healthy zone'];
     const icon = ok => `<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="${ok ? '#fff' : 'none'}" stroke="#fff" stroke-width="2.5"/>${
-      ok ? '<path d="M8 13.5l3.5 3.5L18 9.5" fill="none" stroke="#2340d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</svg>`;
+      ok ? '<path d="M8 13.5l3.5 3.5L18 9.5" fill="none" stroke="#0f52dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</svg>`;
     const buttons = document.querySelectorAll('[data-answer]');
 
     function mark(name) {

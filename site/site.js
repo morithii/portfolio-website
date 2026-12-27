@@ -69,6 +69,13 @@
   addEventListener('pagechange', () => here(true));
   here(false);
 
+  // Projects by type
+  const kinds = [...document.querySelectorAll('.kinds button')];
+  for (const b of kinds) b.onclick = () => {
+    for (const k of kinds) k.setAttribute('aria-pressed', k === b);
+    for (const t of document.querySelectorAll('.tiles li')) t.hidden = !!b.dataset.kind && !t.dataset.kinds.split(' ').includes(b.dataset.kind);
+  };
+
   // Select a diagram to see it large. A project with several diagrams gets a button for each
   document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
     const card = b.firstElementChild, holder = $('zoom').querySelector('.diagram');
