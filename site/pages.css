@@ -80,10 +80,13 @@ main > #skills { align-items: center; gap: clamp(22px, 5vh, 52px); }
 #hobbies .tile { position: relative; height: 100%; min-height: clamp(180px, 28dvh, 260px); margin: 0; background: var(--card); }
 .hobby .face { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; } .tiles .hobby h3 { margin: 0; font-size: 20px; letter-spacing: -.015em; }
 .sign { width: 40px; height: 40px; color: var(--soft); }
-#hobbies .peek { padding: 12px 18px; } #hobbies .peek p { font-size: 17px; font-weight: 500; line-height: 1.42; }
+#hobbies .peek { z-index: 2; padding: 12px 18px; } #hobbies .peek p { font-size: 17px; font-weight: 500; line-height: 1.42; }
 @media (max-width: 1100px) { #hobbies .tile { min-height: clamp(215px, 28dvh, 260px); } #hobbies .peek p { font-size: 16px; } }
 #hobbies .pic .tile { width: 100%; max-width: none; } #hobbies .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; } .pic figcaption { position: absolute; inset: auto 0 0; padding: 26px 12px 9px; background: linear-gradient(transparent, #000c); color: #fff; font-size: 14px; line-height: 1.35; }
-@media (hover: none) { #hobbies .hobby { min-height: 0; padding: 24px 20px; } .hobby .face { position: static; } #hobbies .peek { display: block; position: static; margin-top: 10px; padding: 0; background: none; color: var(--ink); opacity: 1; } }   /* no hover on a phone, so the words always show */
+/* A hobby with its own photo: the name sits on the picture */
+.shot .face { place-content: end stretch; gap: 0; padding: 40px 12px 9px; color: #fff; } .shot .face::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #000c 62%, #000e); } .shot :is(h3, small) { position: relative; z-index: 1; } .shot small { font-size: 14px; }
+#hobbies .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 20%; }
+@media (hover: none) { #hobbies .hobby { min-height: 0; padding: 24px 20px; } .hobby .face { position: static; } #hobbies .shot { padding-top: 0; } .shot .face { position: relative; height: 230px; margin-inline: -20px; } #hobbies .peek { display: block; position: static; margin-top: 10px; padding: 0; background: none; color: var(--ink); opacity: 1; } }   /* no hover on a phone, so the words always show */
 @media (max-width: 600px) { #hobbies .pic { order: -1; } }
 
 /* Get in touch: the last page */
