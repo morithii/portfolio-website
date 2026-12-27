@@ -19,7 +19,7 @@
   --fill: linear-gradient(120deg, #0f52dc, #7c3aed);   /* the one gradient: main button, chosen filter, tile hover */
   --shine: linear-gradient(100deg, light-dark(#0f52dc, #6ea0ff), light-dark(#7c3aed, #b794ff));   /* the same gradient for large text */
   --line: light-dark(#bcbcc6, #55555f);
-  --glow: radial-gradient(38% 58% at 4% 12%, light-dark(#0f52dc22, #6ea0ff2b), transparent), radial-gradient(36% 58% at 97% 92%, light-dark(#7c3aed22, #b794ff1f), transparent);   /* the two soft glows behind every page, and lined up behind the menu bar */
+  --glow: radial-gradient(34% 52% at 3% 96%, light-dark(#0f52dc1c, #6ea0ff24), transparent), radial-gradient(36% 58% at 97% 92%, light-dark(#7c3aed22, #b794ff1f), transparent);   /* two soft glows in the bottom corners, clear of the menu bar */
 }
 :root[data-look=light] { color-scheme: light !important; }
 :root[data-look=dark] { color-scheme: dark !important; }
@@ -61,14 +61,14 @@ section { padding: clamp(64px, 8vw, 112px) var(--side); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Navigation ---------- */
-.bar-top { position: sticky; top: 0; z-index: 20; background-color: var(--bg); background-image: var(--glow); background-size: 100vw 100vh; background-repeat: no-repeat; }
+.bar-top { position: sticky; top: 0; z-index: 20; background: var(--bg); }
 .bar-top .wrap { position: relative; display: flex; align-items: center; gap: 12px; min-height: 76px; }
 .brand { display: grid; line-height: 1.3; color: var(--ink); text-decoration: none; }
 .brand b { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 .brand span { font-size: 14px; color: var(--soft); }
 #nav { display: flex; gap: 30px; margin: 0 auto; }
 #nav a { padding: 10px 0; color: var(--soft); font-size: 16px; font-weight: 500; text-decoration: none; }
-#nav a:hover, #nav a[data-on] { color: var(--link); }
+#nav a:hover, #nav a[data-on] { color: var(--ink); }
 .icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--ink); }
 .icon:hover { background: var(--tint); }
 .small-btn { min-height: 44px; padding: 0 18px; }
@@ -268,4 +268,3 @@ footer a:first-child { margin-left: 0; }
 .brand .mark { grid-row: 1 / 3; align-self: center; width: 66px; height: 44px; }
 .explore { margin-top: 14px; color: var(--soft); }
 .explore a { font-weight: 600; }
-.brand .c { stroke: var(--link); }
