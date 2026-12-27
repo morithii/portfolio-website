@@ -14,7 +14,7 @@ DAY = 86400
 
 
 class LimitReached(Exception):
-    """Carries which limit it was: minute, visitor or month."""
+    """Carries which limit it was: minute, visitor or month, or feedback."""
 
 
 class Limits:
@@ -60,16 +60,26 @@ class Limits:
         counters = [self._add(keys["minute"], 1, self.per_minute, 1),
                     self._add(keys["visitor"], most, self.visitor_limit, 2),
                     self._add(keys["month"], most, self.month_limit, 62)]
+        self._all_or_nothing(counters, list(keys))
+        return keys
+
+    def allow_feedback(self, address: str, per_visitor: int, per_day: int) -> None:
+        """Counts one piece of feedback, so nobody can flood the inbox. Separate from the money, so it never uses up questions."""
+        _, day, who = self.keys(address)["visitor"].split("#")
+        self._all_or_nothing([self._add(f"feedback#{day}#{who}", 1, per_visitor, 2), self._add(f"feedback#{day}", 1, per_day, 2)],
+                             ["feedback", "feedback"])
+
+    def _all_or_nothing(self, counters: list, names: list) -> None:
         for attempt in range(5):
             try:
                 self.db.transact_write_items(TransactItems=counters)
-                return keys
+                return
             except self.db.exceptions.TransactionCanceledException as error:
                 reasons = [r.get("Code") for r in error.response.get("CancellationReasons", [])]
-                for name, reason in zip(keys, reasons):
+                for name, reason in zip(names, reasons):
                     if reason == "ConditionalCheckFailed":
                         raise LimitReached(name) from None
-                # Everyone shares the monthly counter, so two visitors can collide. Wait a moment and try again
+                # Everyone shares a counter, so two visitors can collide. Wait a moment and try again
                 if "TransactionConflict" not in reasons or attempt == 4:
                     raise
                 time.sleep(random.uniform(0.02, 0.08) * 2 ** attempt)   # noqa: S311  spreading out retries, not a secret

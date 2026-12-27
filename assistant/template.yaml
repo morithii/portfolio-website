@@ -75,6 +75,32 @@ Resources:
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
 
+  # Keeps visitors' feedback for a year. No names, addresses or questions, only the day and what they typed in the two boxes
+  FeedbackTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_119
+            comment: Encrypted with the AWS-owned key. The feedback is anonymous, so a paid key isn't justified
+    Properties:
+      TableName: portfolio-feedback
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: expires, Enabled: true }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+
+  # Emails visitors' feedback to whoever has subscribed. The email address is added by hand, so it's never in this public code
+  Feedback:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: portfolio-feedback
+      DisplayName: Portfolio
+      KmsMasterKeyId: alias/aws/sns
+
   Logs:
     Type: AWS::Logs::LogGroup
     DeletionPolicy: Delete
@@ -127,7 +153,9 @@ Resources:
           VISITOR_LIMIT: !Ref VisitorLimit
           MONTH_LIMIT: !Ref MonthLimit
           PER_MINUTE: "10"
-      # Only what it needs: one table, one guardrail and one model
+          FEEDBACK_TOPIC: !Ref Feedback
+          FEEDBACK_TABLE: !Ref FeedbackTable
+      # Only what it needs: two tables, one guardrail, one model and one email topic
       Policies:
         - Version: "2012-10-17"
           Statement:
@@ -135,6 +163,14 @@ Resources:
               Effect: Allow
               Action: [dynamodb:UpdateItem, dynamodb:GetItem]
               Resource: !GetAtt Counters.Arn
+            - Sid: SaveFeedback          # it can add feedback, but never read it back
+              Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt FeedbackTable.Arn
+            - Sid: EmailFeedback
+              Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref Feedback
             - Sid: Guardrail
               Effect: Allow
               Action: bedrock:ApplyGuardrail
@@ -168,5 +204,8 @@ Outputs:
   Address:
     Description: Saved as the GitHub variable ASSISTANT_DOMAIN, so the website knows where to send questions
     Value: !Select [2, !Split ["/", !GetAtt AskUrl.FunctionUrl]]
+  FeedbackTopic:
+    Description: Subscribe your email address to this to receive feedback
+    Value: !Ref Feedback
   FunctionName:
     Value: !Ref Ask

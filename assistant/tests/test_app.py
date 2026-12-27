@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 import app  # noqa: E402
+import feedback  # noqa: E402
 
 CENT = 10000                                         # in millionths of a dollar
 
@@ -29,6 +31,12 @@ class PretendTable:
 
     def __init__(self):
         self.used, self.salts, self.conflicts, self.settle_conflicts = {}, {}, 0, 0
+        self.saved, self.full = [], False
+
+    def put_item(self, TableName, Item):
+        if self.full:
+            raise TimeoutError
+        self.saved.append((TableName, Item))
 
     def update_item(self, Key, ExpressionAttributeValues, **_):
         key, values = Key["id"]["S"], ExpressionAttributeValues
@@ -70,16 +78,26 @@ class PretendBedrock:
         if self.broken:
             raise TimeoutError
         part = {"toolUse": {"toolUseId": "t", "name": "reply", "input": self.form}}
-        return {"output": {"message": {"role": "assistant", "content": [part]}}, "usage": {"inputTokens": 3000, "outputTokens": 100}}
+        return {"output": {"message": {"role": "assistant", "content": [part]}}, "usage": {"inputTokens": 4000, "outputTokens": 100}}
+
+
+class PretendEmail:
+    def __init__(self):
+        self.sent, self.broken = [], False
+
+    def publish(self, **email):
+        if self.broken:
+            raise TimeoutError
+        self.sent.append(email)
 
 
 class Handler(unittest.TestCase):
     def setUp(self):
         os.environ.update(TABLE="t", MODEL_ID="m", GUARDRAIL="g", GUARDRAIL_VERSION="1",
-                          VISITOR_LIMIT=str(10 * CENT), MONTH_LIMIT=str(1000 * CENT), PER_MINUTE="100")
-        self.table, self.bedrock = PretendTable(), PretendBedrock()
+                          VISITOR_LIMIT=str(10 * CENT), MONTH_LIMIT=str(1000 * CENT), PER_MINUTE="100", FEEDBACK_TOPIC="topic", FEEDBACK_TABLE="feedback")
+        self.table, self.bedrock, self.email = PretendTable(), PretendBedrock(), PretendEmail()
         app._made.clear()
-        app._made.update({"dynamodb": self.table, "bedrock-runtime": self.bedrock})
+        app._made.update({"dynamodb": self.table, "bedrock-runtime": self.bedrock, "sns": self.email})
         self.lines = []
         app.log = lambda **facts: self.lines.append(json.dumps(facts))
 
@@ -96,13 +114,13 @@ class Handler(unittest.TestCase):
 
     def test_charges_the_real_cost_not_the_reserved_one(self):
         _, reply = self.ask()
-        self.assertEqual(self.spent("visitor"), 4050)   # 3,300 in, 550 out and 200 for the guardrail
+        self.assertEqual(self.spent("visitor"), 5150)   # 4,400 in, 550 out and 200 for the guardrail
         self.assertEqual(self.spent("visitor"), self.spent("month"))
 
     def test_shows_the_real_cost_on_the_page(self):
         _, reply = self.ask()
-        self.assertEqual(reply["cost"], 4050)
-        self.assertEqual(reply["spending"], {"visitor": [4050, 10 * CENT], "month": [4050, 1000 * CENT]})
+        self.assertEqual(reply["cost"], 5150)
+        self.assertEqual(reply["spending"], {"visitor": [5150, 10 * CENT], "month": [5150, 1000 * CENT]})
 
     def test_looking_at_the_meter_is_free(self):
         nothing = self.ask(body='{"spending": true}')[1]["spending"]
@@ -110,8 +128,60 @@ class Handler(unittest.TestCase):
         self.ask()
         for _ in range(20):
             now = self.ask(body='{"spending": true}')[1]["spending"]
-        self.assertEqual((now["visitor"][0], now["month"][0], self.bedrock.calls), (4050, 4050, 1))
+        self.assertEqual((now["visitor"][0], now["month"][0], self.bedrock.calls), (5150, 5150, 1))
         self.assertEqual(self.ask(who="5.6.7.8", body='{"spending": true}')[1]["spending"]["visitor"][0], 0)    # one visitor never sees another's
+
+    def give(self, who="1.2.3.4", **boxes):
+        return self.ask(who=who, body=json.dumps({"feedback": boxes}))
+
+    def test_feedback_is_saved_and_emailed_and_nothing_else(self):
+        code, reply = self.give(good="Loved the\r\nsecurity page", better="")
+        self.assertEqual((code, reply["status"], len(self.email.sent)), (200, "thanks", 1))
+        email = json.dumps(self.email.sent[0])
+        self.assertIn("Loved the security page", email)
+        self.assertNotIn("1.2.3.4", email)
+        table, item = self.table.saved[0]
+        self.assertEqual((table, set(item)), ("feedback", {"id", "day", "good", "better", "expires"}))
+        self.assertEqual((item["good"]["S"], len(item["day"]["S"])), ("Loved the security page", 10))
+        self.assertNotIn("1.2.3.4", json.dumps(item))
+        self.assertEqual((self.bedrock.calls, self.spent("visitor"), self.spent("month")), (0, 0, 0))
+        self.assertNotIn("Loved", "".join(self.lines))
+        self.assertNotIn("1.2.3.4", "".join(self.lines) + "".join(self.table.used))
+
+    def test_feedback_survives_a_broken_email(self):
+        self.email.broken = True
+        self.assertEqual((self.give(good="hi")[0], len(self.table.saved)), (200, 1))
+
+    def test_nobody_is_thanked_for_feedback_that_was_not_saved(self):
+        self.table.full = True
+        self.assertEqual((self.give(good="hi")[0], self.email.sent), (502, []))
+
+    def test_feedback_spreadsheet_is_newest_first_and_runs_no_formulas(self):
+        def item(day, good):
+            return {"day": {"S": day}, "good": {"S": good}, "better": {"S": ""}}
+        self.assertEqual(feedback.rows([item("2027-01-01", "Nice"), item("2027-01-02", "=HYPERLINK(1)")]),
+                         [["2027-01-02", "'=HYPERLINK(1)", ""], ["2027-01-01", "Nice", ""]])
+
+    def test_feedback_cannot_flood_the_inbox(self):
+        self.assertEqual([self.give(good="hi")[0] for _ in range(4)], [200, 200, 429, 429])
+        for n in range(60):
+            self.give(who=f"visitor-{n}", good="hi")
+        self.assertEqual(len(self.email.sent), app.FEEDBACK_ALL)
+        self.assertEqual(self.ask()[0], 200)                 # questions still work
+
+    def test_feedback_that_makes_no_sense_is_refused(self):
+        for bad in ({}, {"good": " ", "better": ""}, {"good": 5}, {"good": "x" * 501}):
+            self.assertEqual(self.give(**bad)[0], 400, bad)
+        self.assertEqual(self.ask(body='{"feedback": "text"}')[0], 400)
+        self.assertEqual((self.email.sent, self.table.saved, self.table.used), ([], [], {}))
+
+    def test_keyboard_noise_is_free(self):
+        for noise in ("oopoop", "asdfgh", "aaaaaaa", "???", "123", "sdfghj lkjhgf"):
+            code, reply = self.ask(noise)
+            self.assertEqual((code, reply["status"], reply["cost"]), (200, "unclear", 0), noise)
+        self.assertEqual((self.bedrock.calls, self.table.used), (0, {}))
+        for real in ("AWS?", "Redshift?", "kubectl", "MySQL", "strengths", "HTTPS", "Kubernetes", "GDPR", "WordPress", "¿Español?", "PostgreSQL"):
+            self.assertNotEqual(self.ask(real, who=real)[1]["status"], "unclear", real)
 
     def test_attack_never_reaches_the_model(self):
         self.bedrock.attack = True
