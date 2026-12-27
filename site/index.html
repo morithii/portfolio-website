@@ -129,7 +129,7 @@
   </article>
   <article class="job work" id="work-orders" aria-labelledby="work-orders-h" hidden>
     <h2 id="work-orders-h">Order processing</h2><p class="says">If one step fails, the orders wait safely until it’s back.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Order processing diagram"><img src="diagram-orders.webp" width="2400" height="1140" loading="lazy" alt="Architecture diagram: orders go through API Gateway into an SQS queue, Lambda saves them, and EventBridge sends them on to fulfilment, email and an event log"></button>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Order processing diagram"><img src="diagram-orders.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: orders go through API Gateway into an SQS queue, Lambda saves them, and EventBridge sends them on to fulfilment, email and an event log. Orders that fail three times wait in a dead-letter queue"></button>
     <p class="actions"><button class="btn main" type="button" data-open="p-orders">Try to break it</button><button class="btn" type="button" data-open="why-orders">What I chose</button><a class="btn" href="https://github.com/morithii/project4-event-driven" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-releases" aria-labelledby="work-releases-h" hidden>

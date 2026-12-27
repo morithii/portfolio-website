@@ -1,4 +1,4 @@
-"""Draw the project diagrams in site/: soft panels, thin arrows and rounded icons, so they don't look like StreamDojo's.
+"""Draw four of the project diagrams in site/ (draw_diagrams.py does Order processing): soft panels, thin arrows and rounded icons, so they don't look like StreamDojo's.
 
 Needs the AWS icon pack (aws.amazon.com/architecture/icons), Google Chrome and cwebp:
     python3 scripts/make_diagrams.py ~/Downloads/Icon-package_...
@@ -61,18 +61,6 @@ def line(points, label="", at=None, n=None, dash=False):
     return out
 
 
-orders = [cloud(), group(205, 70, 1350, 645, "London region", TEAL),
-    person(90, 230, "Customer"),
-    line([(130, 230), (293, 230)], "Order", (168, 206), 1), line([(362, 230), (523, 230)], "Queue", (402, 206), 2), line([(592, 230), (763, 230)], "Process", (632, 206), 3),
-    line([(832, 230), (1003, 230)], "Announce", (866, 206), 4), line([(1072, 230), (1253, 230)], "Fulfil", (1122, 206), 5), line([(1322, 230), (1433, 230)]),
-    line([(330, 288), (330, 415)], "Signed in?", (340, 366), dash=True), line([(560, 318), (560, 415)], "3 failed tries", (570, 366), dash=True),
-    line([(800, 318), (800, 415)], "Save", (810, 366)), line([(1465, 318), (1465, 415)], "Save", (1475, 366)),
-    line([(1130, 230), (1130, 450), (1253, 450)]), line([(1130, 450), (1130, 610), (1253, 610)]),
-    icon("api", 330, 230, "API Gateway"), icon("sqs", 560, 230, "Order queue|SQS"), icon("fn", 800, 230, "Save the order|Lambda"), icon("bus", 1040, 230, "EventBridge"),
-    icon("sqs", 1290, 230, "Fulfilment|SQS queue"), icon("fn", 1465, 230, "Fulfil it|Lambda"), icon("users", 330, 450, "Cognito"), icon("sqs", 560, 450, "Set aside|Dead-letter queue"),
-    icon("table", 800, 450, "Orders and progress|DynamoDB"), icon("table", 1465, 450, "Fulfilments|DynamoDB"), icon("sns", 1290, 450, "Email|SNS"), icon("watch", 1290, 610, "Event log|CloudWatch"),
-    group(240, 575, 790, 115, "Watching all of it"), icon("watch", 300, 645, "10 alarms|and a dashboard", True, 50), icon("xray", 560, 645, "X-Ray|follows each order", True, 50), icon("sns", 810, 645, "SNS|emails me", True, 50)]
-
 releases = [cloud(), group(205, 75, 1350, 245, "Release pipeline", TEAL), group(205, 345, 1350, 370, "Network across two zones (VPC)", TEAL), group(620, 390, 320, 300, "ECS service"),
     person(90, 185, "Me|through GitHub"), person(90, 530, "Customers"),
     line([(130, 185), (293, 185)], "Push", (178, 161), 1), line([(362, 185), (503, 185)], "Build", (393, 161), 2), line([(572, 185), (743, 185)], "Deploy", (612, 161), 4),
@@ -108,7 +96,7 @@ shop = [cloud(), group(205, 70, 430, 645, "Close to customers", TEAL), group(675
     icon("cdn", 420, 365, "CloudFront"), icon("dns", 420, 530, "Route 53"), icon("cert", 330, 165, "Certificate|HTTPS"), icon("waf", 510, 165, "Firewall|optional"), icon("s3", 890, 230, "Website|private S3"), icon("s3", 890, 480, "Product images|private S3"),
     icon("s3", 1370, 230, "Website copy|S3"), icon("s3", 1370, 480, "Images copy|S3"), text(890, 610, "Moved to cheaper storage|after 60 and 180 days", 17, SOFT), icon("watch", 300, 640, "CloudWatch|dashboard", True, 56)]
 
-for name, parts in dict(orders=orders, releases=releases, api=api, wordpress=wordpress, shop=shop).items():
+for name, parts in dict(releases=releases, api=api, wordpress=wordpress, shop=shop).items():
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Instrument Sans, Helvetica, Arial, sans-serif"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="{LINE}"/></marker></defs>{"".join(parts)}</svg>'
     with tempfile.TemporaryDirectory() as work:
         page, shot = pathlib.Path(work, "d.html"), pathlib.Path(work, "d.png")
