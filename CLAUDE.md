@@ -6,7 +6,7 @@ Portfolio site at https://morithi.cloudclub.io: hand-written HTML, CSS and JavaS
 
 ## Rules
 
-- Certifications are "earned, recertifying", never "holds". `answer.py` enforces this for the assistant only, so check it yourself everywhere else.
+- List certifications by title only: Solutions Architect – Associate and Cloud Practitioner. Never write that he "holds" one or that it is current. `answer.py` enforces this for the assistant only, so check it yourself everywhere else.
 - No contact details outside the CV.
 - Use the AWS profile `portfolio` (`AWS_PROFILE=portfolio`).
 - If a push includes changes in `assistant/`, only push after `assistant/deploy.sh` says "Done". Other pushes don't need it.
