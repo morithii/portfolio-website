@@ -143,18 +143,17 @@ main > #hobbies { padding: 0; }
 @media (max-width: 860px) { main > #skills { gap: 22px; padding-top: 28px; } .areas { gap: 0 24px; } .areas button { font-size: 16px; } }
 @media (max-width: 600px) { .kit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .kit button { width: auto; padding: 12px 4px 10px; font-size: 14px; } .kit[hidden] { display: none; } .kit span, .kit .aws img { width: 52px; height: 52px; } }
 
-/* Experience: a short list, then one job on a screen of its own */
+/* Experience: a box for each job, then one job on a screen of its own */
 #jobs, #certificates > * { width: 100%; max-width: 1000px; margin-inline: auto; }
 #jobs .top-of { display: grid; grid-template-columns: 1fr auto 1fr; } #exp-h { grid-column: 2; } #jobs .top-of p { justify-self: end; }
-.job-list { display: grid; gap: clamp(5px, 1vh, 10px); }
-.job-list a { position: relative; display: grid; grid-template-columns: 48px 270px 1fr auto; align-items: center; gap: 0 20px; padding: clamp(5px, .95vh, 11px) 44px clamp(5px, .95vh, 11px) 12px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); color: var(--ink); text-decoration: none; transition: transform .2s, border-color .2s; }
-.logo { display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: #fff; } .logo img { width: 38px; height: 38px; object-fit: contain; }
-.job-list .logo { grid-row: 1 / 3; } .job-list b { grid-column: 2; align-self: end; font-size: 17px; font-weight: 600; line-height: 1.3; } .job-list span { grid-column: 2; align-self: start; font-size: 15px; line-height: 1.35; color: var(--soft); }
-.job-list em, .job-list small { grid-row: 1 / 3; } .job-list em { grid-column: 3; font-style: normal; font-size: 17px; line-height: 1.35; } .job-list small { grid-column: 4; font-size: 15px; color: var(--soft); text-align: end; }
-.job-list a::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: solid var(--link); border-width: 2px 2px 0 0; transform: rotate(45deg); transition: right .2s; }
-/* Under the pointer a job fills with the gradient, like the project tiles */
-.job-list a:is(:hover, :focus-visible) { border-color: transparent; background: var(--fill) border-box; color: #fff; } .job-list a:is(:hover, :focus-visible) :is(span, small) { color: #fff; } .job-list a:is(:hover, :focus-visible)::after { right: 14px; border-color: #fff; } .job-list a:hover { transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) { .job-list a { transition: none; } .job-list a:hover { transform: none; } }
+#jobs { max-width: min(1240px, max(860px, 300dvh - 1210px)); } #jobs .top-of { margin-bottom: clamp(4px, 1vh, 12px); }
+.logo { display: grid; place-items: center; overflow: hidden; border: 1px solid var(--rule); background: #fff; } .logo img { object-fit: contain; }
+/* Six boxes: what I do now, then what came before */
+.when { display: flex; align-items: center; gap: 16px; margin: clamp(8px, 1.8vh, 18px) 0 clamp(6px, 1.2vh, 12px); font-size: 17px; } .when::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #0f52dc, #7c3aed, transparent); }
+.tile.role { height: 100%; background: var(--card); } .tile.role > a { display: grid; justify-items: center; align-content: center; height: 100%; min-height: clamp(150px, 27.5dvh, 250px); padding: 12px 16px; color: var(--ink); text-align: center; text-decoration: none; }
+.role .logo { width: clamp(52px, 9.6dvh, 84px); height: clamp(52px, 9.6dvh, 84px); margin-bottom: clamp(6px, 1.5dvh, 14px); border-radius: 18px; } .role .logo img { width: 76%; height: 76%; }
+.role b { font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; } .role a > span { font-size: 16px; line-height: 1.4; } .role small { margin-top: 2px; font-size: 15px; color: var(--soft); } .role .peek { gap: 12px; text-align: center; }
+@media (hover: none) { .tile.role > a { min-height: 0; padding: 20px 16px 8px; height: auto; } .role .peek { display: grid; position: static; padding: 0 18px 20px; background: none; color: var(--ink); opacity: 1; pointer-events: auto; } .role .peek p { font-size: 17px; font-weight: 500; } .role span.pill { display: none; } .role a.pill { border-color: var(--line); color: var(--link); } .role .peek div:not(:has(a)) { display: none; } }   /* no hover on a phone, so the line about each job always shows */
 .job > .logo { width: 76px; height: 76px; margin-bottom: 14px; border-radius: 18px; } .job > .logo img { width: 58px; height: 58px; }
 .also { margin-top: clamp(14px, 2.6vh, 26px); text-align: center; font-weight: 600; }
 .job:not([hidden]) { display: grid; justify-items: center; text-align: center; animation: arrive .25s ease-out; }
@@ -167,11 +166,10 @@ main > #hobbies { padding: 0; }
 .more-job { width: min(760px, 100vw - 32px); }
 @media (max-width: 860px) {
   #jobs .top-of { grid-template-columns: 1fr; justify-items: center; } #exp-h { grid-column: 1; } #jobs .top-of p { justify-self: center; }
-  .job-list a { grid-template-columns: 48px 1fr; gap: 0 16px; padding-block: 14px; } .job-list :is(em, small) { grid-column: 2; grid-row: auto; text-align: start; } .job-list em { margin-top: 4px; font-size: 16px; } .job-list small { font-size: 14px; }
   .points { gap: 12px; }
 }
 @media (max-width: 600px) { .job .org span { display: block; } .job .org span::before { content: none; } }
-@media (min-width: 861px) and (max-height: 720px) { .job-list { gap: 4px; } .job-list a { padding-block: 3px; } .job-list .logo { width: 42px; height: 42px; } .job-list b { font-size: 16px; } .also { margin-top: 8px; } }
+@media (min-width: 861px) and (max-height: 720px) { .also { margin-top: 8px; } .when { margin-block: 4px; } }
 /* The way back sits just under the menu, in line with the logo */
 main { position: relative; } #back { position: absolute; z-index: 5; top: 12px; left: var(--side); }
 .to-ai { display: none; font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; }
@@ -218,5 +216,5 @@ main > #streamdojo { align-items: center; justify-content: start; }
 .chose { width: min(900px, 100%); margin-top: clamp(20px, 4vh, 40px); border-collapse: collapse; text-align: start; font-size: 18px; line-height: 1.4; }
 .chose :is(th, td) { padding: clamp(9px, 1.7vh, 16px) 24px clamp(9px, 1.7vh, 16px) 0; border-bottom: 1px solid var(--rule); text-align: start; font-weight: 600; }
 .chose thead th { font-size: 15px; color: var(--soft); font-weight: 500; } .chose tbody th, .chose td:last-child { color: var(--soft); font-weight: 400; }
-@media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; gap: 20px 16px; } .work .plate img { max-height: none; } }
-@media (max-width: 600px) { .tiles { grid-template-columns: 1fr; } .kinds { gap: 8px; } .kinds button { padding: 0 16px; } .chose { font-size: 15.5px; } .chose :is(th, td) { padding-right: 12px; } .work .btn { width: 100%; } #case-nav { gap: 0 20px; } }
+@media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; gap: 20px 16px; } #jobs .tiles { grid-template-columns: repeat(3, 1fr); } .work .plate img { max-height: none; } }
+@media (max-width: 600px) { .tiles, #jobs .tiles { grid-template-columns: 1fr; } .kinds { gap: 8px; } .kinds button { padding: 0 16px; } .chose { font-size: 15.5px; } .chose :is(th, td) { padding-right: 12px; } .work .btn { width: 100%; } #case-nav { gap: 0 20px; } }
