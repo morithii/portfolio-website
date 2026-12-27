@@ -196,17 +196,17 @@
   },
   {
     "id": "strengths",
-    "source": "Skills",
+    "source": "CV",
     "text": "His biggest strengths are building rapport, explaining the cost and risk of technical choices, and a strong desire to learn."
   },
   {
     "id": "rapport",
-    "source": "Skills",
+    "source": "CV",
     "text": "He is very good at building rapport. Lyfta brought him back as its Solutions Architect in 2022, after his first role there, and he still works with them."
   },
   {
     "id": "learning",
-    "source": "Skills",
+    "source": "Training",
     "text": "He has a strong desire to learn. He moved from music into cloud engineering, completed AWS re/Start in 2021 and Le Wagon’s Web Development Bootcamp in 2024, and is now studying Kubernetes."
   },
   {
