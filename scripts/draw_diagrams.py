@@ -91,7 +91,7 @@ def orders():
 
 
 def releases():
-    return [cloud(), region(248, 1326, "AWS Region"),
+    return [cloud(), region(248, 1326, "Region: eu-west-2 (London)"),
         group(14, 110, 122, 160, "Release"), person(75, 188, "Me, on GitHub", True), group(14, 440, 122, 160, "Users"), person(75, 518, "Customers"),
         group(266, 96, 1290, 200, "Release pipeline"), group(266, 318, 1010, 414, "Network (VPC) · two zones"), group(560, 356, 340, 356, "ECS service"), group(1300, 318, 256, 414, "Support"),
         arrow([(136, 205), (314, 205)]), label(142, 179, "Push", 1), arrow([(382, 205), (556, 205)]), label(430, 179, "Build", 2), arrow([(624, 205), (816, 205)]), label(680, 179, "Deploy", 4),
@@ -132,7 +132,7 @@ def wordpress():
 
 
 def shop():
-    return [cloud(), region(604, 500, "Main Region"), region(1136, 438, "Second Region"),
+    return [cloud(), region(604, 500, "Region: eu-west-2 (London)"), region(1136, 438, "Region: eu-west-1 (Ireland)"),
         group(14, 300, 122, 160, "Users"), person(75, 378, "Customers"), group(248, 96, 336, 636, "Edge · close to customers"),
         group(622, 96, 464, 636, "Private storage"), group(1154, 96, 402, 636, "Copies"),
         arrow([(136, 398), (430, 398)]), label(140, 372, "Visit", 1), arrow([(75, 460), (75, 610), (430, 610)], DOT), label(96, 584, "Find the shop"),
