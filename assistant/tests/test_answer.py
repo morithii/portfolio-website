@@ -24,7 +24,7 @@ class Allowed(unittest.TestCase):
 
 
     def test_earned_certifications(self):
-        self.assertIsNone(says("He has earned AWS Solutions Architect – Associate and is recertifying it.", "certs")["blocked"])
+        self.assertIsNone(says("He has earned AWS Solutions Architect – Associate and Cloud Practitioner.", "certs")["blocked"])
 
     def test_fact_labels_are_taken_out(self):
         reply = says("[strengths] His biggest strengths are building rapport, explaining the cost and risk of technical choices, and a strong desire to learn. "
