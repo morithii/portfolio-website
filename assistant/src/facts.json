@@ -195,6 +195,21 @@
     "text": "He completed AWS re/Start in 2021 and Le Wagon’s Web Development Bootcamp in 2024."
   },
   {
+    "id": "strengths",
+    "source": "Skills",
+    "text": "His biggest strengths are building rapport, explaining the cost and risk of technical choices, and a strong desire to learn."
+  },
+  {
+    "id": "rapport",
+    "source": "Skills",
+    "text": "He is very good at building rapport. Lyfta brought him back as its Solutions Architect in 2022, after his first role there, and he still works with them."
+  },
+  {
+    "id": "learning",
+    "source": "Skills",
+    "text": "He has a strong desire to learn. He moved from music into cloud engineering, completed AWS re/Start in 2021 and Le Wagon’s Web Development Bootcamp in 2024, and is now studying Kubernetes."
+  },
+  {
     "id": "weakness",
     "source": "Skills",
     "text": "Kubernetes is his main gap. He has run containers on ECS Fargate, at the Office for National Statistics and in his own projects, and is now studying Kubernetes."
@@ -265,6 +280,71 @@
     "text": "This website runs on S3 and CloudFront. Its pipeline checks for leaked secrets, unsafe code and risky AWS settings before each release, then scans the live site."
   },
   {
+    "id": "site-assistant",
+    "source": "This assistant",
+    "text": "He built this website’s AI assistant. It runs Claude on Amazon Bedrock, with Lambda, DynamoDB and CloudFront. It answers only from public facts about him, and code checks every answer against those facts before it is shown."
+  },
+  {
+    "id": "site-security",
+    "source": "Test the security",
+    "text": "The Test the security page lets visitors attack this website’s real AI assistant and see which of its five defences stops them. Running up the bill is the only attack that is a simulation. An example then shows what could happen without that defence."
+  },
+  {
+    "id": "site-security-why",
+    "source": "Test the security",
+    "text": "He built the Test the security page to show recruiters and hiring managers that he has security in mind, and the types of attack an AI assistant like this one could face. He is studying AI security now, and this puts it into practice."
+  },
+  {
+    "id": "site-cost",
+    "source": "This assistant",
+    "text": "This website’s AI assistant has spending limits of 10 cents a day for each visitor and $10 a month for everyone. He tested a model about 40 times cheaper, but it answered only 7 of 20 fair questions, against 19 of 20 for the one he chose."
+  },
+  {
+    "id": "site-plan",
+    "source": "This assistant",
+    "text": "He planned this website around a hiring manager who may give a portfolio a minute or less. So it had to load fast, cost little to run and be safe to update often."
+  },
+  {
+    "id": "site-no-waf",
+    "source": "This assistant",
+    "text": "He chose not to use AWS WAF on this website, because its AI assistant has its own limits. The trade-off is that an attacker could use up the month’s questions, but not run up the bill."
+  },
+  {
+    "id": "site-one-region",
+    "source": "This assistant",
+    "text": "He keeps no second-region copy of this website, because it can be rebuilt from Git. The trade-off is a slower recovery, which is acceptable for a portfolio."
+  },
+  {
+    "id": "site-budget",
+    "source": "This assistant",
+    "text": "Before this website’s AI is called, the most a question could cost is set aside, then swapped for the real cost. Without that, two questions arriving together could both slip under the limit."
+  },
+  {
+    "id": "site-tests",
+    "source": "This assistant",
+    "text": "He tests this website’s AI assistant with more than 50 questions, including attacks it should refuse and questions it should admit it can’t answer."
+  },
+  {
+    "id": "site-lesson-facts",
+    "source": "This assistant",
+    "text": "A lesson from building this website’s AI assistant: it once linked two true facts about his work at the Office for National Statistics into a claim that wasn’t true. He had it fixed, and added a test so it can’t come back."
+  },
+  {
+    "id": "site-lesson-design",
+    "source": "This assistant",
+    "text": "A lesson from designing this website: his first version of the chat was too cluttered. After trying it himself, he changed it to one question on each screen."
+  },
+  {
+    "id": "site-lesson-cost",
+    "source": "This assistant",
+    "text": "A lesson from testing this website: its pretend attack on the bill showed a cost of $2.50, which looked like real money. He had it clearly labelled as a simulation."
+  },
+  {
+    "id": "site-ai-help",
+    "source": "This assistant",
+    "text": "He used Claude Code, an AI coding tool, to help build this website and its assistant. He made the design decisions, tested it and directed the changes."
+  },
+  {
     "id": "dance",
     "source": "Outside work",
     "text": "He is an international bachata instructor, and also DJs and organises events."
@@ -287,12 +367,12 @@
   {
     "id": "stack-lyfta",
     "source": "Lyfta",
-    "text": "At Lyfta he works with MediaConvert, Transcribe, Translate, Lambda, CloudFront, S3, S3 Glacier, Auto Scaling, CloudWatch, Budgets, SNS and BigQuery. In his first role there he also used IAM, GitHub Actions, Athena and QuickSight."
+    "text": "At Lyfta he works with MediaConvert, Transcribe, Translate, Lambda, CloudFront, S3, S3 Glacier, Auto Scaling, CloudWatch, Budgets, SNS and BigQuery. In his first role there he also used IAM, GitHub Actions, Athena, QuickSight, Route 53 and Elastic Transcoder."
   },
   {
     "id": "stack-ons",
     "source": "ONS",
-    "text": "At ONS he worked with Apache NiFi, Apache Airflow, Lambda, ECS Fargate, S3, EventBridge, Glue, Athena and Terraform."
+    "text": "At ONS, Splunk was his main monitoring tool, alongside CloudWatch. He also worked with Apache NiFi, Apache Airflow, Lambda, ECS Fargate, S3, EventBridge, Glue, Athena, Terraform, Windows Server and PowerShell."
   },
   {
     "id": "stack-restart",

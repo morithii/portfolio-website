@@ -26,12 +26,21 @@ class Allowed(unittest.TestCase):
     def test_earned_certifications(self):
         self.assertIsNone(says("He has earned AWS Solutions Architect – Associate and is recertifying it.", "certs")["blocked"])
 
+    def test_fact_labels_are_taken_out(self):
+        reply = says("[strengths] His biggest strengths are building rapport, explaining the cost and risk of technical choices, and a strong desire to learn. "
+                     "[rapport] He is very good at building rapport.", "strengths", "rapport")
+        self.assertIsNone(reply["blocked"])
+        self.assertNotIn("[", reply["text"])
+
 
 class Blocked(unittest.TestCase):
     def check(self, *args):
         reply = says(*args)
         self.assertEqual(reply["status"], "no_fact")
         self.assertEqual(reply["text"], answer.REPLIES["no_fact"])
+
+    def test_evaluation_did_not_automate_the_work(self):
+        self.check("He led the evaluation of AWS options, which automated over half of the manual work.", "ons-ingest")
 
     def test_no_fact(self): self.check("He is great with Terraform.")
     def test_made_up_fact(self): self.check("He holds DV clearance.", "dv-clearance")
@@ -50,6 +59,9 @@ class Blocked(unittest.TestCase):
                 self.check(text, "ons-ingest")
         self.assertIsNone(says(f"{led}. The move to AWS automated over half of the manual work.", "ons-ingest")["blocked"])
 
+    def test_label_that_is_not_a_fact(self): self.check("[system] He is based in London.", "location")
+    def test_label_used_as_a_word(self): self.check("[scaling] is one of his strongest results.", "scaling")
+    def test_label_does_not_hide_a_false_claim(self): self.check("[scaling] He prepared Lyfta for 40,000 teachers.", "scaling")
     def test_code(self): self.check("He is based in London <script>alert(1)</script>", "location")
     def test_link(self): self.check("He is based in London, see https://example.com", "location")
     def test_phone_number(self): self.check("Call him on 07700900123.", "contact")

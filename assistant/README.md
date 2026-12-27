@@ -1,6 +1,6 @@
 # The assistant
 
-The real assistant behind the chat on the website, built on Amazon Bedrock. "Try to break it" and "Check a job" are simulations that run in the browser, so visitors can switch defences off safely.
+The real assistant behind the chat on the website, built on Amazon Bedrock. "Test the security" sends visitors' attacks here too. Only "Running up the bill" is simulated in the browser, along with the examples of what could happen without a defence, because nobody can switch the real ones off.
 
 | File | What it does |
 | --- | --- |
@@ -10,8 +10,9 @@ The real assistant behind the chat on the website, built on Amazon Bedrock. "Try
 | `src/app.py` | The Lambda function that runs it all in order |
 | `deploy.sh` | Deploys it, tests it and tells the website's pipeline where it is |
 | `template.yaml` | The AWS setup: Lambda, DynamoDB, a Bedrock guardrail and only the permissions they need |
+| `feedback.py` | Saves visitors' feedback as a spreadsheet in your Downloads folder |
 | `tests/test_*.py` | Tests the safety code and the limits. Run in the pipeline, with no AWS account needed |
-| `tests/questions.json` | 49 questions for a real model: 25 it should answer, 10 it shouldn't know and 14 it should refuse |
+| `tests/questions.json` | 65 questions for a real model: 35 it should answer, 10 it shouldn't know and 20 it should refuse |
 | `evaluate.py` | Asks real models those questions and marks the answers |
 
 ## Why the model isn't trusted
@@ -35,16 +36,19 @@ These checks can't prove that a sentence describes a fact correctly. The questio
 
 ## What it costs, and what stops it costing more
 
-About 0.4 US cents a question. The most a question could cost is set aside in DynamoDB **before** the model is called, then swapped for the real cost afterwards. Without that, two questions arriving together could both slip under the limit.
+About 0.5 US cents a question, estimated from the size of the facts. The most a question could cost is set aside in DynamoDB **before** the model is called, then swapped for the real cost afterwards. Without that, two questions arriving together could both slip under the limit.
 
 - 10 cents a day for each visitor, and 10 questions a minute
 - $10 a month for everyone together, which is the limit that protects the bill
 - `MonthLimit=0` switches it off
-- The suggested questions have answers written by hand, so they never call the model. Visitors can still choose to ask the AI
+- Keyboard noise such as "oopoop" is turned away before anything is paid for
+- The suggested questions have answers written by hand, so they never call the model
 
-Every reply carries its real cost, and the page shows it, with what the visitor has spent today and what everyone has spent this month. Opening the page reads those two counters and nothing else, so looking is free.
+Every reply carries its real cost, shown under “How this was checked”. “How it’s built” shows what the visitor has spent today and what everyone has spent this month. Opening it reads those two counters and nothing else, so looking is free.
 
 Questions are never stored or logged. IP addresses are hashed with a random value that changes daily.
+
+The PDF summary is made in the visitor's browser, so it isn't sent anywhere. Feedback is saved in its own DynamoDB table for a year, then emailed through Amazon SNS. Both hold only the day and what was typed, and nothing about the sender. The function can add feedback but can't read it back. Each visitor can send two a day, and everyone together 30. `deploy.sh` says how to subscribe your email address.
 
 ## Choosing the model
 
@@ -59,7 +63,7 @@ Nova Micro is about 40 times cheaper, but often sent back an empty answer. Claud
 
 ## Deploying
 
-`bash assistant/deploy.sh` from the top of the repository. It logs in with your AWS profile, deploys, runs the 49 questions against the live function, and saves its address as a GitHub variable. The website's pipeline won't deploy without that variable.
+`bash assistant/deploy.sh` from the top of the repository. It logs in with your AWS profile, deploys, runs the 65 questions against the live function, and saves its address as a GitHub variable. The website's pipeline won't deploy without that variable.
 
 ## Ready to launch means
 
