@@ -134,7 +134,7 @@
       <p class="actions"><a class="btn main" href="streamdojo.html">Read the case study</a><button class="btn" type="button" data-open="p-streamdojo">Try the marking</button><a class="btn" href="https://github.com/morithii/streamdojo">View on GitHub</a></p>
     </article>
     <article class="show" role="tabpanel" id="show-orders" aria-labelledby="tab-orders" hidden>
-      <button type="button" class="plate" data-zoom><img src="diagram-orders.webp" width="1500" height="999" loading="lazy" alt="Architecture diagram: API Gateway puts orders in an SQS queue, Lambda saves them, and EventBridge sends them to fulfilment, email and an event log"></button>
+      <button type="button" class="plate" data-zoom><img src="diagram-orders.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: API Gateway puts orders in an SQS queue, Lambda saves them, and EventBridge sends them to fulfilment, email and an event log"></button>
       <div class="told"><div><h3>Orders that never get lost</h3><p>If one step is slow or fails, orders wait safely in a queue and pick up where they stopped.</p><p class="with">API Gateway, SQS, Lambda, EventBridge</p></div><ul class="why">
         <li><b>No duplicates.</b> Queues can deliver a message twice, so each order’s progress is tracked and a retry resumes from the missing step.</li>
         <li><b>Problems surface early.</b> Ten alarms watch for stuck messages, backlogs and errors.</li>
@@ -142,7 +142,7 @@
       <p class="actions"><button class="btn main" type="button" data-open="p-orders">Try to break it</button><a class="btn" href="https://github.com/morithii/project4-event-driven">View on GitHub</a></p>
     </article>
     <article class="show" role="tabpanel" id="show-releases" aria-labelledby="tab-releases" hidden>
-      <button type="button" class="plate" data-zoom><img src="diagram-releases.webp" width="1500" height="1084" loading="lazy" alt="Architecture diagram: GitHub, CodePipeline, CodeBuild and CodeDeploy release blue and green ECS Fargate tasks behind a load balancer, with RDS MySQL"></button>
+      <button type="button" class="plate" data-zoom><img src="diagram-releases.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: GitHub, CodePipeline, CodeBuild and CodeDeploy release blue and green ECS Fargate tasks behind a load balancer, with RDS MySQL"></button>
       <div class="told"><div><h3>Releases you can undo</h3><p>Each new version runs beside the old one and is checked before customers reach it.</p><p class="with">ECS, Fargate, CodePipeline, CodeDeploy</p></div><ul class="why">
         <li><b>Blue/green, not rolling.</b> Going back means pointing the load balancer at the previous version.</li>
         <li><b>Moved from EC2 to Fargate.</b> There are no hosts to patch, and Spot capacity lowers the bill.</li>
@@ -150,17 +150,17 @@
       <p class="actions"><button class="btn main" type="button" data-open="p-releases">Try a release</button><a class="btn" href="https://github.com/morithii/project5-containers">View on GitHub</a></p>
     </article>
     <article class="show" role="tabpanel" id="show-api" aria-labelledby="tab-api" hidden>
-      <button type="button" class="plate" data-zoom><img src="diagram-api.webp" width="1500" height="960" loading="lazy" alt="Architecture diagram: Cognito and API Gateway in London, with Lambda writing orders to a DynamoDB table that is copied to Ireland"></button>
+      <button type="button" class="plate" data-zoom><img src="diagram-api.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: Cognito and API Gateway in London, with Lambda writing orders to a DynamoDB table that is copied to Ireland"></button>
       <div class="told"><div><h3>An API with a copy abroad</h3><p>A serverless orders API for signed-in users. A regional outage doesn’t lose orders.</p><p class="with">Cognito, Lambda, DynamoDB global tables</p></div><ul class="why"><li><b>Copied to a second country.</b> Every order in London is also stored in Ireland.</li><li><b>Fewer moving parts.</b> Reads go straight from the API to the database, which saves time and cost.</li></ul></div>
       <p class="actions"><a class="btn main" href="https://github.com/morithii/project3-serverless">View on GitHub</a></p>
     </article>
     <article class="show" role="tabpanel" id="show-wordpress" aria-labelledby="tab-wordpress" hidden>
-      <button type="button" class="plate" data-zoom><img src="diagram-wordpress.webp" width="1500" height="1067" loading="lazy" alt="Architecture diagram: CloudFront and a load balancer in front of WordPress servers in two zones, with ElastiCache, EFS and RDS with a read replica"></button>
+      <button type="button" class="plate" data-zoom><img src="diagram-wordpress.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: CloudFront and a load balancer in front of WordPress servers in two zones, with ElastiCache, EFS and RDS with a read replica"></button>
       <div class="told"><div><h3>WordPress that heals itself</h3><p>No web server is irreplaceable. Files and data live elsewhere, and backups run daily.</p><p class="with">CloudFront, EC2 Auto Scaling, RDS, EFS</p></div><ul class="why"><li><b>One way in.</b> Visitors can only reach it through CloudFront.</li><li><b>Failed servers are replaced.</b> The load balancer stops using a broken one while a new one starts.</li></ul></div>
       <p class="actions"><button class="btn main" type="button" data-open="p-wordpress">Take a server offline</button><a class="btn" href="https://github.com/morithii/project2-3tier-architecture">View on GitHub</a></p>
     </article>
     <article class="show" role="tabpanel" id="show-shop" aria-labelledby="tab-shop" hidden>
-      <button type="button" class="plate" data-zoom><img src="diagram-shop.webp" width="1500" height="1022" loading="lazy" alt="Architecture diagram: CloudFront with a certificate and optional WAF, delivering a website bucket and an images bucket that are both copied to a second region"></button>
+      <button type="button" class="plate" data-zoom><img src="diagram-shop.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: Route 53 points customers to CloudFront, with a certificate and optional WAF, delivering a website bucket and an images bucket that are both copied to Ireland"></button>
       <div class="told"><div><h3>A shop close to every customer</h3><p>A static shop delivered worldwide from private storage, with a copy in a second region.</p><p class="with">Route 53, CloudFront, S3, WAF</p></div><ul class="why"><li><b>Storage stays private.</b> Only CloudFront can read the files.</li><li><b>Costs fall with age.</b> Older images move to cheaper storage automatically.</li></ul></div>
       <p class="actions"><a class="btn main" href="https://github.com/morithii/shopme">View on GitHub</a></p>
     </article>
