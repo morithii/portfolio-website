@@ -236,6 +236,7 @@
   <h3 id="wt-wordpress">Self-healing WordPress platform</h3>
   <h4>What I chose</h4><p>Files and data live away from the web servers, so any server can be replaced.</p>
   <h4>The trade-off</h4><p>I removed the web firewall, AWS WAF, to save money. Common web attacks are no longer filtered out.</p>
+  <h4>The diagram and the code</h4><p>The diagram shows the full design. To save money, the code on GitHub leaves out the NAT gateway and standby database, so its web servers are in public subnets for now.</p>
 </dialog>
 <dialog class="modal choice" id="why-shop" aria-labelledby="wt-shop">
   <form method="dialog"><button aria-label="Close">×</button></form>
