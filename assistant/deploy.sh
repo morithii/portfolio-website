@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the assistant, tests it with 66 real questions, then tells the website's pipeline where to find it.
+# Deploys the assistant, tests it with 70 real questions, then tells the website's pipeline where to find it.
 # Run it from the website folder:   bash assistant/deploy.sh
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -22,7 +22,7 @@ echo "1 of 3: deploying the assistant to London"
 site=$(stack_output us-east-1 portfolio-website DistributionId)
 sam deploy --no-fail-on-empty-changeset --parameter-overrides "SiteDistribution=$site"
 
-echo "2 of 3: asking it 66 questions (about 35 US cents)"
+echo "2 of 3: asking it 70 questions (about 40 US cents)"
 python3 evaluate.py --live
 
 echo "3 of 3: saving its address for the website's pipeline"

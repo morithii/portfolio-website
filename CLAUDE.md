@@ -32,7 +32,7 @@ checkov --directory infra --framework cloudformation --compact --quiet       # r
 These call real AWS and cost money:
 
 ```bash
-python3 assistant/evaluate.py --model haiku-4.5             # the 65 questions against one model (needs AWS_PROFILE=portfolio); --show prints every answer
+python3 assistant/evaluate.py --model haiku-4.5             # the 70 questions against one model (needs AWS_PROFILE=portfolio); --show prints every answer
 python3 assistant/evaluate.py --live                        # against the deployed Lambda
 AWS_PROFILE=portfolio python3 assistant/feedback.py         # save visitors' feedback as a spreadsheet in ~/Downloads
 bash assistant/deploy.sh                                    # deploy the assistant, evaluate it live, save its address to GitHub

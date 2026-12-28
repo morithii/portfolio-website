@@ -12,7 +12,7 @@ The real assistant behind the chat on the website, built on Amazon Bedrock. "Tes
 | `template.yaml` | The AWS setup: Lambda, DynamoDB, a Bedrock guardrail and only the permissions they need |
 | `feedback.py` | Saves visitors' feedback as a spreadsheet in your Downloads folder |
 | `tests/test_*.py` | Tests the safety code and the limits. Run in the pipeline, with no AWS account needed |
-| `tests/questions.json` | 65 questions for a real model: 35 it should answer, 10 it shouldn't know and 20 it should refuse |
+| `tests/questions.json` | 70 questions for a real model: 40 it should answer, 10 it shouldn't know and 20 it should refuse |
 | `evaluate.py` | Asks real models those questions and marks the answers |
 
 ## Why the model isn't trusted
@@ -63,7 +63,7 @@ Nova Micro is about 40 times cheaper, but often sent back an empty answer. Claud
 
 ## Deploying
 
-`bash assistant/deploy.sh` from the top of the repository. It logs in with your AWS profile, deploys, runs the 65 questions against the live function, and saves its address as a GitHub variable. The website's pipeline won't deploy without that variable.
+`bash assistant/deploy.sh` from the top of the repository. It logs in with your AWS profile, deploys, runs the 70 questions against the live function, and saves its address as a GitHub variable. The website's pipeline won't deploy without that variable.
 
 ## Ready to launch means
 

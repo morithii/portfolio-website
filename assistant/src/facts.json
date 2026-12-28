@@ -87,7 +87,7 @@
   {
     "id": "languages",
     "source": "Quick facts",
-    "text": "He speaks English and fluent Spanish."
+    "text": "He speaks English and fluent Spanish. He sometimes hosts events in French, and is learning Japanese next."
   },
   {
     "id": "role-lyfta-sa",
@@ -182,7 +182,7 @@
   {
     "id": "leadership",
     "source": "Leadership",
-    "text": "He runs his own dance company and leads the people behind large events."
+    "text": "He runs his own dance events company and leads the people behind large events."
   },
   {
     "id": "role-cube19",
@@ -262,12 +262,12 @@
   {
     "id": "proj-serverless",
     "source": "Projects",
-    "text": "Personal project: a serverless API copied from London to Ireland."
+    "text": "Personal project: a serverless API in London that copies every order to Ireland."
   },
   {
     "id": "proj-threetier",
     "source": "Projects",
-    "text": "Personal project: WordPress across two zones that replaces failed servers automatically."
+    "text": "Personal project: a three-tier WordPress website across two zones that replaces failed servers automatically."
   },
   {
     "id": "proj-shop",
@@ -347,12 +347,22 @@
   {
     "id": "dance",
     "source": "Outside work",
-    "text": "He is an international bachata instructor, and also DJs and organises events."
+    "text": "He is a professional Latin dance instructor who teaches bachata. He teaches with his dance partner, Paola, in the UK and across Europe and Asia. In 2027 they are teaching in Australia and the US."
   },
   {
     "id": "hobbies",
     "source": "Outside work",
-    "text": "He trains in kickboxing, Thai boxing and a bit of MMA. He plays chess and League of Legends, where he reached Platinum."
+    "text": "He trains in Thai boxing and mixed martial arts."
+  },
+  {
+    "id": "events",
+    "source": "Outside work",
+    "text": "He DJs at events in the UK and internationally. He also hosts events as a compère, in English, Spanish and sometimes French."
+  },
+  {
+    "id": "podcast",
+    "source": "Outside work",
+    "text": "He started a podcast during COVID to keep dancers connected. He filmed over 160 episodes, with guests from the USA, Canada, the Dominican Republic, China, Japan, Australia and all over Europe."
   },
   {
     "id": "stack-gwepa",
