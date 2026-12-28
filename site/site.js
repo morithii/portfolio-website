@@ -52,7 +52,7 @@
   // The way back: every page except Home links to the page before it. Opened directly, it links to the page above it
   const trail = [], NAMES = { attack: 'Test the security', certificates: 'Certifications', streamdojo: 'Case study', contact: 'Get in touch' };
   const place = () => { const at = root.dataset.at, shown = PARTS[at]?.[1] && parts.find(o => !o.hidden); return shown ? at + '-' + shown.id.slice(PARTS[at][0].length) : at; };
-  const called = p => p.includes('-') ? $(PARTS[p.split('-')[0]][0] + p.split('-')[1]).querySelector('h2').textContent : NAMES[p] || links.find(a => a.hash === '#' + p).textContent;
+  const called = p => p.includes('-') ? $(PARTS[p.split('-')[0]][0] + p.split('-')[1]).querySelector('h2').textContent.split(':')[0] : NAMES[p] || links.find(a => a.hash === '#' + p).textContent;
   let now;
   const wayBack = () => {
     const next = place();

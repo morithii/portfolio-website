@@ -163,6 +163,7 @@ main > #skills { align-items: center; gap: clamp(22px, 5vh, 52px); }
 .job > .logo { width: 76px; height: 76px; margin-bottom: 14px; border-radius: 18px; } .job > .logo img { width: 58px; height: 58px; }
 .also { margin-top: clamp(14px, 2.6vh, 26px); text-align: center; font-weight: 600; }
 .job:not([hidden]) { display: grid; justify-items: center; text-align: center; animation: arrive .25s ease-out; }
+.whole { white-space: nowrap; }
 .back { font-size: 17px; font-weight: 600; } .back a { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 20px 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); text-decoration: none; white-space: nowrap; } .back a::before { content: "←"; font-size: 20px; line-height: 1; } .back a:hover { background: var(--tint); }
 .back.resume a { background: var(--fill) border-box; border-color: transparent; color: #fff; } .back.resume a:hover { filter: brightness(1.12); }
 .job .org { margin-top: 6px; font-size: 18px; color: var(--soft); } .job .org span::before { content: "·"; margin: 0 8px; }
@@ -181,7 +182,7 @@ main { position: relative; } #back { position: absolute; z-index: 5; top: 12px; 
 .to-ai { display: none; color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; }
 @media (max-width: 1080px) { #menu { display: flex; align-items: center; gap: 8px; width: auto; padding: 0 8px; font-weight: 600; font-size: 16px; } }
 @media (min-width: 601px) and (max-width: 1080px) { .to-ai { display: inline-block; padding: 8px; } }
-@media (max-width: 860px) { #back { position: static; padding: 12px var(--side) 0; } }
+@media (max-width: 860px) { #back { position: static; padding: 12px var(--side) 0; } .back a { white-space: normal; line-height: 1.25; padding-block: 6px; border-radius: 22px; } }
 @media (min-width: 861px) { main > section:not(#home) { padding-top: 64px; } }
 @media (min-width: 861px) and (max-height: 780px) { [data-at] main > section:not(#home) { padding-block: 50px 4px; } #back { top: 6px; } .back a { min-height: 38px; font-size: 16px; } }
 @media (max-width: 860px) { [data-at] main > section:not(#home) { min-height: calc(100dvh - var(--menu) - 54px); } }

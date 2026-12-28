@@ -89,19 +89,22 @@ def orders():
 
 
 def releases():
-    return [cloud(), region(248, 1326, "Region: eu-west-2 (London)"),
-        group(14, 110, 122, 160, "Release"), person(75, 188, "Me, on GitHub", True), group(14, 440, 122, 160, "Users"), person(75, 518, "Customers"),
-        group(266, 96, 1290, 200, "Release pipeline"), group(266, 318, 1010, 414, "Network (VPC) · two zones"), group(560, 356, 340, 356, "ECS service"), group(1300, 318, 256, 414, "Support"),
-        arrow([(136, 205), (314, 205)]), label(142, 179, "Push", 1), arrow([(382, 205), (556, 205)]), label(430, 179, "Build", 2), arrow([(624, 205), (816, 205)]), label(680, 179, "Deploy", 4),
-        arrow([(590, 173), (590, 138), (1200, 138), (1200, 171)]), label(840, 138, "Store the image", 3),
-        arrow([(850, 268), (850, 354)]), label(864, 337, "Test, then switch", 5),
-        arrow([(900, 410), (1200, 410), (1200, 268)], DOT), label(985, 410, "Fetch the image"),
-        arrow([(136, 520), (336, 520)]), label(146, 494, "Visit"),
-        arrow([(404, 520), (480, 520), (480, 440), (666, 440)]), label(500, 414, "Live"), arrow([(480, 520), (480, 600), (666, 600)], DASH), label(500, 574, "Test"),
-        arrow([(900, 520), (1086, 520)]), label(935, 494, "Read products"),
-        icon("pipe", 348, 205, "CodePipeline"), icon("build", 590, 205, "CodeBuild"), icon("deploy", 850, 205, "CodeDeploy"), icon("ecr", 1200, 205, "ECR image store"),
-        icon("alb", 370, 520, "Load balancer"), icon("fargate", 700, 440, "Fargate|blue: live now"), icon("fargate", 700, 600, "Fargate|green: new version"), icon("rds", 1120, 520, "RDS MySQL|products"),
-        icon("scale", 1344, 400, "Auto Scaling|2 to 4 copies", "side", 52), icon("secret", 1344, 525, "Secrets Manager|database login", "side", 52), icon("watch", 1344, 650, "CloudWatch|dashboard, logs", "side", 52)]
+    """How a new version is released (top) and how customers reach it (below). The extras appear once each, underneath."""
+    return [cloud(), region(248, 1326, "Region: eu-west-2 (London)"), person(75, 172, "Me, on GitHub", True), person(75, 444, "Customers"),
+        frame(272, 306, 1278, 258, "VPC · two zones", "#8c4fff", "Virtual-private-cloud-VPC_32"), group(650, 336, 350, 216, "Amazon ECS service"),
+        arrow([(125, 180), (316, 180)]), label(136, 154, "Push", 1), arrow([(404, 180), (576, 180)]), label(446, 154, "Build", 2), arrow([(664, 180), (856, 180)]), label(710, 154, "Deploy", 4),
+        arrow([(620, 136), (620, 98), (1400, 98), (1400, 136)]), label(940, 98, "Store the image", 3),
+        arrow([(900, 280), (900, 334)]), label(914, 306, "Test, then switch", 5),
+        arrow([(1000, 366), (1400, 366), (1400, 284)], DOT), label(1120, 366, "Fetch the image"),
+        arrow([(125, 452), (346, 452)]), label(146, 426, "Visit"),
+        arrow([(434, 452), (550, 452), (550, 404), (706, 404)]), label(570, 378, "Live"), arrow([(550, 452), (550, 500), (706, 500)], DASH), label(570, 474, "Test"),
+        arrow([(1000, 452), (1236, 452)]), label(1050, 426, "Read products"),
+        service("pipe", 360, 180, "AWS CodePipeline", "runs each release"), service("build", 620, 180, "AWS CodeBuild", "builds the container"),
+        service("deploy", 900, 180, "AWS CodeDeploy", "blue/green release"), service("ecr", 1400, 180, "Amazon ECR", "image store"),
+        service("alb", 390, 452, "Load balancer", "sends the traffic"), icon("fargate", 740, 404, "AWS Fargate|blue: live now", "side"), icon("fargate", 740, 500, "AWS Fargate|green: new version", "side"),
+        service("rds", 1280, 452, "Amazon RDS", "products"),
+        group(272, 580, 1278, 156, "Also built in"),
+        icon("scale", 400, 668, "Auto Scaling|2 to 4 copies", "side", 60), icon("secret", 800, 668, "AWS Secrets Manager|database login", "side", 60), icon("watch", 1230, 668, "Amazon CloudWatch|dashboard and logs", "side", 60)]
 
 
 def api():
