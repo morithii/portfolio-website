@@ -58,7 +58,7 @@ export function build(source, out, address) {
 export function buildEditor(out) {
   empty(out);
   for (const name of SHARED) cpSync(join(SITE, name), join(out, name));
-  for (const name of ['member.css', 'fields.js', 'draft.js', 'render.js']) cpSync(join(HERE, name), join(out, name));
+  for (const name of ['member.css', 'fields.js', 'draft.js', 'speech.js', 'render.js']) cpSync(join(HERE, name), join(out, name));
   for (const name of readdirSync(join(HERE, 'editor'))) cpSync(join(HERE, 'editor', name), join(out, name));
   for (const id of Object.keys(TOOLS)) cpSync(iconPath(id), join(out, iconFile(id)));
   cpSync(join(HERE, 'example', 'content.json'), join(out, 'example.json'));

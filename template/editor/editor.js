@@ -1,8 +1,9 @@
 /* The portfolio editor. The form is drawn from FIELDS, and the preview is the real site, made by the same code that builds it.
-   Nothing is sent anywhere: the work stays in this browser until its owner downloads it */
+   Nothing is sent anywhere: the work stays in this browser until its owner downloads it. The one exception is speaking, where the browser may use its maker's speech service */
 import { BADGES, BIGGEST, COLOURS, FIELDS, LINK, TOOLS, TYPES, check, mentioned, unpack } from './fields.js';
 import { clean, complete, fullLink } from './draft.js';
 import { iconFile, page } from './render.js';
+import { answer, choices, chosen, command, heard, line, listed, questions, written } from './speech.js';
 
 const $ = id => document.getElementById(id);
 const PAGE = { person: 'home', projects: 'projects', experience: 'experience', skills: 'skills', certificates: 'certificates', personal: 'hobbies', contact: 'contact', look: '' };          // colours don't have a page of their own
@@ -115,6 +116,7 @@ function listen(win) {
     const [name, id] = win.location.hash.slice(1).split('-'), to = SECTIONS.find(s => PAGE[s] === name);
     if (!to) return;
     const i = id ? shown[to].findIndex(o => o.id === id) : -1;
+    hush();
     section = to;
     opened = new Set(i < 0 ? [] : [`${to}.${i}`]);
     draw();
@@ -284,18 +286,19 @@ function note(words) {
   clearTimeout(fading);
   fading = setTimeout(() => { $('note').hidden = true; }, 9000);
 }
-$('note').lastElementChild.onclick = () => { ({ draft, opened, section } = before); $('note').hidden = true; changed(); draw(); };
+$('note').lastElementChild.onclick = () => { hush(); ({ draft, opened, section } = before); $('note').hidden = true; changed(); draw(); };
 
 function draw(focus) {
+  if (talk) return drawTalk();
   const f = FIELDS[section], next = SECTIONS[SECTIONS.indexOf(section) + 1];
   $('sections').replaceChildren(...SECTIONS.map(s => h('button', { type: 'button', 'aria-current': s === section ? 'true' : undefined, onclick: () => { open(s); $('sections').querySelector('[aria-current]').focus(); } }, FIELDS[s].label)));
   const where = $('edit').scrollTop;
-  $('form').replaceChildren(h('h2', {}, f.label), f.kind === 'list' ? h('p', { className: 'hint' }, f.hint || '') : '', f.kind === 'list' ? h('div', { className: 'fields' }, items(f, [section])) : group(f.fields, [section]),
+  $('form').replaceChildren(h('h2', {}, f.label), section === 'look' ? '' : h('button', { type: 'button', className: 'btn speak', onclick: () => startTalk() }, mic(), 'Speak instead of typing'), f.kind === 'list' ? h('p', { className: 'hint' }, f.hint || '') : '', f.kind === 'list' ? h('div', { className: 'fields' }, items(f, [section])) : group(f.fields, [section]),
     h('p', { className: 'next' }, next ? h('button', { type: 'button', className: 'btn main', onclick: () => { open(next); $('sections').querySelector('[aria-current]').focus(); } }, `Next: ${FIELDS[next].label}`) : h('button', { type: 'button', className: 'btn main', onclick: finish }, 'Finish')));
   $('edit').scrollTop = where;
   if (focus) $(focus)?.focus();
 }
-function open(s) { section = s; opened = new Set(); draw(); $('edit').scrollTop = 0; follow(); }
+function open(s) { hush(); section = s; opened = new Set(); draw(); $('edit').scrollTop = 0; follow(); }
 function focusIn(path) {
   const el = $('i-' + key(path));
   el?.scrollIntoView({ block: 'start' });
@@ -303,6 +306,7 @@ function focusIn(path) {
 }
 /* Opens the form at one answer, such as ['projects', 0, 'title'] */
 function go(path) {
+  hush();
   section = path[0];
   opened = new Set(path.flatMap((p, i) => typeof p === 'number' && i ? [key(path.slice(0, i + 1))] : []));
   document.body.classList.remove('seeing'); label();
@@ -313,6 +317,118 @@ function go(path) {
   }
 }
 $('form').onsubmit = e => e.preventDefault();
+
+/* ---------- Speaking instead of typing ----------
+   One question at a time, in place of the form, so the site can be seen changing. The browser turns speech into words, and nothing here records it.
+   talk is { steps, n, listening, first, says }, or null when the form is showing */
+let talk = null, agreed = false;
+const Listener = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = () => { const s = document.createElement('span'); s.className = 'mic'; s.setAttribute('aria-hidden', 'true'); return s; };
+const TROUBLE = { 'not-allowed': 'The microphone is blocked. Allow it in your browser’s settings, or type your answer.', 'audio-capture': 'No microphone was found. You can type your answer.', 'no-speech': 'I didn’t hear anything. Select Speak to try again.',
+  other: 'Speaking doesn’t work in this browser. Try Chrome, Edge or Safari, or type your answer.' };
+
+function startTalk(again) {
+  const f = FIELDS[section];
+  talk = { again, n: 0, says: '', steps: f.kind === 'list' ? listed(f, [section], at, again) : questions(f.fields, [section], at, again) };
+  if (f.kind === 'list' && !at([section])?.length) talk.steps = adding(talk.steps[0]);          // nothing here yet, so go straight to the first one
+  opened = new Set(); drawTalk(); if (agreed) listenTo();
+}
+const adding = step => { const i = (at(step.path) || []).length; return [...questions(step.f.fields, [...step.path, i], at), { ...step, ask: `Do you want to add another ${step.f.one}?` }]; };
+/* Words still being worked out when someone moves on are kept as they were on screen */
+function stopListening() {
+  const l = talk?.listening, now = talk?.steps[talk.n];
+  if (!l) return;
+  talk.listening = null; l.onresult = l.onend = l.onerror = null; l.abort();
+  if (talk.spoke === now && !choices(now)) fill(now, $('talk-words').value);
+}
+function hush() { stopListening(); talk = null; }
+function endTalk() { hush(); draw(); $('edit').scrollTop = 0; }
+
+function fill(step, words) {
+  for (const [path, value] of answer(step, words)) {
+    if (step.kind === 'line' && !value) { const all = at(path.slice(0, -1)); if (all) { all.splice(path.at(-1), 1); if (!all.length) put(path.slice(0, -1), undefined); } }
+    else if (value !== undefined || at(path) !== undefined) put(path, value);
+  }
+  changed(); found(step);
+}
+function found(step) {
+  const el = $('talk-found'), words = $('talk-words').value;
+  if (['tools', 'types'].includes(step.kind)) { const got = written(step, at); el.textContent = got ? `Found: ${got}` : words.trim() ? 'I don’t recognise that yet. Try the name again, or choose it in the form later.' : ''; }
+  else el.textContent = wrong(words, step.f) || '';
+}
+function step(by) {
+  const now = talk.steps[talk.n];
+  stopListening(); talk.says = '';
+  if (by > 0 && now.kind === 'line' && at(now.path) && now.path.at(-1) + 1 < (now.f.most || 7) && talk.steps[talk.n + 1]?.path.join() !== [...now.path.slice(0, -1), now.path.at(-1) + 1].join()) talk.steps.splice(talk.n + 1, 0, line(now.f, now.path.slice(0, -1), now.path.at(-1) + 1));
+  talk.n = Math.max(0, talk.n + by);
+  drawTalk(); listenTo();
+}
+function choose(value) {
+  const now = talk.steps[talk.n];
+  if (now.kind !== 'add') { put(now.path, value); changed(); }
+  else if (value) {
+    const more = adding(now);
+    if ((at(now.path) || []).length + 1 >= now.f.most) more.pop();          // that was the last one that fits
+    talk.steps.splice(talk.n + 1, 0, ...more);
+  }
+  step(1);
+}
+function listenTo() {
+  const now = talk?.steps[talk.n];
+  if (!now || talk.listening) return;
+  if (!Listener) { talk.says = TROUBLE.other; return status(); }
+  const l = new Listener(), box = $('talk-words'), start = box.value, before = talk.spoke === now ? box.value.trim() : '';          // speaking again adds to an answer just given, but replaces an old one
+  Object.assign(l, { lang: 'en-GB', continuous: true, interimResults: true });
+  l.onresult = e => {
+    const all = [...e.results], sure = all.filter(r => r.isFinal).map(r => r[0].transcript.trim()), last = all.at(-1);
+    const act = last.isFinal && command(last[0].transcript);
+    const words = (act ? all.slice(0, -1) : all).map(r => r[0].transcript.trim()).join(' ');
+    if (choices(now)) { const pick = last.isFinal ? chosen(last[0].transcript, now) : undefined; if (pick !== undefined) return choose(pick); }
+    else if (words) {
+      talk.spoke = now;
+      box.value = heard(`${before} ${words}`, now.f);
+      if (sure.length === all.length) fill(now, box.value);
+    }
+    if (act) { if (!words) box.value = start; step(act === 'next' ? 1 : -1); }
+  };
+  l.onerror = e => { talk.says = TROUBLE[e.error === 'service-not-allowed' ? 'not-allowed' : e.error] || TROUBLE.other; };
+  l.onend = () => { if (talk?.listening !== l) return; talk.listening = null; if (talk.spoke === now) fill(now, box.value); status(); };
+  talk.says = ''; talk.listening = l;
+  try { l.start(); } catch { talk.listening = null; talk.says = TROUBLE.other; }
+  status();
+}
+function status() {
+  const on = !!talk.listening;
+  $('talk-mic').replaceChildren(mic(), on ? 'Stop' : 'Speak');
+  $('talk-mic').classList.toggle('on', on);
+  $('talk-says').textContent = on ? 'Listening…' : talk.says;
+}
+function drawTalk() {
+  const f = FIELDS[section], now = talk.steps[talk.n], leave = h('button', { type: 'button', className: 'quiet', onclick: endTalk }, 'Back to the form'), next = SECTIONS[SECTIONS.indexOf(section) + 1];
+  const button = (words, act, main) => h('button', { type: 'button', className: main ? 'btn main' : 'btn', onclick: act }, words);
+  for (const b of $('sections').children) b.textContent === f.label ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+  let view;
+  if (!agreed) view = [h('h2', { tabIndex: -1 }, 'Speak your answers'), h('p', {}, 'You’ll get one question at a time. Say just the answer, then select Next or say “next”.'),
+    h('p', { className: 'hint' }, 'Your browser turns your voice into words. To do that, it may send your voice to the company that makes it, such as Google, Microsoft or Apple. Cloud Club never receives it.'),
+    h('div', { className: 'actions' }, button('Start speaking', () => { agreed = true; drawTalk(); if (talk.steps.length) listenTo(); }, true), leave)];
+  else if (!now) view = [h('h2', { tabIndex: -1 }, talk.steps.length ? 'That’s this page done' : 'This page is already filled in'), h('p', {}, 'Check the words in the form. Pictures, links and files are added there too.'),
+    h('div', { className: 'actions' }, button('Check the form', endTalk, true), next && next !== 'look' && button(`Next: ${FIELDS[next].label}`, () => { section = next; stopListening(); startTalk(); }), button('Go through it again', () => startTalk(true)))];
+  else {
+    const picks = choices(now), item = [...now.path].findLastIndex(p => typeof p === 'number' );
+    if (now.kind !== 'add' && now.path.length > 2 && typeof now.path[1] === 'number') opened = new Set([key(now.path.slice(0, 2)), ...(item > 1 && now.kind !== 'line' ? [key(now.path.slice(0, item + 1))] : [])]);
+    const box = h('textarea', { id: 'talk-words', 'aria-labelledby': 'talk-ask', 'aria-describedby': 'talk-found', value: written(now, at), hidden: !!picks });
+    box.oninput = () => { stopListening(); status(); talk.spoke = now; fill(now, box.value); };
+    view = [h('p', { className: 'hint' }, f.label), h('h2', { id: 'talk-ask', tabIndex: -1 }, now.ask), box, picks && h('div', { className: 'actions' }, picks.map(([value, words]) => button(words, () => choose(value)))), h('p', { className: 'hint', id: 'talk-found', role: 'status' }),
+      h('div', { className: 'actions' }, h('button', { type: 'button', className: 'btn', id: 'talk-mic', onclick: () => { if (talk.listening) { stopListening(); status(); } else listenTo(); } }), button(picks ? 'Skip' : 'Next', () => step(1), !picks), talk.n > 0 && button('Back', () => step(-1))),
+      h('p', { className: 'hint', id: 'talk-says', role: 'status' }), leave];
+  }
+  $('form').replaceChildren(h('div', { className: 'talk' }, view));
+  if (agreed && now) { status(); found(now); }
+  $('edit').scrollTop = 0;
+  $('form').querySelector('h2').focus({ preventScroll: true });
+  follow();
+}
+addEventListener('visibilitychange', () => { if (document.hidden && talk) { stopListening(); if (agreed && talk.steps[talk.n]) status(); } });
 
 /* ---------- Finishing, opening and starting again ---------- */
 const place = path => { const f = FIELDS[path[0]]; return typeof path[1] === 'number' ? `${f.label}: ${nameOf(at(path.slice(0, 2)), f)}` : f?.label || 'Your site'; };
@@ -332,7 +448,7 @@ function finish() {
 }
 let replacement;
 function replaceWith(content, pictures) {
-  replacement = () => { draft = content; files = unpack(pictures); section = 'person'; opened = new Set(); before = null; $('note').hidden = true; draw(); $('edit').scrollTop = 0; save(); preview(); };
+  replacement = () => { hush(); draft = content; files = unpack(pictures); section = 'person'; opened = new Set(); before = null; $('note').hidden = true; draw(); $('edit').scrollTop = 0; save(); preview(); };
   $('options').close();
   Object.values(clean(draft)).some(v => Object.keys(v).length) ? $('sure').showModal() : replacement();
 }

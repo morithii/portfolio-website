@@ -8,6 +8,7 @@ import { build, buildEditor, gather, kitFor } from '../build.js';
 import { clean, complete } from '../draft.js';
 import { COLOURS, FIELDS, TOOLS, check, inspect, mentioned, unpack } from '../fields.js';
 import { colourStyles, flow, initials, page } from '../render.js';
+import { answer, chosen, command, heard, listed, questions, toolsIn } from '../speech.js';
 import { all, byId, byTag, plain, read } from './dom.js';
 
 const HERE = join(import.meta.dirname, '..'), SITE = join(HERE, '..', 'site'), EXAMPLE = join(HERE, 'example', 'content.json');
@@ -82,6 +83,32 @@ test('only the listed colours are allowed', () => {
     assert.match(says(c), /colours: choose one/);
     assert.doesNotMatch(draw(complete(clean(c))), /data-colours/);
   }
+});
+
+/* ---------- Speaking instead of typing ---------- */
+const look = o => path => path.reduce((v, k) => v?.[k], o);
+test('spoken tools are recognised, in order', () => {
+  assert.deepEqual(toolsIn('Cloud front, then API gateway, lambda and dynamo DB'), ['cloudfront', 'apigateway', 'lambda', 'dynamodb']);
+  assert.deepEqual(toolsIn('route fifty three, S three, EC two and the rest'), ['route53', 's3', 'ec2']);
+  for (const [id, name] of Object.entries(TOOLS)) if (id !== 'other') assert.deepEqual(toolsIn(name), [id], name);
+});
+test('spoken answers are tidied', () => {
+  assert.equal(heard('my name is Alex Sample.', { max: 60 }), 'Alex Sample');
+  assert.equal(heard("i'm a cloud engineer", { max: 60 }), 'Cloud engineer');
+  assert.equal(heard('it finds recipes full stop', { max: 140 }), 'It finds recipes.');
+  assert.deepEqual([command('Next.'), command('skip'), command('the next one'), chosen('Yes please', { kind: 'add' }), chosen('no', { kind: 'yes' }), chosen('maybe', { kind: 'yes' }), chosen('It was a course', { kind: 'badge' })], ['next', 'next', undefined, true, false, undefined, 'study']);
+});
+test('only what is empty is asked about', () => {
+  assert.equal(questions(FIELDS.person.fields, ['person'], look({}))[0].ask, 'What’s your name?');
+  assert.ok(!questions(FIELDS.person.fields, ['person'], look(example())).some(q => q.path.at(-1) === 'name'));
+  assert.ok(questions(FIELDS.person.fields, ['person'], look(example()), true).some(q => q.path.at(-1) === 'name'));
+  assert.deepEqual(listed(FIELDS.projects, ['projects'], look({})).map(q => q.kind), ['add']);
+});
+test('every spoken answer fits the form', () => {
+  const kinds = new Set(['text', 'line', 'tools', 'tool', 'types', 'yes', 'badge', 'add']);
+  for (const [k, f] of Object.entries(FIELDS)) if (f.fields) for (const q of questions(f.fields, f.kind === 'list' ? [k, 0] : [k], look({}))) assert.ok(kinds.has(q.kind), q.path.join('.'));
+  assert.deepEqual(answer({ kind: 'tool', path: ['skills', 0, 'tools', 0, 'icon'] }, 'Jenkins'), [[['skills', 0, 'tools', 0, 'icon'], 'other'], [['skills', 0, 'tools', 0, 'name'], 'Jenkins']]);
+  assert.deepEqual(answer({ kind: 'types', path: ['t'] }, 'serverless and security'), [[['t'], ['Serverless', 'Security']]]);
 });
 
 /* ---------- Content from people I don't know ---------- */
@@ -163,6 +190,6 @@ test('picture sizes are read correctly', () => {
 test('the editor has everything it needs', () => {
   const to = join(temp, 'editor');
   buildEditor(to);
-  for (const name of ['index.html', 'editor.js', 'draft.js', 'fields.js', 'render.js', 'preview.html', 'example.json', 'parts.json', 'member.css', 'colours.css', 'pages.js', ...Object.keys(TOOLS).map(id => `icons/${id}.${id === 'transcoder' ? 'png' : 'svg'}`)]) assert.ok(existsSync(join(to, name)), name);
+  for (const name of ['index.html', 'editor.js', 'draft.js', 'speech.js', 'mic.svg', 'fields.js', 'render.js', 'preview.html', 'example.json', 'parts.json', 'member.css', 'colours.css', 'pages.js', ...Object.keys(TOOLS).map(id => `icons/${id}.${id === 'transcoder' ? 'png' : 'svg'}`)]) assert.ok(existsSync(join(to, name)), name);
   assert.equal(mentioned(example()).length, 0);
 });

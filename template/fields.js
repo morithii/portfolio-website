@@ -22,7 +22,7 @@ export const COLOURS = {
   slate: { name: 'Slate', fill: ['#475569', '#64748b'], bright: ['#e2e8f0', '#94a3b8'] },
 };
 
-/* ---------- Kinds of field. "need" means a site can't be published without it ---------- */
+/* ---------- Kinds of field. "need" means a site can't be published without it, and "ask" is the question when someone speaks their answers ---------- */
 const text = (label, max, more) => ({ kind: 'text', label, max, ...more });
 const need = (label, max, more) => text(label, max, { need: true, ...more });
 const link = (label, more) => ({ kind: 'link', label, max: 300, ...more });
@@ -37,38 +37,38 @@ export const FIELDS = {
   address: link('Address of the site', { hidden: true }), title: text('Title', 80, { hidden: true }), description: text('Description', 200, { hidden: true }), share_image: picture('Picture for shared links', { hidden: true }),
   person: { kind: 'group', label: 'Home', need: true, fields: {
     photo: picture('Your photo', { square: true, hint: 'No photo? Your initials are used.' }),
-    name: need('Your name', 60, { example: 'Your name' }), role: need('Your job title', 60, { example: 'Your job title', hint: 'The job you do, or the one you want next.' }),
-    place: need('Where you’re based', 60, { example: 'your city' }), focus: need('What you focus on', 120, { example: 'What you focus on' }), available: text('When you’re available', 60, { hint: 'For example, “Available now”. Leave it empty to hide it.' }),
+    name: need('Your name', 60, { ask: 'What’s your name?', example: 'Your name' }), role: need('Your job title', 60, { ask: 'What’s your job title, or the job you want next?', example: 'Your job title', hint: 'The job you do, or the one you want next.' }),
+    place: need('Where you’re based', 60, { ask: 'Which city are you based in?', example: 'your city' }), focus: need('What you focus on', 120, { ask: 'What do you focus on?', example: 'What you focus on' }), available: text('When you’re available', 60, { ask: 'When are you available?', hint: 'For example, “Available now”. Leave it empty to hide it.' }),
     linkedin: link('LinkedIn', { need: true, example: 'https://www.linkedin.com/', starts: 'https://www.linkedin.com/in/' }), github: link('GitHub', { starts: 'https://github.com/' }),
     cv: { kind: 'document', label: 'Your CV', hint: 'A PDF. Anyone can download it, so check it for your address and phone number.' },
-    highlights: list('Highlights', 'highlight', { title: need('Big words', 20, { example: 'Highlight' }), text: need('Small words', 40, { example: 'one short line' }) }, { most: 2, hint: 'Up to two, shown over your photo.' }),
+    highlights: list('Highlights', 'highlight', { title: need('Big words', 20, { ask: 'What’s the highlight, in one to three words?', example: 'Highlight' }), text: need('Small words', 40, { ask: 'And a few words to go under it?', example: 'one short line' }) }, { ask: 'Do you want to add a highlight, shown over your photo?', most: 2, hint: 'Up to two, shown over your photo.' }),
   } },
   project_types: lines('Order of the project types', 20, { hidden: true }),
   projects: list('Projects', 'project', {
-    id, title: need('Project name', 60, { example: 'Your project' }), summary: need('What’s good about it', 80, { example: 'What’s good about it', hint: 'A few words. They show when someone points at the project.' }),
-    text: need('What it does', 140, { example: 'One sentence about what it does.' }), topic: text('What it’s an example of', 50, { hint: 'For example, “High availability”.' }), types: { kind: 'types', label: 'Type' },
-    flow: tools('How it works', { most: 6, either: true, hint: 'Add the tools in order, and a diagram is drawn for you.' }), visitors: yes('It starts with a visitor', { normally: true }),
+    id, title: need('Project name', 60, { ask: 'What’s the project called?', example: 'Your project' }), summary: need('What’s good about it', 80, { ask: 'What’s good about it, in a few words?', example: 'What’s good about it', hint: 'A few words. They show when someone points at the project.' }),
+    text: need('What it does', 140, { ask: 'What does it do, in one sentence?', example: 'One sentence about what it does.' }), topic: text('What it’s an example of', 50, { ask: 'What is it an example of?', hint: 'For example, “High availability”.' }), types: { kind: 'types', label: 'Type', ask: 'What type is it? AI, serverless, containers, websites, data, security or automation?' },
+    flow: tools('How it works', { ask: 'Which tools does it use, in order?', most: 6, either: true, hint: 'Add the tools in order, and a diagram is drawn for you.' }), visitors: yes('It starts with a visitor', { ask: 'Does it start with someone visiting it?', normally: true }),
     diagram: picture('Or use your own diagram'), alt: text('Describe your diagram', 700, { hint: 'For people who can’t see it.', when: 'diagram' }), tile: picture('Smaller diagram', { hidden: true }), code: link('Link to the code', { starts: 'https://github.com/' }),
-    choices: list('What you chose', 'decision', { title: need('Heading', 60, { example: 'What I chose' }), text: need('Why', 300, { example: 'Why you chose it.' }) }, { hint: 'A decision you made, and why. Interviewers love these.' }),
+    choices: list('What you chose', 'decision', { title: need('Heading', 60, { ask: 'What did you choose?', example: 'What I chose' }), text: need('Why', 300, { ask: 'Why did you choose it?', example: 'Why you chose it.' }) }, { ask: 'Do you want to add a decision you made?', hint: 'A decision you made, and why. Interviewers love these.' }),
     main: yes('Show it larger, at the top'),
-  }, { hint: 'Two or three good ones are enough.' }),
+  }, { ask: 'Do you want to add a project?', hint: 'Two or three good ones are enough.' }),
   experience: list('Experience', 'job', {
-    id, company: need('Company', 60, { example: 'Company' }), job: need('Your role', 60, { example: 'Your role' }), dates: need('Dates', 40, { example: '2025 to 2026' }), now: yes('I still work here'),
-    result: need('Your best result', 40, { example: 'Your best result', hint: 'A few big words, such as “4 hours saved”.' }), result_text: need('The rest of that sentence', 140, { example: 'and the rest of the sentence.' }),
-    summary: need('The job in one line', 90, { example: 'The job in one line' }), points: lines('Other things you did', 140, { need: true, example: 'Something you did' }), logo: picture('Company logo'),
-    more: lines('More detail', 220, { hint: 'Shown when someone asks for more.' }), tools: tools('Tools you used', { most: 16 }), full_dates: text('Exact dates', 60, { hidden: true }), tools_title: text('Heading for the tools', 40, { hidden: true }),
+    id, company: need('Company', 60, { ask: 'Which company was it?', example: 'Company' }), job: need('Your role', 60, { ask: 'What was your role?', example: 'Your role' }), dates: need('Dates', 40, { ask: 'When did you start and finish?', example: '2025 to 2026' }), now: yes('I still work here', { ask: 'Do you still work there?' }),
+    result: need('Your best result', 40, { ask: 'What was your best result, in a few words?', example: 'Your best result', hint: 'A few big words, such as “4 hours saved”.' }), result_text: need('The rest of that sentence', 140, { ask: 'Finish that sentence. What did it lead to?', example: 'and the rest of the sentence.' }),
+    summary: need('The job in one line', 90, { ask: 'How would you describe the job in one line?', example: 'The job in one line' }), points: lines('Other things you did', 140, { ask: 'What else did you do there?', need: true, example: 'Something you did' }), logo: picture('Company logo'),
+    more: lines('More detail', 220, { ask: 'Is there more detail you’d share if someone asked?', hint: 'Shown when someone asks for more.' }), tools: tools('Tools you used', { ask: 'Which tools did you use?', most: 16 }), full_dates: text('Exact dates', 60, { hidden: true }), tools_title: text('Heading for the tools', 40, { hidden: true }),
     see_also: { kind: 'group', label: 'Related job', hidden: true, fields: { id, text: need('Words', 60) } },
-  }, { hint: 'Newest first. Jobs outside tech count too.' }),
-  skills: list('Skills', 'group of skills', { area: need('Group name', 40, { example: 'Skills' }),
-    tools: list('Skills', 'skill', { icon: { kind: 'tool', label: 'Tool', need: true }, name: need('Its name', 40), says: need('How you’ve used it', 200, { example: 'How you’ve used it.' }), where: need('Where you used it', 120, { example: 'Used in my own projects' }) }, { need: true, most: 8 }) },
-  { most: 6, hint: 'Group them, such as “Serverless” or “Security”.' }),
-  certificates: list('Certificates', 'certificate', { title: need('Name', 60, { example: 'Certificate' }), text: text('Where and when', 80), badge: { kind: 'badge', label: 'Picture', need: true } }, { hint: 'Certifications, courses and training.' }),
+  }, { ask: 'Do you want to add a job?', hint: 'Newest first. Jobs outside tech count too.' }),
+  skills: list('Skills', 'group of skills', { area: need('Group name', 40, { ask: 'What’s this group of skills called? For example, Serverless.', example: 'Skills' }),
+    tools: list('Skills', 'skill', { icon: { kind: 'tool', label: 'Tool', need: true, ask: 'Which tool or skill?' }, name: need('Its name', 40), says: need('How you’ve used it', 200, { ask: 'How have you used it?', example: 'How you’ve used it.' }), where: need('Where you used it', 120, { ask: 'Where did you use it?', example: 'Used in my own projects' }) }, { ask: 'Do you want to add a skill to this group?', need: true, most: 8 }) },
+  { ask: 'Do you want to add a group of skills?', most: 6, hint: 'Group them, such as “Serverless” or “Security”.' }),
+  certificates: list('Certificates', 'certificate', { title: need('Name', 60, { ask: 'What’s the certificate or course called?', example: 'Certificate' }), text: text('Where and when', 80, { ask: 'Where and when did you get it?' }), badge: { kind: 'badge', label: 'Picture', need: true, ask: 'What kind is it?' } }, { ask: 'Do you want to add a certificate?', hint: 'Certifications, courses and training.' }),
   community: { kind: 'group', label: 'Community', hidden: true, fields: { title: need('Name', 60), text: need('About it', 300), link: link('Link', { need: true }), link_text: need('Words on the button', 60) } },
-  personal: list('Personal', 'hobby', { title: need('Hobby', 40, { example: 'Hobby' }), text: need('About it', 300, { example: 'A sentence or two about it.' }), picture: picture('Picture', { need: true }),
-    alt: need('Describe the picture', 200, { example: 'A picture of my hobby', hint: 'For people who can’t see it.' }), photographer: text('Photographer', 60), wide: yes('Wide picture', { hidden: true }), low: yes('Lower the picture', { hidden: true }) }, { most: 9, hint: 'What you enjoy outside work. Leave this empty to hide the page.' }),
+  personal: list('Personal', 'hobby', { title: need('Hobby', 40, { ask: 'What’s the hobby?', example: 'Hobby' }), text: need('About it', 300, { ask: 'Tell me about it, in a sentence or two.', example: 'A sentence or two about it.' }), picture: picture('Picture', { need: true }),
+    alt: need('Describe the picture', 200, { example: 'A picture of my hobby', hint: 'For people who can’t see it.' }), photographer: text('Photographer', 60), wide: yes('Wide picture', { hidden: true }), low: yes('Lower the picture', { hidden: true }) }, { ask: 'Do you want to add a hobby?', most: 9, hint: 'What you enjoy outside work. Leave this empty to hide the page.' }),
   contact: { kind: 'group', label: 'Get in touch', need: true, fields: {
-    title: need('Heading', 60, { example: 'Looking for someone like me?' }), text: need('Your message', 140, { example: 'Send me a message.' }), about: lines('About you', 400, { hint: 'One paragraph on each line.' }),
-    facts: lines('Good to know', 140, { hint: 'One on each line: remote or office, languages, right to work.' }),
+    title: need('Heading', 60, { ask: 'What should the heading say? For example, Looking for a cloud engineer?', example: 'Looking for someone like me?' }), text: need('Your message', 140, { ask: 'What would you like people to do? For example, send you a message.', example: 'Send me a message.' }), about: lines('About you', 400, { ask: 'Tell people a bit about yourself.', hint: 'One paragraph on each line.' }),
+    facts: lines('Good to know', 140, { ask: 'What’s good to know? For example, remote or office, or your languages.', hint: 'One on each line: remote or office, languages, right to work.' }),
   } },
   look: { kind: 'group', label: 'Colours', fields: { colours: { kind: 'colours', label: 'Choose your colours', hint: 'Every choice works in light and dark, and is easy to read.' } } },
 };

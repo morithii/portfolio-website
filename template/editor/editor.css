@@ -33,6 +33,16 @@ main { display: grid; grid-template-columns: minmax(380px, 460px) 1fr; min-heigh
 .samples input { position: absolute; opacity: 0; pointer-events: none; }
 .samples span { height: 72px; border-radius: 7px; background: var(--fill); }
 
+.speak { margin-top: 16px; }
+.mic { width: 18px; height: 18px; flex: none; background: currentColor; mask: url(mic.svg) center / contain no-repeat; }
+.talk { display: grid; gap: 16px; justify-items: start; padding-top: 12px; }
+.talk h2:focus { outline: none; }
+.talk #talk-words { min-height: 120px; font-size: 19px; }
+#talk-mic.on { border-color: var(--link); color: var(--link); }
+#talk-mic.on .mic { animation: hearing 1.2s ease-in-out infinite alternate; }
+@keyframes hearing { to { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { #talk-mic.on .mic { animation: none; } }
+
 .pic { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pic img { width: 72px; height: 72px; object-fit: contain; border-radius: 8px; background: #fff; }
 .edit .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }

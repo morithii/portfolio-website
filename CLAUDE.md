@@ -73,11 +73,12 @@ node --test template/tests/*.test.js                                 # not in th
 
 - `fields.js` lists everything a member can fill in, with its limits. The editor draws its forms from it and `check()` uses it, so a new field goes there and in `render.js`, and nowhere else.
 - `COLOURS` in `fields.js` lists the colour choices, and `render.js` makes `colours.css` from it. The tests check each one is readable. Blue is the design in `site/styles.css`, so change both together. A gradient written out in `site/` instead of using `--fill` or `--shine` also needs a line in `colourStyles()`.
+- `speech.js` lets members answer by voice. A field is asked about only if it has `ask` in `fields.js`. There is no AI: it matches tool names and tidies words, so answers go in as spoken. When the editor is hosted, its permissions policy must allow the microphone on its own address.
 - `render.js` makes the pages. The editor's preview and `build.js` both run it, so the preview is the real site. `draft.js` handles unfinished work: `clean()` tidies it, and `complete()` fills the gaps with examples for the preview.
 - The styles, scripts, icons and logo are copied from `site/`, so `site.js` and `pages.js` must work without the assistant and case study pages. A built site lists its pages in `data-pages` on `<html>`.
 - `morithi.json` is this site's content in the template's form. The tests build it and compare it with `site/index.html`, so after changing a page here, change `morithi.json` (words) or `render.js` (design) to match.
 - Content is untrusted: every word is escaped, only listed fields are kept, links must be https, and SVG uploads are refused because they can hold scripts. The editor redraws pictures, which also removes where a photo was taken.
-- The editor sends nothing anywhere: work is kept in the browser (IndexedDB) until it's downloaded. It shows the preview in a frame, so when it's hosted its policy needs `frame-src 'self'`, `frame-ancestors 'self'` and `img-src 'self' data: blob:`.
+- The editor sends nothing anywhere, except that the browser's speech service may receive someone's voice when they choose to speak (the page says so first). Work is kept in the browser (IndexedDB) until it's downloaded. It shows the preview in a frame, so when it's hosted its policy needs `frame-src 'self'`, `frame-ancestors 'self'` and `img-src 'self' data: blob:`.
 
 ## Assistant architecture
 

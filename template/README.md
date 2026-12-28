@@ -7,6 +7,7 @@ Make a portfolio website in the same design as [morithi.cloudclub.io](https://mo
 Open the editor, fill in the boxes on the left, and watch your site change on the right. You can also select something on the site to edit it.
 
 - **Everything is editable:** photo, highlights, LinkedIn, GitHub, CV, projects, experience, skills, certificates, hobbies and your contact message.
+- **Speak instead of typing.** On any page, select "Speak instead of typing" and answer one question at a time. It works best in Chrome, Edge or Safari. Your browser may send your voice to its maker to turn it into words, and Cloud Club never receives it. Pictures, links and files are still added by hand.
 - **Choose your colours:** blue, ocean, forest, sunset, berry or slate. Each works in light and dark.
 - **Leave out what you don't need.** An empty part doesn't appear on your site.
 - **No photo?** Your initials are used.
