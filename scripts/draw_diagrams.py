@@ -122,12 +122,12 @@ def api():
 def wordpress():
     return [cloud(), region(424, 1150, "Region: eu-west-2 (London)"),
         group(14, 242, 122, 176, "Users"), person(75, 320, "Visitors"), group(248, 242, 156, 176, "Edge"),
-        group(442, 96, 1114, 490, "Network (VPC) · two zones"), group(670, 130, 200, 436, "Web servers"), group(1016, 130, 520, 436, "Data · kept off the servers"), group(442, 606, 1114, 126, "Looking after it"),
-        arrow([(136, 340), (291, 340)]), label(142, 314, "Visit", 1), arrow([(359, 340), (506, 340)]), label(366, 314, "Only way in", 2),
-        arrow([(574, 340), (622, 340), (622, 225), (734, 225)]), arrow([(622, 340), (622, 430), (734, 430)]),
-        arrow([(870, 340), (1014, 340)]), label(880, 314, "Read, save", 3), arrow([(1144, 225), (1366, 225)], DASH), label(1215, 199, "Copy", 4),
-        icon("cdn", 325, 340, "CloudFront"), icon("alb", 540, 340, "Load balancer"), icon("ec2", 770, 225, "EC2 WordPress|zone A"), icon("ec2", 770, 430, "EC2 WordPress|zone B"),
-        icon("rds", 1110, 225, "RDS MySQL, zone A|takes changes"), icon("rds", 1400, 225, "RDS copy, zone B|answers reads"), icon("efs", 1110, 430, "EFS|shared uploads"), icon("redis", 1400, 430, "ElastiCache|Redis cache"),
+        group(442, 96, 1114, 490, "Network (VPC) · two zones"), group(504, 136, 160, 430, "Tier 1 · Web"), group(724, 136, 190, 430, "Tier 2 · App"), group(1056, 136, 480, 430, "Tier 3 · Data"), group(442, 606, 1114, 126, "Looking after it"),
+        arrow([(136, 340), (291, 340)]), label(142, 314, "Visit", 1), arrow([(359, 340), (550, 340)]), label(366, 314, "Only way in", 2),
+        arrow([(618, 340), (694, 340), (694, 235), (783, 235)]), arrow([(694, 340), (694, 440), (783, 440)]),
+        arrow([(914, 340), (1054, 340)]), label(924, 314, "Read, save", 3), arrow([(1179, 235), (1381, 235)], DASH), label(1235, 209, "Copy", 4),
+        icon("cdn", 325, 340, "CloudFront"), icon("alb", 584, 340, "Load balancer|shares the visits"), icon("ec2", 819, 235, "EC2 WordPress|zone A"), icon("ec2", 819, 440, "EC2 WordPress|zone B"),
+        icon("rds", 1145, 235, "RDS MySQL, zone A|takes changes"), icon("rds", 1415, 235, "RDS copy, zone B|answers reads"), icon("efs", 1145, 440, "EFS|shared uploads"), icon("redis", 1415, 440, "ElastiCache|Redis cache"),
         icon("scale", 650, 676, "Auto Scaling|2 to 3 servers", "side", 52), icon("backup", 950, 676, "AWS Backup|daily, kept 30 days", "side", 52), icon("watch", 1270, 676, "CloudWatch|dashboard", "side", 52)]
 
 
