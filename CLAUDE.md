@@ -40,11 +40,12 @@ bash assistant/deploy.sh                                    # deploy the assista
 
 ## Deployment
 
-There are three CloudFormation stacks, and only one deploys automatically:
+There are three CloudFormation stacks for the site, and only one deploys automatically. The template's editor has two more, below:
 
 - `portfolio-website` (`infra/website.yaml`, us-east-1): **every push to `main` deploys this and `site/` to production** once the scan and CodeQL jobs pass. ZAP then scans the live site.
 - `portfolio-assistant` (`assistant/template.yaml`, eu-west-2): only through `assistant/deploy.sh`. Pushing changes to `assistant/src/` does not release them.
 - `portfolio-bootstrap` (`infra/bootstrap.yaml`): DNS zone and the GitHub OIDC deployment roles, deployed by hand.
+- `cloudclub-editor-dns` and `cloudclub-editor` (`infra/editor-dns.yaml`, `infra/editor.yaml`, us-east-1): the template's editor at make.cloudclub.io, only through `template/deploy.sh`. They share nothing with the website. The first run stops until an NS record is added to cloudclub.io by hand.
 
 The website and assistant stacks depend on each other: `deploy.sh` reads the website's CloudFront distribution ID, and the website needs the GitHub variable `ASSISTANT_DOMAIN` that `deploy.sh` sets.
 
@@ -63,22 +64,23 @@ The website and assistant stacks depend on each other: `deploy.sh` reads the web
 
 ## Cloud Club template
 
-`template/` lets someone else make a portfolio in this design: an editor to fill in, and a builder that turns the file it saves into a website. It isn't deployed, and the live site isn't built from it. It needs Node but no packages.
+`template/` lets someone else make a portfolio in this design: an editor to fill in, and a builder that turns the file it saves into a website. The live site isn't built from it. It needs Node but no packages.
 
 ```bash
 node template/build.js --editor /tmp/editor                          # the editor, into an empty folder; serve it with http.server
 node template/build.js template/example/content.json /tmp/example    # a made-up member's site; add an https:// address for the live one
 node --test template/tests/*.test.js                                 # not in the pipeline yet
+bash template/deploy.sh                                              # put the editor online; real AWS
 ```
 
 - `fields.js` lists everything a member can fill in, with its limits. The editor draws its forms from it and `check()` uses it, so a new field goes there and in `render.js`, and nowhere else.
 - `COLOURS` in `fields.js` lists the colour choices, and `render.js` makes `colours.css` from it. The tests check each one is readable. Blue is the design in `site/styles.css`, so change both together. A gradient written out in `site/` instead of using `--fill` or `--shine` also needs a line in `colourStyles()`.
-- `speech.js` lets members answer by voice. A field is asked about only if it has `ask` in `fields.js`. There is no AI: it matches tool names and tidies words, so answers go in as spoken. When the editor is hosted, its permissions policy must allow the microphone on its own address.
+- `speech.js` lets members answer by voice. A field is asked about only if it has `ask` in `fields.js`. There is no AI: it matches tool names and tidies words, so answers go in as spoken. The microphone is allowed by the permissions policy in `infra/editor.yaml`.
 - `render.js` makes the pages. The editor's preview and `build.js` both run it, so the preview is the real site. `draft.js` handles unfinished work: `clean()` tidies it, and `complete()` fills the gaps with examples for the preview.
 - The styles, scripts, icons and logo are copied from `site/`, so `site.js` and `pages.js` must work without the assistant and case study pages. A built site lists its pages in `data-pages` on `<html>`.
 - `morithi.json` is this site's content in the template's form. The tests build it and compare it with `site/index.html`, so after changing a page here, change `morithi.json` (words) or `render.js` (design) to match.
 - Content is untrusted: every word is escaped, only listed fields are kept, links must be https, and SVG uploads are refused because they can hold scripts. The editor redraws pictures, which also removes where a photo was taken.
-- The editor sends nothing anywhere, except that the browser's speech service may receive someone's voice when they choose to speak (the page says so first). Work is kept in the browser (IndexedDB) until it's downloaded. It shows the preview in a frame, so when it's hosted its policy needs `frame-src 'self'`, `frame-ancestors 'self'` and `img-src 'self' data: blob:`.
+- The editor sends nothing anywhere, except that the browser's speech service may receive someone's voice when they choose to speak (the page says so first). Work is kept in the browser (IndexedDB) until it's downloaded. It shows the preview in a frame, so its security policy, in `infra/editor.yaml`, is slightly wider than the website's.
 
 ## Assistant architecture
 

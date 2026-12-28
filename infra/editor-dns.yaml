@@ -1,0 +1,26 @@
+# =============================================================================
+# DNS zone for the portfolio editor. Deployed first by template/deploy.sh,
+# because the certificate can only be made once cloudclub.io points here.
+# =============================================================================
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Cloud Club portfolio editor - DNS zone
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: make.cloudclub.io
+
+Resources:
+  HostedZone:
+    Type: AWS::Route53::HostedZone
+    DeletionPolicy: Retain          # a new zone would get new name servers and break the link
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: !Ref DomainName
+
+Outputs:
+  HostedZoneId:
+    Value: !Ref HostedZone
+  NameServers:
+    Description: Put these four in an NS record in the account that owns cloudclub.io
+    Value: !Join [" ", !GetAtt HostedZone.NameServers]
