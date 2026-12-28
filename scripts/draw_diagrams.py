@@ -119,16 +119,51 @@ def api():
         icon("watch", 620, 196, "CloudWatch|dashboard", "side", 52), icon("xray", 880, 196, "X-Ray|traces Lambda", "side", 52)]
 
 
+def pack_icon(name, x, y, size):
+    """A group or resource icon, which the pack keeps apart from the service icons."""
+    found = sorted(f for f in pathlib.Path(sys.argv[1]).expanduser().glob(f"[AR]*/**/{name}.svg"))
+    if not found:
+        sys.exit(f"No icon called {name}")
+    body = re.sub(r"<title>.*?</title>|<\?xml.*?\?>|\sid=\"[^\"]*\"", "", found[0].read_text(), flags=re.S)
+    inner, box = re.search(r"<svg[^>]*>(.*)</svg>", body, re.S)[1], re.search(r'viewBox="([^"]+)"', body)[1]
+    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{box}">{inner}</svg>'
+
+
+def frame(x, y, w, h, title, colour, tab, dash="", ink=None):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{colour}" stroke-width="2" stroke-dasharray="{dash}"/>'
+            + pack_icon(tab, x, y, 30) + text(x + 40, y + 21, title, 16, ink or colour, "start", 700))
+
+
+def line(points):
+    return arrow(points).replace(' marker-end="url(#tip)"', "")
+
+
 def wordpress():
-    return [cloud(), region(424, 1150, "Region: eu-west-2 (London)"),
-        group(14, 242, 122, 176, "Users"), person(75, 320, "Visitors"), group(248, 242, 156, 176, "Edge"),
-        group(442, 96, 1114, 490, "Network (VPC) · two zones"), group(504, 136, 160, 430, "Tier 1 · Web"), group(724, 136, 190, 430, "Tier 2 · App"), group(1056, 136, 480, 430, "Tier 3 · Data"), group(442, 606, 1114, 126, "Looking after it"),
-        arrow([(136, 340), (291, 340)]), label(142, 314, "Visit", 1), arrow([(359, 340), (550, 340)]), label(366, 314, "Only way in", 2),
-        arrow([(618, 340), (694, 340), (694, 235), (783, 235)]), arrow([(694, 340), (694, 440), (783, 440)]),
-        arrow([(914, 340), (1054, 340)]), label(924, 314, "Read, save", 3), arrow([(1179, 235), (1381, 235)], DASH), label(1235, 209, "Copy", 4),
-        icon("cdn", 325, 340, "CloudFront"), icon("alb", 584, 340, "Load balancer|shares the visits"), icon("ec2", 819, 235, "EC2 WordPress|zone A"), icon("ec2", 819, 440, "EC2 WordPress|zone B"),
-        icon("rds", 1145, 235, "RDS MySQL, zone A|takes changes"), icon("rds", 1415, 235, "RDS copy, zone B|answers reads"), icon("efs", 1145, 440, "EFS|shared uploads"), icon("redis", 1415, 440, "ElastiCache|Redis cache"),
-        icon("scale", 650, 676, "Auto Scaling|2 to 3 servers", "side", 52), icon("backup", 950, 676, "AWS Backup|daily, kept 30 days", "side", 52), icon("watch", 1270, 676, "CloudWatch|dashboard", "side", 52)]
+    """The course layout: three tiers across two zones.
+
+    This is the planned design. The project's templates still need: private subnets for the servers and EFS, a NAT gateway,
+    a standby database, and tighter database and SSH rules.
+    """
+    zone = lambda y, name: (f'<rect x="404" y="{y}" width="1158" height="280" fill="none" stroke="{TEAL}" stroke-width="2" stroke-dasharray="7 5"/>'
+                            + text(420, y + 25, name, 16, "#007a7c", "start", 700))
+    guard = lambda x, y: (f'<rect x="{x}" y="{y}" width="80" height="48" fill="#fff" stroke="{GREY}" stroke-width="1.5" stroke-dasharray="5 4"/>'
+                          + text(x + 40, y + 21, "Security|group", 15, GREY, halo=False))
+    parts = [cloud(), frame(390, 50, 1186, 626, "VPC · London (eu-west-2)", "#8c4fff", "Virtual-private-cloud-VPC_32"), zone(92, "Availability Zone A"), zone(384, "Availability Zone B"),
+        person(75, 374, "Visitors"), arrow([(125, 382), (270, 382)]), label(136, 356, "Visit", 1), icon("cdn", 304, 382, "CloudFront|the only way in"),
+        line([(338, 382), (372, 382)]), arrow([(372, 382), (372, 232), (418, 232)]), arrow([(372, 382), (372, 524), (418, 524)])]
+    for top in (128, 420):
+        mid = top + 104
+        parts += [frame(420, top, 230, 232, "Public subnet", "#7aa116", "Public-subnet_32"), frame(815, top, 180, 232, "Private subnet", TEAL, "Private-subnet_32"), frame(1110, top, 438, 232, "Private subnet", TEAL, "Private-subnet_32"),
+            arrow([(650, mid), (813, mid)]), arrow([(995, mid), (1108, mid)]), icon("ec2", 905, mid, "Amazon EC2|WordPress"),
+            text(535, top + 216, "Tier 1 · Web", 15, GREY, weight=700), text(905, top + 216, "Tier 2 · App", 15, GREY, weight=700), text(1329, top + 216, "Tier 3 · Data", 15, GREY, weight=700)]
+    return parts + [line([(740, 232), (740, 524)]), line([(1052, 232), (1052, 524)]), label(660, 210, "Share", 2), label(1020, 210, "Save", 3),
+        guard(656, 140), guard(656, 546), guard(1020, 140), guard(1020, 546),
+        icon("alb", 482, 232, "Load|balancer"), icon("alb", 535, 524, "Load balancer"), pack_icon("Res_Amazon-VPC_NAT-Gateway_48", 564, 204, 56), text(592, 286, "NAT|gateway"),
+        icon("rds", 1190, 232, "Amazon RDS|main database"), icon("efs", 1335, 232, "Amazon EFS|shared uploads"), icon("redis", 1475, 232, "ElastiCache|Redis cache"),
+        icon("rds", 1190, 524, "Amazon RDS|standby"), icon("efs", 1335, 524, "Amazon EFS|shared uploads"), icon("rds", 1475, 524, "Amazon RDS|read copy"),
+        arrow([(1190, 360), (1190, 418)], DASH), label(1204, 389, "Copy", 4),
+        frame(797, 58, 216, 610, "Auto Scaling group", "#ed7100", "Auto-Scaling-group_32", "7 5", "#b85600"), text(905, 396, "2 to 3 servers", 16, "#b85600"),
+        icon("watch", 700, 716, "CloudWatch dashboard", "side", 46), icon("backup", 1080, 716, "AWS Backup, daily", "side", 46)]
 
 
 def service(kind, x, y, name, note=""):
@@ -145,13 +180,13 @@ def shop():
         arrow([(610, 240), (610, 344)]), label(626, 292, "HTTPS certificate", 3),
         arrow([(610, 550), (610, 494)]), label(626, 522, "Firewall", 4),
         arrow([(654, 388), (926, 388)]), label(826, 362, "Pages", 5),
-        arrow([(760, 388), (760, 610), (926, 610)]), label(826, 584, "Images", 5),
-        arrow([(1014, 388), (1364, 388)], DASH), label(1150, 362, "Copy", 6), arrow([(1014, 610), (1364, 610)], DASH), label(1150, 584, "Copy", 6),
+        arrow([(760, 388), (760, 556), (926, 556)]), label(826, 530, "Images", 5),
+        arrow([(1014, 388), (1364, 388)], DASH), label(1150, 362, "Copy", 6), arrow([(1014, 556), (1364, 556)], DASH), label(1150, 530, "Copy", 6),
         service("dns", 340, 388, "Amazon Route 53", "DNS"),  # set up by hand, so it isn't in the templates
         service("cdn", 610, 388, "Amazon CloudFront", "CDN"),
         service("cert", 610, 132, "AWS Certificate Manager"), service("waf", 610, 594, "AWS WAF"),
-        service("s3", 970, 388, "Amazon S3", "website, private"), service("s3", 970, 610, "Amazon S3", "product images, private"), text(970, 720, "cheaper storage after 60 and 180 days", 16, GREY),
-        service("s3", 1408, 388, "Amazon S3", "website copy"), service("s3", 1408, 610, "Amazon S3", "images copy"),
+        service("s3", 970, 388, "Amazon S3", "website, private"), service("s3", 970, 556, "Amazon S3", "product images, private"), arrow([(970, 656), (970, 686)], DOT), text(970, 708, "Lifecycle rules", weight=700), text(970, 730, "cheaper storage after 60 and 180 days", 16, GREY),
+        service("s3", 1408, 388, "Amazon S3", "website copy"), service("s3", 1408, 556, "Amazon S3", "images copy"),
         icon("watch", 900, 170, "CloudWatch|dashboard", "side", 60)]
 
 
