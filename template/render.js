@@ -3,7 +3,7 @@
 
    kit is how the pages reach files:  url(name), size(name), made(name, svg) keeps a picture drawn here and returns its address,
    iconData(id) is an icon as a data: address, and parts holds the icons, logo and 404 page taken from the live site */
-import { NOT_AWS, TYPES } from './fields.js';
+import { COLOURS, NOT_AWS, TYPES } from './fields.js';
 
 const CLUB = 'https://morithi.cloudclub.io';
 // The commas stop a drawing looking like a phone number to the privacy check
@@ -21,8 +21,26 @@ export const iconFile = id => `icons/${id}.${id === 'transcoder' ? 'png' : 'svg'
 const tool = (t, size, lazy) => `<span class="${NOT_AWS.has(t.icon) ? 'other' : 'aws'}"><img src="${iconFile(t.icon)}" alt="" width="${size}" height="${size}"${lazy ? ' loading="lazy"' : ''}></span>${e(t.name)}`;
 const dialog = (kind, id, titleId, title, body) => `<dialog class="modal ${kind}" id="${id}" aria-labelledby="${titleId}"><form method="dialog"><button aria-label="Close">×</button></form><h3 id="${titleId}">${heading(title)}</h3>${body}</dialog>\n`;
 
+/* ---------- Colours ---------- */
+export const colours = c => COLOURS[c.look?.colours] || COLOURS.blue;
+/* colours.css: every choice except blue, which is the design's own. data-colours on <html> picks one, and the editor also uses it on each sample */
+export const colourStyles = () => '/* Made by render.js from COLOURS in fields.js */\n' + Object.entries(COLOURS).filter(([id]) => id !== 'blue').map(([id, { fill: [a, b], bright: [c, d] }]) => `[data-colours=${id}] {
+  --blue: ${a}; --link: light-dark(${a}, ${c});
+  --tint: light-dark(color-mix(in srgb, ${a} 9%, #fafafa), color-mix(in srgb, ${c} 12%, #1e1e21));
+  --fill: linear-gradient(120deg, ${a}, ${b});
+  --shine: linear-gradient(100deg, light-dark(${a}, ${c}), light-dark(${b}, ${d}));
+  --glow: radial-gradient(34% 52% at 3% 96%, light-dark(${a}1c, ${c}24), transparent), radial-gradient(36% 58% at 97% 92%, light-dark(${b}22, ${d}1f), transparent);
+}
+[data-colours=${id}] .ring { box-shadow: 0 0 110px -10px light-dark(${a}4d, ${c}55); }
+[data-colours=${id}] .when::after { background: linear-gradient(90deg, ${a}, ${b}, transparent); }
+[data-colours=${id}] .brand stop:first-child { stop-color: light-dark(${a}, ${c}); }
+[data-colours=${id}] .brand stop:last-child { stop-color: light-dark(${b}, ${d}); }
+`).join('');
+export const favicon = (svg, c) => { const [a, b] = colours(c).fill; return a === COLOURS.blue.fill[0] ? svg : svg.replace('#0f52dc', a).replace('#7c3aed', b).replace('#3f4ae4', a); };
+const colourName = c => c.look?.colours ? ` data-colours="${e(c.look.colours)}"` : '';
+
 /* ---------- Pictures for members who don't have one ---------- */
-export const initials = name => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><linearGradient id="g" x2="1" y2="1"><stop stop-color="#1d4ed8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><path fill="url(#g)" d="M0 0h800v800H0z"/><text x="400" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-size="300" font-weight="700" fill="#fff">${e(name.trim().split(/\s+/).slice(0, 2).map(w => [...w][0]).join('').toUpperCase())}</text></svg>\n`;
+export const initials = (name, [a, b] = COLOURS.blue.fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><path fill="url(#g)" d="M0 0h800v800H0z"/><text x="400" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-size="300" font-weight="700" fill="#fff">${e(name.trim().split(/\s+/).slice(0, 2).map(w => [...w][0]).join('').toUpperCase())}</text></svg>\n`;
 
 /* A simple diagram, drawn from a list of tools in order. Visitors come first, unless nobody visits (a scheduled job) */
 export function flow(tools, visitors, iconData) {
@@ -51,7 +69,7 @@ function home(c, kit) {
     <p class="follow">${away(p.linkedin, 'LinkedIn')}${p.github ? away(p.github, 'GitHub') : ''}</p>
   </div>
   <figure>
-    <div class="face"><div class="ring"><img src="${e(p.photo ? kit.url(p.photo) : kit.made('initials.svg', initials(p.name)))}" alt="${e(p.name)}" width="800" height="800"></div>
+    <div class="face"><div class="ring"><img src="${e(p.photo ? kit.url(p.photo) : kit.made('initials.svg', initials(p.name, colours(c).fill)))}" alt="${e(p.name)}" width="800" height="800"></div>
     ${some(p.highlights, (h, i) => `<p class="float ${'ab'[i]}">${use(['shield', 'cloud'][i])}<span><b>${e(h.title)}</b>${e(h.text)}</span></p>`)}</div>
   </figure>
 </section>
@@ -106,7 +124,7 @@ function skills(c) {
 }
 
 const personal = (c, kit) => `<section id="hobbies" data-page aria-labelledby="fun-h">\n<h2 id="fun-h">Personal hobbies</h2>\n<ul class="tiles${c.personal.length % 3 ? ' few' : ''}">\n` + some(c.personal, x => {
-  const [w, h] = x.picture ? kit.size(x.picture) : [800, 800], src = x.picture ? kit.url(x.picture) : kit.made('blank.svg', initials(x.title));
+  const [w, h] = x.picture ? kit.size(x.picture) : [800, 800], src = x.picture ? kit.url(x.picture) : kit.made('blank.svg', initials(x.title, colours(c).fill));
   return `<li${x.wide ? ' class="pic"' : ''}><div class="tile hobby shot${x.low ? ' low' : ''}" tabindex="0"><div class="face"><img src="${e(src)}" alt="${e(x.alt)}" width="${w}" height="${h}" loading="lazy"><h3>${e(x.title)}</h3>${x.photographer ? `<small>Photo: ${e(x.photographer)}</small>` : ''}</div><div class="peek"><p>${e(x.text)}</p></div></div></li>\n`;
 }) + '</ul>\n</section>\n';
 
@@ -123,7 +141,7 @@ export function page(c, kit, made = true) {
   const parts = [['home', 'Home', home(c, kit)], c.projects?.length && ['projects', 'Projects', projects(c, kit)], jobs && ['experience', 'Experience', experience(c, kit)], c.certificates?.length && ['certificates', jobs ? '' : 'Certifications', certificates(c)],
     hasSkills && ['skills', 'Skills', skills(c)], c.personal?.length && ['hobbies', 'Personal', personal(c, kit)], ['contact', '', contact(c, kit, made)]].filter(Boolean);
   return `<!DOCTYPE html>
-<html lang="en-GB" data-pages="${parts.map(x => x[0]).join(' ')}">
+<html lang="en-GB" data-pages="${parts.map(x => x[0]).join(' ')}"${colourName(c)}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -138,6 +156,7 @@ ${address ? `<link rel="canonical" href="${e(address)}/">\n<meta property="og:ur
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="member.css">
+<link rel="stylesheet" href="colours.css">
 </head>
 <body>
 <!-- The h- icons are from Phosphor (phosphoricons.com), MIT licence -->
@@ -162,4 +181,5 @@ ${hasSkills ? '<script src="skills.js"></script>' : ''}
 </html>
 `;
 }
-export const lost = (c, kit) => kit.parts.lost.replaceAll('Morithi Makgoba', () => e(c.person.name)).replaceAll('AWS Solutions Architect', () => e(c.person.role));
+export const lost = (c, kit) => kit.parts.lost.replaceAll('Morithi Makgoba', () => e(c.person.name)).replaceAll('AWS Solutions Architect', () => e(c.person.role))
+  .replace('<html lang="en-GB"', m => m + colourName(c)).replace('<link rel="stylesheet" href="/styles.css">', m => m + '\n<link rel="stylesheet" href="/colours.css">');

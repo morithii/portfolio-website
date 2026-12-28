@@ -5,7 +5,7 @@ import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, re
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOOLS, check, inspect, mentioned, unpack } from './fields.js';
-import { iconFile, lost, page } from './render.js';
+import { colourStyles, favicon, iconFile, lost, page } from './render.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), SITE = join(HERE, '..', 'site');
 const SHARED = ['styles.css', 'pages.css', 'pages.js', 'site.js', 'skills.js', 'favicon.svg', 'instrument-sans.woff2', 'FONT-LICENSE.txt'];
@@ -48,6 +48,8 @@ export function build(source, out, address) {
   write(out, '404.html', lost(words, kit));
   for (const name of SHARED) cpSync(join(SITE, name), join(out, name));
   cpSync(join(HERE, 'member.css'), join(out, 'member.css'));
+  write(out, 'colours.css', colourStyles());
+  write(out, 'favicon.svg', favicon(readFileSync(join(SITE, 'favicon.svg'), 'utf8'), words));
   for (const id of Object.keys(TOOLS)) if (html.includes(`"${iconFile(id)}"`)) cpSync(iconPath(id), join(out, iconFile(id)));
   for (const name of new Set(mentioned(words))) write(out, name, files.get(name).bytes);
   for (const [name, svg] of kit.drawn) write(out, name, svg);
@@ -60,6 +62,7 @@ export function buildEditor(out) {
   for (const name of readdirSync(join(HERE, 'editor'))) cpSync(join(HERE, 'editor', name), join(out, name));
   for (const id of Object.keys(TOOLS)) cpSync(iconPath(id), join(out, iconFile(id)));
   cpSync(join(HERE, 'example', 'content.json'), join(out, 'example.json'));
+  write(out, 'colours.css', colourStyles());
   write(out, 'parts.json', JSON.stringify(parts));
 }
 

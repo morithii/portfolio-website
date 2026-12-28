@@ -11,6 +11,16 @@ export const TOOLS = {
 export const NOT_AWS = new Set('airflow bigquery docker github heroku kubernetes linux nifi powershell python rails rest salesforce scanning splunk sql terraform twilio windows other'.split(' '));
 export const TYPES = ['AI', 'Serverless', 'Containers', 'Websites', 'Data', 'Security', 'Automation'];
 export const BADGES = { cloud: 'Cloud', design: 'Architecture', code: 'Coding', study: 'Course' };
+/* Each choice is a pair of colours for buttons, which have white words on them, then a brighter pair for words and links on a dark page.
+   The tests check that every pair is easy to read. Blue is the design's own, from site/styles.css */
+export const COLOURS = {
+  blue: { name: 'Blue', fill: ['#0f52dc', '#7c3aed'], bright: ['#6ea0ff', '#b794ff'] },
+  ocean: { name: 'Ocean', fill: ['#0369a1', '#0f766e'], bright: ['#5cc4f5', '#4fd6c0'] },
+  forest: { name: 'Forest', fill: ['#166f37', '#4a720f'], bright: ['#6ee7a0', '#bde36b'] },
+  sunset: { name: 'Sunset', fill: ['#b93815', '#be185d'], bright: ['#ffa07a', '#ff8fb8'] },
+  berry: { name: 'Berry', fill: ['#be185d', '#7e22ce'], bright: ['#ff8fc0', '#cf9bff'] },
+  slate: { name: 'Slate', fill: ['#475569', '#64748b'], bright: ['#e2e8f0', '#94a3b8'] },
+};
 
 /* ---------- Kinds of field. "need" means a site can't be published without it ---------- */
 const text = (label, max, more) => ({ kind: 'text', label, max, ...more });
@@ -60,6 +70,7 @@ export const FIELDS = {
     title: need('Heading', 60, { example: 'Looking for someone like me?' }), text: need('Your message', 140, { example: 'Send me a message.' }), about: lines('About you', 400, { hint: 'One paragraph on each line.' }),
     facts: lines('Good to know', 140, { hint: 'One on each line: remote or office, languages, right to work.' }),
   } },
+  look: { kind: 'group', label: 'Colours', fields: { colours: { kind: 'colours', label: 'Choose your colours', hint: 'Every choice works in light and dark, and is easy to read.' } } },
 };
 
 /* ---------- Checking ---------- */
@@ -98,6 +109,7 @@ export function check(content, files = new Map()) {
     if (f.kind === 'yes') return typeof v === 'boolean' || say(path, `${name} should be true or false`);
     if (f.kind === 'tool') return typeof v === 'string' && has(TOOLS, v) || say(path, `${name}: choose one from the list`);
     if (f.kind === 'badge') return typeof v === 'string' && has(BADGES, v) || say(path, `${name}: choose one from the list`);
+    if (f.kind === 'colours') return typeof v === 'string' && has(COLOURS, v) || say(path, `${name}: choose one from the list`);
     if (f.kind === 'id') return typeof v === 'string' && /^[a-z0-9]{1,30}$/.test(v) || say(path, `${name} should be one short word, in small letters or numbers`);
     if (f.kind === 'picture' || f.kind === 'document') {
       if (!isFile(v) || (kindOf(v) === 'pdf') !== (f.kind === 'document')) return say(path, `${name} should be a ${f.kind === 'document' ? 'PDF' : 'WebP, PNG or JPG picture'} with a simple file name`);

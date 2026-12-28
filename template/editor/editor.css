@@ -25,6 +25,14 @@ main { display: grid; grid-template-columns: minmax(380px, 460px) 1fr; min-heigh
 .tick input { width: 20px; height: 20px; flex: none; accent-color: #4f5ee8; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 
+.samples { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.samples label { display: grid; gap: 8px; padding: 8px 8px 10px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); font-weight: 600; text-align: center; cursor: pointer; }
+.samples label:hover { border-color: var(--link); }
+.samples label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.samples label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+.samples input { position: absolute; opacity: 0; pointer-events: none; }
+.samples span { height: 72px; border-radius: 7px; background: var(--fill); }
+
 .pic { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pic img { width: 72px; height: 72px; object-fit: contain; border-radius: 8px; background: #fff; }
 .edit .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }

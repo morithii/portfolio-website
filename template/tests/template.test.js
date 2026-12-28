@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { build, buildEditor, gather, kitFor } from '../build.js';
 import { clean, complete } from '../draft.js';
-import { FIELDS, TOOLS, check, inspect, mentioned, unpack } from '../fields.js';
-import { flow, initials, page } from '../render.js';
+import { COLOURS, FIELDS, TOOLS, check, inspect, mentioned, unpack } from '../fields.js';
+import { colourStyles, flow, initials, page } from '../render.js';
 import { all, byId, byTag, plain, read } from './dom.js';
 
 const HERE = join(import.meta.dirname, '..'), SITE = join(HERE, '..', 'site'), EXAMPLE = join(HERE, 'example', 'content.json');
@@ -51,6 +51,38 @@ test('nothing the security policy would block', () => {
   for (const name of [join(out, 'index.html'), join(HERE, 'editor', 'index.html'), join(HERE, 'editor', 'preview.html')]) assert.doesNotMatch(text(name), /\sstyle="|\son\w+="|<style|<script(?![^>]* src=)|javascript:/);
 });
 test('a folder with files in it is never overwritten', () => assert.throws(() => build(EXAMPLE, out), /already has files/));
+
+/* ---------- Colours ---------- */
+const light = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+const mix = (a, b, part) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * part + parseInt(b.slice(i, i + 2), 16) * (1 - part)).toString(16).padStart(2, '0')).join('');
+test('every choice of colours is easy to read', () => {
+  for (const { name, fill: [a, b], bright } of Object.values(COLOURS)) {
+    for (const part of [0, .25, .5, .75, 1]) assert.ok(contrast(mix(a, b, part), '#ffffff') >= 4.5, `${name}: white words on a button`);
+    for (const page of ['#fafafa', '#f4f4f6', '#ffffff', mix(a, '#fafafa', .09)]) assert.ok(contrast(a, page) >= 4.5, `${name}: links on a light page`);
+    for (const c of bright) for (const page of ['#111111', '#1b1b1e', mix(bright[0], '#1e1e21', .12)]) assert.ok(contrast(c, page) >= 4.5, `${name}: words on a dark page`);
+  }
+});
+test('blue is still the design in site/styles.css', () => {
+  const css = text(join(SITE, 'styles.css')), { fill: [a, b], bright: [c, d] } = COLOURS.blue;
+  assert.ok(css.includes(`--fill: linear-gradient(120deg, ${a}, ${b});`) && css.includes(`light-dark(${a}, ${c}), light-dark(${b}, ${d})`));
+  assert.doesNotMatch(colourStyles(), /data-colours=blue/);
+});
+test('the chosen colours reach every part of a site', () => {
+  const source = join(temp, 'forest.json'), to = join(temp, 'forest'), [a, b] = COLOURS.forest.fill;
+  writeFileSync(source, JSON.stringify({ ...example(), look: { colours: 'forest' } }));
+  build(source, to);
+  for (const name of ['index.html', '404.html']) { assert.match(text(join(to, name)), /<html [^>]*data-colours="forest"/); assert.match(text(join(to, name)), /href="\/?colours\.css"/); }
+  for (const name of ['favicon.svg', 'initials.svg']) { assert.ok(text(join(to, name)).includes(a) && text(join(to, name)).includes(b), name); assert.doesNotMatch(text(join(to, name)), /0f52dc|7c3aed|3f4ae4/); }
+  assert.ok(text(join(to, 'colours.css')).includes('[data-colours=forest] {'));
+});
+test('only the listed colours are allowed', () => {
+  for (const bad of ['pink', 'constructor', 'forest"><script>', 7]) {
+    const c = { ...example(), look: { colours: bad } };
+    assert.match(says(c), /colours: choose one/);
+    assert.doesNotMatch(draw(complete(clean(c))), /data-colours/);
+  }
+});
 
 /* ---------- Content from people I don't know ---------- */
 const nasty = '"><script>alert(1)</script>';
@@ -131,6 +163,6 @@ test('picture sizes are read correctly', () => {
 test('the editor has everything it needs', () => {
   const to = join(temp, 'editor');
   buildEditor(to);
-  for (const name of ['index.html', 'editor.js', 'draft.js', 'fields.js', 'render.js', 'preview.html', 'example.json', 'parts.json', 'member.css', 'pages.js', ...Object.keys(TOOLS).map(id => `icons/${id}.${id === 'transcoder' ? 'png' : 'svg'}`)]) assert.ok(existsSync(join(to, name)), name);
+  for (const name of ['index.html', 'editor.js', 'draft.js', 'fields.js', 'render.js', 'preview.html', 'example.json', 'parts.json', 'member.css', 'colours.css', 'pages.js', ...Object.keys(TOOLS).map(id => `icons/${id}.${id === 'transcoder' ? 'png' : 'svg'}`)]) assert.ok(existsSync(join(to, name)), name);
   assert.equal(mentioned(example()).length, 0);
 });

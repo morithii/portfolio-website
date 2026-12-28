@@ -72,6 +72,7 @@ node --test template/tests/*.test.js                                 # not in th
 ```
 
 - `fields.js` lists everything a member can fill in, with its limits. The editor draws its forms from it and `check()` uses it, so a new field goes there and in `render.js`, and nowhere else.
+- `COLOURS` in `fields.js` lists the colour choices, and `render.js` makes `colours.css` from it. The tests check each one is readable. Blue is the design in `site/styles.css`, so change both together. A gradient written out in `site/` instead of using `--fill` or `--shine` also needs a line in `colourStyles()`.
 - `render.js` makes the pages. The editor's preview and `build.js` both run it, so the preview is the real site. `draft.js` handles unfinished work: `clean()` tidies it, and `complete()` fills the gaps with examples for the preview.
 - The styles, scripts, icons and logo are copied from `site/`, so `site.js` and `pages.js` must work without the assistant and case study pages. A built site lists its pages in `data-pages` on `<html>`.
 - `morithi.json` is this site's content in the template's form. The tests build it and compare it with `site/index.html`, so after changing a page here, change `morithi.json` (words) or `render.js` (design) to match.

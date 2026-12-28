@@ -7,6 +7,7 @@ Make a portfolio website in the same design as [morithi.cloudclub.io](https://mo
 Open the editor, fill in the boxes on the left, and watch your site change on the right. You can also select something on the site to edit it.
 
 - **Everything is editable:** photo, highlights, LinkedIn, GitHub, CV, projects, experience, skills, certificates, hobbies and your contact message.
+- **Choose your colours:** blue, ocean, forest, sunset, berry or slate. Each works in light and dark.
 - **Leave out what you don't need.** An empty part doesn't appear on your site.
 - **No photo?** Your initials are used.
 - **No architecture diagram?** Choose your tools in order, and a simple diagram is drawn.

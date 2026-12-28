@@ -1,5 +1,5 @@
 /* Unfinished sites. clean() tidies what someone has typed so far, and complete() fills the gaps with examples, so the preview always works */
-import { BADGES, FIELDS, LINK, TOOLS, TYPES, isFile } from './fields.js';
+import { BADGES, COLOURS, FIELDS, LINK, TOOLS, TYPES, isFile } from './fields.js';
 
 const plain = o => typeof o === 'object' && o !== null && !Array.isArray(o);
 const tidy = words => words.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ' ').replace(/ {2,}/g, ' ').trim();
@@ -58,6 +58,7 @@ export function complete(cleaned, files = new Map()) {
     if (f.kind === 'list') return v?.slice(0, f.most).map(o => group(o, f.fields));
     if (f.kind === 'tool') return Object.hasOwn(TOOLS, v || '') ? v : 'other';
     if (f.kind === 'badge') return Object.hasOwn(BADGES, v || '') ? v : 'study';
+    if (f.kind === 'colours') return Object.hasOwn(COLOURS, v || '') ? v : undefined;
     if (f.kind === 'picture' || f.kind === 'document') return isFile(v) && files.has(v) ? v : undefined;
     if (f.kind === 'link') return LINK.test(v || '') ? v : f.example;
     return v ?? (f.need && f.example ? f.kind === 'lines' ? [f.example] : f.example : undefined);

@@ -1,11 +1,11 @@
 /* The portfolio editor. The form is drawn from FIELDS, and the preview is the real site, made by the same code that builds it.
    Nothing is sent anywhere: the work stays in this browser until its owner downloads it */
-import { BADGES, BIGGEST, FIELDS, LINK, TOOLS, TYPES, check, mentioned, unpack } from './fields.js';
+import { BADGES, BIGGEST, COLOURS, FIELDS, LINK, TOOLS, TYPES, check, mentioned, unpack } from './fields.js';
 import { clean, complete, fullLink } from './draft.js';
 import { iconFile, page } from './render.js';
 
 const $ = id => document.getElementById(id);
-const PAGE = { person: 'home', projects: 'projects', experience: 'experience', skills: 'skills', certificates: 'certificates', personal: 'hobbies', contact: 'contact' };
+const PAGE = { person: 'home', projects: 'projects', experience: 'experience', skills: 'skills', certificates: 'certificates', personal: 'hobbies', contact: 'contact', look: '' };          // colours don't have a page of their own
 const SECTIONS = Object.keys(PAGE);
 let draft = {}, files = new Map(), section = 'person', opened = new Set(), before, shown = complete(clean({}));
 
@@ -59,6 +59,7 @@ window.previewPage = () => page(shown, kit).replace('</head>', '<link rel="style
 
 /* The page that matches the part being edited: #projects-shop while the shop project is open */
 function wanted() {
+  if (section === 'look') return frame?.contentWindow.location.hash.slice(1) || 'home';      // stay on the page being looked at
   const list = shown[section], i = [...opened].map(k => k.split('.')).find(k => k[0] === section && k.length === 2)?.[1];
   if (section !== 'person' && section !== 'contact' && !list?.length) return 'home';
   return PAGE[section] + (['projects', 'experience'].includes(section) && list[i] ? '-' + list[i].id : '');
@@ -110,6 +111,7 @@ function listen(win) {
   win.addEventListener('pagechange', () => {
     if (!theirs) return typing?.focus({ preventScroll: true });          // a new page takes the focus, so give it back to the form
     theirs = false;
+    if (section === 'look') return;
     const [name, id] = win.location.hash.slice(1).split('-'), to = SECTIONS.find(s => PAGE[s] === name);
     if (!to) return;
     const i = id ? shown[to].findIndex(o => o.id === id) : -1;
@@ -121,9 +123,9 @@ function listen(win) {
 function find(words) {
   if (words.length < 2 || words.length > 500) return;
   const all = [], walk = (v, path) => typeof v === 'string' ? all.push([v, path]) : v && Object.entries(v).forEach(([k, x]) => walk(x, [...path, Array.isArray(v) ? +k : k]));
-  const here = wanted().split('-')[1], i = here ? shown[section].findIndex(o => o.id === here) : -1;
-  for (const s of SECTIONS) walk(shown[s], [s]);
-  const near = p => (p[0] === section) * 2 + (p[1] === i);
+  const [on, id] = wanted().split('-'), here = SECTIONS.find(s => PAGE[s] === on), i = id ? shown[here].findIndex(o => o.id === id) : -1;
+  for (const s of SECTIONS) if (s !== 'look') walk(shown[s], [s]);
+  const near = p => (p[0] === here) * 2 + (p[1] === i);
   const fits = all.filter(([v, p]) => p.at(-1) !== 'id' && (v === words || v.length > 3 && words.includes(v)));
   return fits.sort(([a, p], [b, q]) => (b === words) - (a === words) || near(q) - near(p) || b.length - a.length)[0]?.[1];
 }
@@ -209,6 +211,11 @@ function control(f, path) {
     const el = h('input', { type: 'checkbox', id: i ? undefined : 'f-' + key(path), checked: !!at(path)?.includes(t) });
     el.onchange = () => { put(path, TYPES.filter(x => x === t ? el.checked : at(path)?.includes(x))); changed(); };
     return h('label', { className: 'tick' }, el, t);
+  })));
+  if (f.kind === 'colours') return h('div', { className: 'field', role: 'radiogroup', 'aria-label': f.label }, h('p', { className: 'hint' }, f.hint), h('div', { className: 'samples' }, Object.entries(COLOURS).map(([id, { name }]) => {
+    const el = h('input', { type: 'radio', name: 'colours', id: 'f-' + key(path) + (id === (at(path) || 'blue') ? '' : '-' + id), checked: id === (at(path) || 'blue') });
+    el.onchange = () => { put(path, id); changed(); };
+    return h('label', {}, el, h('span', { 'data-colours': id }), name);
   })));
   if (f.kind === 'badge') return h('div', { className: 'field' }, h('label', { htmlFor: 'f-' + key(path) }, f.label), pick(f, path, BADGES));
   if (f.kind === 'tool') return h('div', { className: 'field' }, h('label', { htmlFor: 'f-' + key(path) }, f.label), tool(f, path));
