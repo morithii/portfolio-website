@@ -73,21 +73,19 @@ def region(x, w, title):
 
 
 def orders():
-    return [cloud(), region(248, 1326, "Region: eu-west-2 (London)"), group(14, 300, 122, 160, "Users"), person(75, 378, "Customer"),
-        group(266, 96, 170, 158, "Identity"), group(460, 96, 612, 158, "Monitoring · covers every step"), group(1096, 96, 460, 158, "Notifications"),
-        group(266, 300, 370, 432, "Intake"), group(660, 300, 192, 432, "Save the order"), group(876, 300, 196, 432, "Events"), group(1096, 300, 460, 432, "Fulfilment"),
-        arrow([(136, 398), (314, 398)]), label(140, 372, "Order", 1), arrow([(382, 398), (511, 398)]), label(396, 372, "Queue", 2),
-        arrow([(579, 398), (720, 398)], DASH), label(590, 372, "Process", 3), arrow([(788, 398), (938, 398)], DASH), label(799, 372, "Announce", 4),
-        arrow([(1006, 398), (1161, 398)], DASH), label(1040, 372, "Fulfil", 5), arrow([(1229, 398), (1405, 398)], DASH), label(1262, 372, "Process", 6),
-        arrow([(348, 366), (348, 230)], DOT), label(358, 277, "Check sign-in"), arrow([(972, 366), (972, 277), (1195, 277), (1195, 222)], DASH), label(1040, 277, "Email me"),
-        arrow([(545, 486), (545, 566)], DASH), label(557, 524, "3 failures"), arrow([(756, 462), (756, 566)]), label(768, 514, "Save"),
-        arrow([(972, 462), (972, 566)], DASH), label(984, 514, "Log"), arrow([(1195, 486), (1195, 566)], DASH), label(1207, 524, "3 failures"),
-        arrow([(1439, 462), (1439, 566)]), label(1451, 514, "Save"), arrow([(348, 462), (348, 700), (684, 700), (684, 600), (720, 600)]), label(400, 700, "Look up an order"),
-        icon("users", 348, 194, "Cognito", "above"), icon("api", 348, 398, "API Gateway"), icon("sqs", 545, 398, "SQS|order queue"), icon("sqs", 545, 600, "SQS|dead-letter"),
-        icon("fn", 756, 398, "Lambda"), icon("table", 756, 600, "DynamoDB|orders"), icon("bus", 972, 398, "EventBridge"), icon("watch", 972, 600, "CloudWatch|event log"),
-        icon("sqs", 1195, 398, "SQS|fulfilment queue"), icon("sqs", 1195, 600, "SQS|dead-letter"), icon("fn", 1439, 398, "Lambda"), icon("table", 1439, 600, "DynamoDB|fulfilments"),
-        icon("sns", 1195, 190, "SNS|new order email", "side"), icon("watch", 512, 186, "CloudWatch|10 alarms", "side", 52), icon("xray", 716, 186, "X-Ray|tracing", "side", 52),
-        icon("sns", 888, 186, "SNS|alarm emails", "side", 52)]
+    """The course layout, plus a queue at the front. The other extras appear once each, underneath."""
+    return [cloud(), region(248, 1326, "Region: eu-west-2 (London)"), person(75, 192, "Customers"),
+        arrow([(125, 200), (311, 200)]), label(136, 174, "Order", 1), arrow([(399, 200), (556, 200)]), label(430, 174, "Queue", 2),
+        arrow([(644, 200), (816, 200)], DASH), label(676, 174, "Process", 3), arrow([(904, 200), (1096, 200)], DASH), label(938, 174, "Announce", 4),
+        arrow([(1184, 200), (1396, 200)], DASH), label(1242, 174, "Email me"),
+        arrow([(860, 304), (860, 382)]), label(874, 344, "Save"), arrow([(1140, 304), (1140, 382)], DASH), label(1154, 344, "Queue", 5),
+        arrow([(1184, 426), (1396, 426)], DASH), label(1242, 400, "Fulfil", 6),
+        service("api", 355, 200, "Amazon API Gateway", "REST API"), service("sqs", 600, 200, "Amazon SQS", "order queue"), service("fn", 860, 200, "AWS Lambda", "saves the order"),
+        service("bus", 1140, 200, "Amazon EventBridge", "order events"), service("sns", 1440, 200, "Amazon SNS", "new order email"),
+        service("table", 860, 426, "Amazon DynamoDB", "orders"), service("sqs", 1140, 426, "Amazon SQS", "fulfilment queue"), service("fn", 1440, 426, "AWS Lambda", "fulfils the order"),
+        group(272, 562, 1278, 164, "Also built in"),
+        icon("users", 330, 654, "Amazon Cognito|customers sign in", "side", 60), icon("sqs", 620, 654, "Dead-letter queues|keep orders that fail three times", "side", 60),
+        icon("watch", 1010, 654, "Amazon CloudWatch|10 alarms and an event log", "side", 60), icon("xray", 1360, 654, "AWS X-Ray|traces each order", "side", 60)]
 
 
 def releases():
