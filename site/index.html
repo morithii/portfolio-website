@@ -151,7 +151,7 @@
   </article>
   <article class="job work" id="work-shop" aria-labelledby="work-shop-h" hidden>
     <h2 id="work-shop-h">Global e-commerce storefront</h2><p class="says">A shop that loads quickly, from storage nobody can reach directly.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Global e-commerce storefront diagram"><img src="diagram-shop.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: customers find the shop through Route 53 and open it through CloudFront, which uses a certificate from Certificate Manager and an optional AWS WAF firewall. CloudFront gets pages and images from two private S3 buckets in London, and both are copied to Ireland"></button>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Global e-commerce storefront diagram"><img src="diagram-shop.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: customers find the shop through Route 53 and open it through CloudFront, which uses a certificate from Certificate Manager and an AWS WAF firewall. CloudFront gets pages and images from two private S3 buckets in London, and both are copied to Ireland"></button>
     <p class="actions"><button class="btn main" type="button" data-open="why-shop">What I chose</button><a class="btn" href="https://github.com/morithii/shopme" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
 </section>
@@ -240,8 +240,9 @@
 <dialog class="modal choice" id="why-shop" aria-labelledby="wt-shop">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h3 id="wt-shop">Global e-commerce storefront</h3>
-  <h4>What I chose</h4><p>CloudFront’s cheapest option, to keep the running cost low.</p>
-  <h4>The trade-off</h4><p>Customers far from Europe and North America may get slower pages.</p>
+  <h4>What I chose</h4><p>CloudFront keeps copies of the shop close to customers. I chose its cheapest plan, which mainly uses locations in Europe and North America.</p>
+  <h4>The trade-off</h4><p>People further away, such as in Asia, can still use the shop, but pages may load more slowly.</p>
+  <h4>The firewall</h4><p>I built in AWS WAF to block common web attacks. It’s turned off for now to save money.</p>
 </dialog>
 <dialog class="modal" id="p-orders" aria-labelledby="pt-orders">
   <form method="dialog"><button aria-label="Close">×</button></form>

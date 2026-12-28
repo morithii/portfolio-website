@@ -149,7 +149,7 @@ def shop():
         arrow([(1014, 388), (1364, 388)], DASH), label(1150, 362, "Copy", 6), arrow([(1014, 610), (1364, 610)], DASH), label(1150, 584, "Copy", 6),
         service("dns", 340, 388, "Amazon Route 53", "DNS"),  # set up by hand, so it isn't in the templates
         service("cdn", 610, 388, "Amazon CloudFront", "CDN"),
-        service("cert", 610, 132, "AWS Certificate Manager"), service("waf", 610, 594, "AWS WAF", "optional"),
+        service("cert", 610, 132, "AWS Certificate Manager"), service("waf", 610, 594, "AWS WAF"),
         service("s3", 970, 388, "Amazon S3", "website, private"), service("s3", 970, 610, "Amazon S3", "product images, private"), text(970, 720, "cheaper storage after 60 and 180 days", 16, GREY),
         service("s3", 1408, 388, "Amazon S3", "website copy"), service("s3", 1408, 610, "Amazon S3", "images copy"),
         icon("watch", 900, 170, "CloudWatch|dashboard", "side", 60)]
