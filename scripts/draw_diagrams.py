@@ -15,7 +15,8 @@ NAMES = dict(api="Amazon-API-Gateway", sqs="Amazon-Simple-Queue-Service", fn="AW
              watch="Amazon-CloudWatch", xray="AWS-X-Ray", users="Amazon-Cognito", table="Amazon-DynamoDB", pipe="AWS-CodePipeline", build="AWS-CodeBuild",
              deploy="AWS-CodeDeploy", ecr="Amazon-Elastic-Container-Registry", fargate="AWS-Fargate", alb="Elastic-Load-Balancing", rds="Amazon-RDS",
              cdn="Amazon-CloudFront", ec2="Amazon-EC2", efs="Amazon-EFS", redis="Amazon-ElastiCache", backup="AWS-Backup", s3="Amazon-Simple-Storage-Service",
-             waf="AWS-WAF", cert="AWS-Certificate-Manager", scale="AWS-Auto-Scaling", dns="Amazon-Route-53", secret="AWS-Secrets-Manager")
+             waf="AWS-WAF", cert="AWS-Certificate-Manager", scale="AWS-Auto-Scaling", dns="Amazon-Route-53", secret="AWS-Secrets-Manager",
+             bedrock="Amazon-Bedrock", iam="AWS-Identity-and-Access-Management")
 
 
 def text(x, y, words, size=17, colour=INK, anchor="middle", weight=400, halo=True):
@@ -180,6 +181,20 @@ def service(kind, x, y, name, note=""):
     return icon(kind, x, y, name, size=84) + text(x, y + 88 + name.count("|") * 21, note, 16, GREY)
 
 
+def portfolio():
+    """This website: the pages come from S3, and questions go to the assistant. Matches infra/website.yaml and assistant/template.yaml."""
+    return [cloud(), person(75, 272, "Visitors"),
+        frame(690, 56, 400, 212, "Region: us-east-1 (N. Virginia)", TEAL, "Region_32", "7 5", "#0073bb"), frame(690, 288, 860, 250, "Region: eu-west-2 (London)", TEAL, "Region_32", "7 5", "#0073bb"),
+        arrow([(125, 280), (296, 280)]), label(126, 254, "Look up", 1), arrow([(384, 280), (506, 280)]), label(400, 254, "Open", 2),
+        arrow([(594, 280), (640, 280), (640, 156), (826, 156)]), label(708, 130, "Pages", 3), arrow([(640, 280), (640, 420), (826, 420)]), label(708, 394, "Ask", 4),
+        arrow([(914, 420), (1126, 420)]), label(926, 394, "Check the budget", 5), arrow([(870, 376), (870, 340), (1440, 340), (1440, 376)]), label(1120, 340, "Ask Claude", 6),
+        service("dns", 340, 280, "Amazon Route 53", "DNS"), service("cdn", 550, 280, "Amazon CloudFront", "CDN"), service("s3", 870, 156, "Amazon S3", "website, private"),
+        service("fn", 870, 420, "AWS Lambda", "checks every answer"), service("table", 1170, 420, "Amazon DynamoDB", "spending limits"), service("bedrock", 1440, 420, "Amazon Bedrock", "Claude, with guardrails"),
+        group(272, 562, 1278, 164, "Also built in"),
+        icon("cert", 330, 654, "Certificate Manager|HTTPS", "side", 60), icon("iam", 640, 654, "AWS IAM|releases with no stored keys", "side", 60),
+        icon("watch", 990, 654, "Amazon CloudWatch|dashboard and logs", "side", 60), icon("sns", 1310, 654, "Amazon SNS|emails me feedback", "side", 60)]
+
+
 def shop():
     """The main path runs left to right through the middle. The images and copies are extras around it."""
     return [cloud(), region(808, 330, "Region: eu-west-2 (London)"), region(1244, 330, "Region: eu-west-1 (Ireland)"),
@@ -212,5 +227,5 @@ def draw(name, parts, folder=SITE):
 
 
 if __name__ == "__main__":
-    for drawing in (orders, releases, api, wordpress, shop):
+    for drawing in (portfolio, orders, releases, api, wordpress, shop):
         draw(drawing.__name__, drawing())

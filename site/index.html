@@ -115,8 +115,11 @@
   <div id="works">
   <h2 id="work-h">Projects</h2><p class="says">Personal projects. The code is all public.</p>
   <div class="kinds" role="group" aria-label="Show projects by type"><button type="button" data-kind="" aria-pressed="true">All projects</button><button type="button" data-kind="ai" aria-pressed="false">AI</button><button type="button" data-kind="serverless" aria-pressed="false">Serverless</button><button type="button" data-kind="containers" aria-pressed="false">Containers</button><button type="button" data-kind="websites" aria-pressed="false">Websites</button></div>
-  <ul class="tiles">
+  <ul class="tiles stars">
     <li data-kinds="ai serverless"><div class="tile"><a href="#projects-streamdojo" aria-label="StreamDojo: AI video learning platform. An AI teaching assistant"><img src="tile-streamdojo.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Generative AI</small><p>An AI teaching assistant</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/streamdojo" target="_blank" rel="noopener" aria-label="StreamDojo on GitHub">GitHub</a></div></div></div><h3>StreamDojo: AI video learning platform</h3></li>
+    <li data-kinds="ai serverless websites"><div class="tile"><a href="#projects-portfolio" aria-label="This website: AI-powered portfolio. An AI assistant with checked answers and a spending limit"><img src="tile-portfolio.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Generative AI, security and cost</small><p>An AI assistant with checked answers and a spending limit</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/portfolio-website" target="_blank" rel="noopener" aria-label="This website on GitHub">GitHub</a></div></div></div><h3>This website: AI-powered portfolio</h3></li>
+  </ul>
+  <ul class="tiles rest">
     <li data-kinds="serverless"><div class="tile"><a href="#projects-orders" aria-label="Event-driven order platform: A failed step never loses an order"><img src="tile-orders.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Fault tolerance</small><p>A failed step never loses an order</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/project4-event-driven" target="_blank" rel="noopener" aria-label="Event-driven order platform on GitHub">GitHub</a></div></div></div><h3>Event-driven order platform</h3></li>
     <li data-kinds="containers"><div class="tile"><a href="#projects-releases" aria-label="Blue/green container platform: Every release tested before it goes live"><img src="tile-releases.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Containers</small><p>Every release tested before it goes live</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/project5-containers" target="_blank" rel="noopener" aria-label="Blue/green container platform on GitHub">GitHub</a></div></div></div><h3>Blue/green container platform</h3></li>
     <li data-kinds="serverless"><div class="tile"><a href="#projects-api" aria-label="Multi-region serverless API: Every order kept safe in two regions"><img src="tile-api.webp" width="1000" height="485" alt=""></a><div class="peek"><small>Serverless</small><p>Every order kept safe in two regions</p><div><span class="pill" aria-hidden="true">Open project</span><a class="pill" href="https://github.com/morithii/project3-serverless" target="_blank" rel="noopener" aria-label="Multi-region serverless API on GitHub">GitHub</a></div></div></div><h3>Multi-region serverless API</h3></li>
@@ -128,6 +131,11 @@
     <h2 id="work-streamdojo-h">StreamDojo: AI video learning platform</h2><p class="says">An AI teaching assistant that marks answers and shows its evidence.</p>
     <button type="button" class="plate" data-zoom="diagram-streamdojo-1.webp|Overview,diagram-streamdojo-2.webp|Video pipeline,diagram-streamdojo-3.webp|Events and operations,diagram-streamdojo-4.webp|DevSecOps pipeline" aria-label="Enlarge the StreamDojo diagram"><img src="diagram-streamdojo.webp" width="1800" height="873" loading="lazy" alt="Architecture diagram: visitors sign in with Cognito and use the site through CloudFront, API Gateway and Lambda, while uploads run through EventBridge, Step Functions, MediaConvert, Transcribe, Translate and Bedrock"></button>
     <p class="actions"><a class="btn main" href="#streamdojo">Read the case study</a><button class="btn" type="button" data-open="p-streamdojo">Try the marking</button><a class="btn" href="https://github.com/morithii/streamdojo" target="_blank" rel="noopener">View on GitHub</a></p>
+  </article>
+  <article class="job work" id="work-portfolio" aria-labelledby="work-portfolio-h" hidden>
+    <h2 id="work-portfolio-h">This website: AI-powered portfolio</h2><p class="says">Its AI assistant answers only from checked facts, on a fixed budget.</p>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the diagram of this website"><img src="diagram-portfolio.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: visitors reach CloudFront through Route 53. Pages come from a private S3 bucket. Questions go to Lambda in London, which checks the spending limits in DynamoDB, asks Claude on Amazon Bedrock with guardrails, and checks every answer. Also built in: an HTTPS certificate, releases with no stored keys, CloudWatch and feedback emails"></button>
+    <p class="actions"><a class="btn main" href="#ask">Ask the assistant</a><button class="btn" type="button" data-open="why-portfolio">What I chose</button><a class="btn" href="https://github.com/morithii/portfolio-website" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-orders" aria-labelledby="work-orders-h" hidden>
     <h2 id="work-orders-h">Event-driven order platform</h2><p class="says">If one step fails, the orders wait safely until it’s back.</p>
@@ -212,6 +220,13 @@
       <p id="status" role="status">All three servers are sharing the traffic.</p>
       <p class="note">A simplified simulation. Real replacements take minutes.</p>
     </div>
+</dialog>
+<dialog class="modal choice" id="why-portfolio" aria-labelledby="wt-portfolio">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h3 id="wt-portfolio">This website: AI-powered portfolio</h3>
+  <h4>What I chose</h4><p>The better AI model. One about 40 times cheaper answered 7 of 20 fair questions. This one answered 19.</p>
+  <h4>The trade-off</h4><p>Each question costs more, so spending is capped at $10 a month.</p>
+  <h4>The firewall</h4><p>I left out AWS WAF, because the assistant has its own limits. An attacker could use up the month’s questions, but not run up the bill.</p>
 </dialog>
 <dialog class="modal choice" id="why-orders" aria-labelledby="wt-orders">
   <form method="dialog"><button aria-label="Close">×</button></form>
