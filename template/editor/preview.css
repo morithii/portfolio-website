@@ -1,0 +1,3 @@
+/* Only in the editor's preview: no fading in after each change, and a hint that words can be selected */
+*, *::before, *::after { animation: none !important; transition: none !important; }
+main :is(h1, h2, h3, p, li, dt, dd, small, b, .ring, .plate):hover:not(:has(:is(h1, h2, h3, p, li, small, b, .plate):hover)) { outline: 2px dashed #7c8cff; outline-offset: 4px; cursor: pointer; }

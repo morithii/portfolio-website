@@ -211,423 +211,422 @@
       ]
     }
   ],
-  "experience": {
-    "now": [
-      {
-        "id": "gwepa",
-        "company": "GWEPA",
-        "job": "Solutions Architect, freelance",
-        "dates": "2026 to present",
-        "full_dates": "2026 to present",
-        "summary": "Designed the move to AWS, and now leading the build",
-        "logo": "logos/gwepa.webp",
-        "result": "Leading the build",
-        "result_text": "of GWEPA’s move to AWS, after designing it with the founder.",
-        "points": [
-          "Starting with a working prototype.",
-          "All of it is defined in Terraform.",
-          "Security checks are built into every release."
-        ],
-        "more": [
-          "The prototype covers self-service media delivery, downloads that unlock after payment, and automatic archiving.",
-          "In 2022, as a volunteer, I pitched AWS to the CEO and led eight AWS re/Start graduates on an early design."
-        ],
-        "tools": [
-          {
-            "icon": "s3",
-            "name": "S3"
-          },
-          {
-            "icon": "cloudfront",
-            "name": "CloudFront"
-          },
-          {
-            "icon": "apigateway",
-            "name": "API Gateway"
-          },
-          {
-            "icon": "lambda",
-            "name": "Lambda"
-          },
-          {
-            "icon": "dynamodb",
-            "name": "DynamoDB"
-          },
-          {
-            "icon": "waf",
-            "name": "WAF"
-          },
-          {
-            "icon": "ses",
-            "name": "SES"
-          },
-          {
-            "icon": "cloudwatch",
-            "name": "CloudWatch"
-          },
-          {
-            "icon": "terraform",
-            "name": "Terraform"
-          },
-          {
-            "icon": "github",
-            "name": "GitHub Actions"
-          },
-          {
-            "icon": "python",
-            "name": "Python"
-          }
-        ]
-      },
-      {
-        "id": "caretilt",
-        "company": "Caretilt",
-        "job": "DevSecOps Engineer, freelance",
-        "dates": "2024 to present",
-        "full_dates": "June 2024 to present",
-        "summary": "Won the CEO’s approval for a major upgrade",
-        "logo": "logos/caretilt.webp",
-        "result": "CEO approval",
-        "result_text": "for a major Rails upgrade, after I compared the options on cost and disruption.",
-        "points": [
-          "Run the releases for a social care platform.",
-          "Automated security checks run before anything ships.",
-          "Support monitoring and incident response."
-        ],
-        "more": [
-          "The other options were a move to AWS and a rebuild. I then tested the upgrade in staging.",
-          "Agreed a design that lets the CEO edit public pages, while the care portal stays behind sign-in."
-        ],
-        "tools": [
-          {
-            "icon": "rails",
-            "name": "Ruby on Rails"
-          },
-          {
-            "icon": "heroku",
-            "name": "Heroku"
-          },
-          {
-            "icon": "github",
-            "name": "GitHub Actions"
-          },
-          {
-            "icon": "twilio",
-            "name": "Twilio"
-          }
-        ]
-      },
-      {
-        "id": "lyfta",
-        "company": "Lyfta",
-        "job": "Solutions Architect, freelance",
-        "dates": "2022 to present",
-        "full_dates": "2022 to present",
-        "summary": "4,000 teachers expected, and no throttling seen",
-        "logo": "logos/lyfta.webp",
-        "result": "4,000 teachers",
-        "result_text": "expected at a worldwide event, with no throttling seen.",
-        "points": [
-          "Cut the cost of storing archived video by over 90%.",
-          "Subtitles in 20 minutes, down from four hours.",
-          "Made lessons play on slow school internet."
-        ],
-        "more": [
-          "Warmed up capacity before each region’s wave of Cognita’s Global Be Well Day.",
-          "Led the move to MediaConvert. Teachers complained less about playback.",
-          "Moved Lambda to Graviton: 20% cheaper and 19% faster.",
-          "Fixed the pipeline mistake behind a CloudFront cost spike, then set up budget alerts."
-        ],
-        "tools": [
-          {
-            "icon": "mediaconvert",
-            "name": "MediaConvert"
-          },
-          {
-            "icon": "transcribe",
-            "name": "Transcribe"
-          },
-          {
-            "icon": "translate",
-            "name": "Translate"
-          },
-          {
-            "icon": "lambda",
-            "name": "Lambda"
-          },
-          {
-            "icon": "cloudfront",
-            "name": "CloudFront"
-          },
-          {
-            "icon": "s3",
-            "name": "S3"
-          },
-          {
-            "icon": "glacier",
-            "name": "S3 Glacier"
-          },
-          {
-            "icon": "autoscaling",
-            "name": "Auto Scaling"
-          },
-          {
-            "icon": "cloudwatch",
-            "name": "CloudWatch"
-          },
-          {
-            "icon": "budgets",
-            "name": "Budgets"
-          },
-          {
-            "icon": "sns",
-            "name": "SNS"
-          },
-          {
-            "icon": "bigquery",
-            "name": "BigQuery"
-          }
-        ],
-        "see_also": {
-          "id": "devops",
-          "text": "My first role at Lyfta"
+  "experience": [
+    {
+      "id": "gwepa",
+      "company": "GWEPA",
+      "job": "Solutions Architect, freelance",
+      "dates": "2026 to present",
+      "now": true,
+      "full_dates": "2026 to present",
+      "summary": "Designed the move to AWS, and now leading the build",
+      "logo": "logos/gwepa.webp",
+      "result": "Leading the build",
+      "result_text": "of GWEPA’s move to AWS, after designing it with the founder.",
+      "points": [
+        "Starting with a working prototype.",
+        "All of it is defined in Terraform.",
+        "Security checks are built into every release."
+      ],
+      "more": [
+        "The prototype covers self-service media delivery, downloads that unlock after payment, and automatic archiving.",
+        "In 2022, as a volunteer, I pitched AWS to the CEO and led eight AWS re/Start graduates on an early design."
+      ],
+      "tools": [
+        {
+          "icon": "s3",
+          "name": "S3"
+        },
+        {
+          "icon": "cloudfront",
+          "name": "CloudFront"
+        },
+        {
+          "icon": "apigateway",
+          "name": "API Gateway"
+        },
+        {
+          "icon": "lambda",
+          "name": "Lambda"
+        },
+        {
+          "icon": "dynamodb",
+          "name": "DynamoDB"
+        },
+        {
+          "icon": "waf",
+          "name": "WAF"
+        },
+        {
+          "icon": "ses",
+          "name": "SES"
+        },
+        {
+          "icon": "cloudwatch",
+          "name": "CloudWatch"
+        },
+        {
+          "icon": "terraform",
+          "name": "Terraform"
+        },
+        {
+          "icon": "github",
+          "name": "GitHub Actions"
+        },
+        {
+          "icon": "python",
+          "name": "Python"
         }
-      }
-    ],
-    "before": [
-      {
-        "id": "restart",
-        "company": "Primed Talent UK",
-        "job": "AWS re/Start Instructor",
-        "dates": "2024 to 2025",
-        "full_dates": "October 2024 to December 2025",
-        "summary": "All but one learner graduated, across three cohorts",
-        "logo": "logos/primed-talent.webp",
-        "result": "All but one",
-        "result_text": "learner graduated, across three 16-week cohorts.",
-        "points": [
-          "Took people new to tech all the way to designing on AWS.",
-          "Prepared them for the AWS Cloud Practitioner exam."
-        ],
-        "more": [
-          "Started with IT basics and cloud fundamentals.",
-          "Taught networking, security, Python, infrastructure as code and Architecting on AWS."
-        ],
-        "tools": [
-          {
-            "icon": "ec2",
-            "name": "EC2"
-          },
-          {
-            "icon": "s3",
-            "name": "S3"
-          },
-          {
-            "icon": "vpc",
-            "name": "VPC"
-          },
-          {
-            "icon": "iam",
-            "name": "IAM"
-          },
-          {
-            "icon": "rds",
-            "name": "RDS"
-          },
-          {
-            "icon": "lambda",
-            "name": "Lambda"
-          },
-          {
-            "icon": "cloudformation",
-            "name": "CloudFormation"
-          },
-          {
-            "icon": "linux",
-            "name": "Linux"
-          },
-          {
-            "icon": "cloudwatch",
-            "name": "CloudWatch"
-          },
-          {
-            "icon": "python",
-            "name": "Python"
-          }
-        ],
-        "tools_title": "What I taught"
-      },
-      {
-        "id": "ons",
-        "company": "Office for National Statistics",
-        "job": "DevSecOps Engineer",
-        "dates": "2022 to 2024",
-        "full_dates": "April 2022 to January 2024",
-        "summary": "Built data flows for about 30,000 files a month",
-        "logo": "logos/ons.svg",
-        "result": "About 30,000",
-        "result_text": "files a month, through data flows I built.",
-        "points": [
-          "Led the evaluation of AWS options for moving data off local servers.",
-          "The move to AWS automated over half of the manual work.",
-          "Built daily reports on what every AWS account was spending."
-        ],
-        "more": [
-          "Matched each AWS account’s spending to its team.",
-          "Led a review of every S3 bucket, to choose the right storage and long-term archiving.",
-          "Used Splunk throughout as my main monitoring tool, alongside CloudWatch."
-        ],
-        "tools": [
-          {
-            "icon": "splunk",
-            "name": "Splunk"
-          },
-          {
-            "icon": "cloudwatch",
-            "name": "CloudWatch"
-          },
-          {
-            "icon": "nifi",
-            "name": "NiFi"
-          },
-          {
-            "icon": "airflow",
-            "name": "Airflow"
-          },
-          {
-            "icon": "lambda",
-            "name": "Lambda"
-          },
-          {
-            "icon": "fargate",
-            "name": "ECS Fargate"
-          },
-          {
-            "icon": "s3",
-            "name": "S3"
-          },
-          {
-            "icon": "eventbridge",
-            "name": "EventBridge"
-          },
-          {
-            "icon": "glue",
-            "name": "Glue"
-          },
-          {
-            "icon": "athena",
-            "name": "Athena"
-          },
-          {
-            "icon": "terraform",
-            "name": "Terraform"
-          },
-          {
-            "icon": "windows",
-            "name": "Windows Server"
-          },
-          {
-            "icon": "powershell",
-            "name": "PowerShell"
-          }
-        ]
-      },
-      {
+      ]
+    },
+    {
+      "id": "caretilt",
+      "company": "Caretilt",
+      "job": "DevSecOps Engineer, freelance",
+      "dates": "2024 to present",
+      "now": true,
+      "full_dates": "June 2024 to present",
+      "summary": "Won the CEO’s approval for a major upgrade",
+      "logo": "logos/caretilt.webp",
+      "result": "CEO approval",
+      "result_text": "for a major Rails upgrade, after I compared the options on cost and disruption.",
+      "points": [
+        "Run the releases for a social care platform.",
+        "Automated security checks run before anything ships.",
+        "Support monitoring and incident response."
+      ],
+      "more": [
+        "The other options were a move to AWS and a rebuild. I then tested the upgrade in staging.",
+        "Agreed a design that lets the CEO edit public pages, while the care portal stays behind sign-in."
+      ],
+      "tools": [
+        {
+          "icon": "rails",
+          "name": "Ruby on Rails"
+        },
+        {
+          "icon": "heroku",
+          "name": "Heroku"
+        },
+        {
+          "icon": "github",
+          "name": "GitHub Actions"
+        },
+        {
+          "icon": "twilio",
+          "name": "Twilio"
+        }
+      ]
+    },
+    {
+      "id": "lyfta",
+      "company": "Lyfta",
+      "job": "Solutions Architect, freelance",
+      "dates": "2022 to present",
+      "now": true,
+      "full_dates": "2022 to present",
+      "summary": "4,000 teachers expected, and no throttling seen",
+      "logo": "logos/lyfta.webp",
+      "result": "4,000 teachers",
+      "result_text": "expected at a worldwide event, with no throttling seen.",
+      "points": [
+        "Cut the cost of storing archived video by over 90%.",
+        "Subtitles in 20 minutes, down from four hours.",
+        "Made lessons play on slow school internet."
+      ],
+      "more": [
+        "Warmed up capacity before each region’s wave of Cognita’s Global Be Well Day.",
+        "Led the move to MediaConvert. Teachers complained less about playback.",
+        "Moved Lambda to Graviton: 20% cheaper and 19% faster.",
+        "Fixed the pipeline mistake behind a CloudFront cost spike, then set up budget alerts."
+      ],
+      "tools": [
+        {
+          "icon": "mediaconvert",
+          "name": "MediaConvert"
+        },
+        {
+          "icon": "transcribe",
+          "name": "Transcribe"
+        },
+        {
+          "icon": "translate",
+          "name": "Translate"
+        },
+        {
+          "icon": "lambda",
+          "name": "Lambda"
+        },
+        {
+          "icon": "cloudfront",
+          "name": "CloudFront"
+        },
+        {
+          "icon": "s3",
+          "name": "S3"
+        },
+        {
+          "icon": "glacier",
+          "name": "S3 Glacier"
+        },
+        {
+          "icon": "autoscaling",
+          "name": "Auto Scaling"
+        },
+        {
+          "icon": "cloudwatch",
+          "name": "CloudWatch"
+        },
+        {
+          "icon": "budgets",
+          "name": "Budgets"
+        },
+        {
+          "icon": "sns",
+          "name": "SNS"
+        },
+        {
+          "icon": "bigquery",
+          "name": "BigQuery"
+        }
+      ],
+      "see_also": {
         "id": "devops",
-        "company": "Lyfta, first role",
-        "job": "DevOps Engineer",
-        "dates": "2021 to 2022",
-        "full_dates": "September 2021 to March 2022",
-        "summary": "Moved all six engineers to secure sign-ins",
-        "logo": "logos/lyfta.webp",
-        "result": "6 engineers",
-        "result_text": "moved to their own secure sign-ins, with MFA.",
-        "points": [
-          "Spotted the root account in daily use, then secured it.",
-          "Set up the release pipeline with GitHub Actions."
-        ],
-        "more": [
-          "Senior leaders backed the security plan.",
-          "Built dashboards that showed which lessons were watched most."
-        ],
-        "tools": [
-          {
-            "icon": "iam",
-            "name": "IAM"
-          },
-          {
-            "icon": "github",
-            "name": "GitHub Actions"
-          },
-          {
-            "icon": "mediaconvert",
-            "name": "MediaConvert"
-          },
-          {
-            "icon": "transcoder",
-            "name": "Elastic Transcoder"
-          },
-          {
-            "icon": "cloudfront",
-            "name": "CloudFront"
-          },
-          {
-            "icon": "route53",
-            "name": "Route 53"
-          },
-          {
-            "icon": "s3",
-            "name": "S3"
-          },
-          {
-            "icon": "athena",
-            "name": "Athena"
-          },
-          {
-            "icon": "quicksight",
-            "name": "QuickSight"
-          }
-        ],
-        "see_also": {
-          "id": "lyfta",
-          "text": "My latest role at Lyfta"
-        }
-      },
-      {
-        "id": "cube19",
-        "company": "cube19",
-        "job": "Junior Onboarding Engineer",
-        "dates": "2021, now Bullhorn Analytics",
-        "full_dates": "April to September 2021",
-        "summary": "Cut client onboarding to about a week",
-        "logo": "logos/bullhorn.webp",
-        "result": "About a week",
-        "result_text": "to bring a client on board, down from one or two months.",
-        "points": [
-          "Brought recruitment agencies onto a data analytics platform.",
-          "Simplified the questionnaires and reordered the steps."
-        ],
-        "more": [
-          "Standardised how data fields were matched.",
-          "cube19 is now Bullhorn Analytics."
-        ],
-        "tools": [
-          {
-            "icon": "sql",
-            "name": "SQL"
-          },
-          {
-            "icon": "salesforce",
-            "name": "Salesforce"
-          },
-          {
-            "icon": "rest",
-            "name": "REST APIs"
-          }
-        ]
+        "text": "My first role at Lyfta"
       }
-    ]
-  },
+    },
+    {
+      "id": "restart",
+      "company": "Primed Talent UK",
+      "job": "AWS re/Start Instructor",
+      "dates": "2024 to 2025",
+      "full_dates": "October 2024 to December 2025",
+      "summary": "All but one learner graduated, across three cohorts",
+      "logo": "logos/primed-talent.webp",
+      "result": "All but one",
+      "result_text": "learner graduated, across three 16-week cohorts.",
+      "points": [
+        "Took people new to tech all the way to designing on AWS.",
+        "Prepared them for the AWS Cloud Practitioner exam."
+      ],
+      "more": [
+        "Started with IT basics and cloud fundamentals.",
+        "Taught networking, security, Python, infrastructure as code and Architecting on AWS."
+      ],
+      "tools": [
+        {
+          "icon": "ec2",
+          "name": "EC2"
+        },
+        {
+          "icon": "s3",
+          "name": "S3"
+        },
+        {
+          "icon": "vpc",
+          "name": "VPC"
+        },
+        {
+          "icon": "iam",
+          "name": "IAM"
+        },
+        {
+          "icon": "rds",
+          "name": "RDS"
+        },
+        {
+          "icon": "lambda",
+          "name": "Lambda"
+        },
+        {
+          "icon": "cloudformation",
+          "name": "CloudFormation"
+        },
+        {
+          "icon": "linux",
+          "name": "Linux"
+        },
+        {
+          "icon": "cloudwatch",
+          "name": "CloudWatch"
+        },
+        {
+          "icon": "python",
+          "name": "Python"
+        }
+      ],
+      "tools_title": "What I taught"
+    },
+    {
+      "id": "ons",
+      "company": "Office for National Statistics",
+      "job": "DevSecOps Engineer",
+      "dates": "2022 to 2024",
+      "full_dates": "April 2022 to January 2024",
+      "summary": "Built data flows for about 30,000 files a month",
+      "logo": "logos/ons.svg",
+      "result": "About 30,000",
+      "result_text": "files a month, through data flows I built.",
+      "points": [
+        "Led the evaluation of AWS options for moving data off local servers.",
+        "The move to AWS automated over half of the manual work.",
+        "Built daily reports on what every AWS account was spending."
+      ],
+      "more": [
+        "Matched each AWS account’s spending to its team.",
+        "Led a review of every S3 bucket, to choose the right storage and long-term archiving.",
+        "Used Splunk throughout as my main monitoring tool, alongside CloudWatch."
+      ],
+      "tools": [
+        {
+          "icon": "splunk",
+          "name": "Splunk"
+        },
+        {
+          "icon": "cloudwatch",
+          "name": "CloudWatch"
+        },
+        {
+          "icon": "nifi",
+          "name": "NiFi"
+        },
+        {
+          "icon": "airflow",
+          "name": "Airflow"
+        },
+        {
+          "icon": "lambda",
+          "name": "Lambda"
+        },
+        {
+          "icon": "fargate",
+          "name": "ECS Fargate"
+        },
+        {
+          "icon": "s3",
+          "name": "S3"
+        },
+        {
+          "icon": "eventbridge",
+          "name": "EventBridge"
+        },
+        {
+          "icon": "glue",
+          "name": "Glue"
+        },
+        {
+          "icon": "athena",
+          "name": "Athena"
+        },
+        {
+          "icon": "terraform",
+          "name": "Terraform"
+        },
+        {
+          "icon": "windows",
+          "name": "Windows Server"
+        },
+        {
+          "icon": "powershell",
+          "name": "PowerShell"
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "company": "Lyfta, first role",
+      "job": "DevOps Engineer",
+      "dates": "2021 to 2022",
+      "full_dates": "September 2021 to March 2022",
+      "summary": "Moved all six engineers to secure sign-ins",
+      "logo": "logos/lyfta.webp",
+      "result": "6 engineers",
+      "result_text": "moved to their own secure sign-ins, with MFA.",
+      "points": [
+        "Spotted the root account in daily use, then secured it.",
+        "Set up the release pipeline with GitHub Actions."
+      ],
+      "more": [
+        "Senior leaders backed the security plan.",
+        "Built dashboards that showed which lessons were watched most."
+      ],
+      "tools": [
+        {
+          "icon": "iam",
+          "name": "IAM"
+        },
+        {
+          "icon": "github",
+          "name": "GitHub Actions"
+        },
+        {
+          "icon": "mediaconvert",
+          "name": "MediaConvert"
+        },
+        {
+          "icon": "transcoder",
+          "name": "Elastic Transcoder"
+        },
+        {
+          "icon": "cloudfront",
+          "name": "CloudFront"
+        },
+        {
+          "icon": "route53",
+          "name": "Route 53"
+        },
+        {
+          "icon": "s3",
+          "name": "S3"
+        },
+        {
+          "icon": "athena",
+          "name": "Athena"
+        },
+        {
+          "icon": "quicksight",
+          "name": "QuickSight"
+        }
+      ],
+      "see_also": {
+        "id": "lyfta",
+        "text": "My latest role at Lyfta"
+      }
+    },
+    {
+      "id": "cube19",
+      "company": "cube19",
+      "job": "Junior Onboarding Engineer",
+      "dates": "2021, now Bullhorn Analytics",
+      "full_dates": "April to September 2021",
+      "summary": "Cut client onboarding to about a week",
+      "logo": "logos/bullhorn.webp",
+      "result": "About a week",
+      "result_text": "to bring a client on board, down from one or two months.",
+      "points": [
+        "Brought recruitment agencies onto a data analytics platform.",
+        "Simplified the questionnaires and reordered the steps."
+      ],
+      "more": [
+        "Standardised how data fields were matched.",
+        "cube19 is now Bullhorn Analytics."
+      ],
+      "tools": [
+        {
+          "icon": "sql",
+          "name": "SQL"
+        },
+        {
+          "icon": "salesforce",
+          "name": "Salesforce"
+        },
+        {
+          "icon": "rest",
+          "name": "REST APIs"
+        }
+      ]
+    }
+  ],
   "certificates": [
     {
       "title": "Solutions Architect – Associate",

@@ -1,28 +1,33 @@
 # Cloud Club portfolio template
 
-Builds a portfolio website from one content file, in the same design as [morithi.cloudclub.io](https://morithi.cloudclub.io). It is the first step towards Cloud Club members making their own.
+Make a portfolio website in the same design as [morithi.cloudclub.io](https://morithi.cloudclub.io), without writing any code.
 
-## Make a site
+## Make your site
 
-1. Copy `example/content.json` into a new folder, and change the words.
-2. Put your pictures and CV in the same folder.
-3. Build it into an empty folder, then look at it:
+Open the editor, fill in the boxes on the left, and watch your site change on the right. You can also select something on the site to edit it.
+
+- **Everything is editable:** photo, highlights, LinkedIn, GitHub, CV, projects, experience, skills, certificates, hobbies and your contact message.
+- **Leave out what you don't need.** An empty part doesn't appear on your site.
+- **No photo?** Your initials are used.
+- **No architecture diagram?** Choose your tools in order, and a simple diagram is drawn.
+- **Your work stays in your browser** until you download it. Select **Finish** to see what's missing and save your file.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org). There is nothing else to install.
 
 ```bash
-python3 template/build.py my-folder/content.json my-site
-python3 -m http.server -d my-site 8001
+node template/build.js --editor my-editor
+python3 -m http.server -d my-editor 8001
 ```
 
-If something is missing or too long, the builder lists every mistake in plain words and builds nothing.
+Then open http://127.0.0.1:8001. To turn a downloaded file into a website:
 
-## What you need
-
-- **Only the basics are required:** name, role, place, what you focus on, a LinkedIn link and a contact message. A page with nothing in it is left out, and so is its place in the menu.
-- **No photo?** Your initials are used.
-- **No architecture diagram?** List the tools in order as a `flow`, and a simple diagram is drawn. Add `"visitors": false` for something that runs by itself.
-- **Icons** are the file names in `site/icons`, without the ending.
-- **Pictures** are WebP, PNG or JPG, up to 2 MB each.
+```bash
+node template/build.js alex-portfolio.json my-site
+python3 -m http.server -d my-site 8002
+```
 
 ## Not included yet
 
-The AI assistant, the project demos and the case study belong to Morithi's own site. Sign-up, publishing and payments are later stages.
+The AI assistant, project demos and case study belong to Morithi's own site. Sign-up, publishing and payments are later stages.

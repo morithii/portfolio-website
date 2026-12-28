@@ -1,7 +1,4 @@
 {
-  "address": "https://example.com/",
-  "title": "Alex Sample, Junior Cloud Engineer in Leeds",
-  "description": "A made-up person, used to test the Cloud Club portfolio template.",
   "person": {
     "name": "Alex Sample",
     "role": "Junior Cloud Engineer",
@@ -21,10 +18,6 @@
       }
     ]
   },
-  "project_types": [
-    "Serverless",
-    "Websites"
-  ],
   "projects": [
     {
       "id": "recipes",
@@ -124,67 +117,64 @@
       "code": "https://github.com/example/garden"
     }
   ],
-  "experience": {
-    "now": [
-      {
-        "id": "harbour",
-        "company": "Harbour Books",
-        "job": "Junior Cloud Engineer",
-        "dates": "2026 to present",
-        "summary": "Cut the time to release from a day to an hour",
-        "result": "One hour",
-        "result_text": "to release a change, down from a full day.",
-        "points": [
-          "Set up the first automated release pipeline.",
-          "Wrote the guide the whole team now follows."
-        ],
-        "more": [
-          "Moved image storage to S3."
-        ],
-        "tools": [
-          {
-            "icon": "s3",
-            "name": "S3"
-          },
-          {
-            "icon": "github",
-            "name": "GitHub Actions"
-          },
-          {
-            "icon": "cloudwatch",
-            "name": "CloudWatch"
-          }
-        ]
-      }
-    ],
-    "before": [
-      {
-        "id": "cafe",
-        "company": "Corner Café",
-        "job": "Shift manager",
-        "dates": "2022 to 2025",
-        "summary": "Trained every new starter",
-        "result": "12 people",
-        "result_text": "trained, and most stayed over a year.",
-        "points": [
-          "Ran a busy team under pressure.",
-          "Replaced paper rotas with a shared calendar."
-        ]
-      },
-      {
-        "id": "council",
-        "company": "City Library",
-        "job": "Volunteer digital helper",
-        "dates": "2021 to 2022",
-        "summary": "Helped people get online",
-        "result": "Every week",
-        "result_text": "I helped older visitors get online with confidence.",
-        "points": [
-          "Explained technology in plain English."
-        ]
-      }
-    ]
-  },
+  "experience": [
+    {
+      "id": "harbour",
+      "company": "Harbour Books",
+      "job": "Junior Cloud Engineer",
+      "dates": "2026 to present",
+      "now": true,
+      "summary": "Cut the time to release from a day to an hour",
+      "result": "One hour",
+      "result_text": "to release a change, down from a full day.",
+      "points": [
+        "Set up the first automated release pipeline.",
+        "Wrote the guide the whole team now follows."
+      ],
+      "more": [
+        "Moved image storage to S3."
+      ],
+      "tools": [
+        {
+          "icon": "s3",
+          "name": "S3"
+        },
+        {
+          "icon": "github",
+          "name": "GitHub Actions"
+        },
+        {
+          "icon": "cloudwatch",
+          "name": "CloudWatch"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "company": "Corner Café",
+      "job": "Shift manager",
+      "dates": "2022 to 2025",
+      "summary": "Trained every new starter",
+      "result": "12 people",
+      "result_text": "trained, and most stayed over a year.",
+      "points": [
+        "Ran a busy team under pressure.",
+        "Replaced paper rotas with a shared calendar."
+      ]
+    },
+    {
+      "id": "council",
+      "company": "City Library",
+      "job": "Volunteer digital helper",
+      "dates": "2021 to 2022",
+      "summary": "Helped people get online",
+      "result": "Every week",
+      "result_text": "I helped older visitors get online with confidence.",
+      "points": [
+        "Explained technology in plain English."
+      ]
+    }
+  ],
   "certificates": [
     {
       "title": "Cloud Practitioner",

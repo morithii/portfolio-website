@@ -63,16 +63,20 @@ The website and assistant stacks depend on each other: `deploy.sh` reads the web
 
 ## Cloud Club template
 
-`template/` builds a portfolio for someone else in this design. It isn't deployed, and the live site isn't built from it.
+`template/` lets someone else make a portfolio in this design: an editor to fill in, and a builder that turns the file it saves into a website. It isn't deployed, and the live site isn't built from it. It needs Node but no packages.
 
 ```bash
-python3 template/build.py template/example/content.json /tmp/example    # a made-up member's site, into an empty folder
-python3 -m unittest discover template/tests                             # no AWS needed; not in the pipeline yet
+node template/build.js --editor /tmp/editor                          # the editor, into an empty folder; serve it with http.server
+node template/build.js template/example/content.json /tmp/example    # a made-up member's site; add an https:// address for the live one
+node --test template/tests/*.test.js                                 # not in the pipeline yet
 ```
 
-- `build.py` holds the HTML. The styles, scripts, icons and logo are copied from `site/`, so `site.js` and `pages.js` must work without the assistant and case study pages. A built site lists its pages in `data-pages` on `<html>`.
-- `morithi.json` is this site's content in the template's form. The tests build it and compare it with `site/index.html`, so after changing a page here, change `morithi.json` (words) or `build.py` (design) to match.
-- Content is untrusted: `SHAPE` lists everything allowed, every word is escaped, and SVG uploads are refused because they can hold scripts.
+- `fields.js` lists everything a member can fill in, with its limits. The editor draws its forms from it and `check()` uses it, so a new field goes there and in `render.js`, and nowhere else.
+- `render.js` makes the pages. The editor's preview and `build.js` both run it, so the preview is the real site. `draft.js` handles unfinished work: `clean()` tidies it, and `complete()` fills the gaps with examples for the preview.
+- The styles, scripts, icons and logo are copied from `site/`, so `site.js` and `pages.js` must work without the assistant and case study pages. A built site lists its pages in `data-pages` on `<html>`.
+- `morithi.json` is this site's content in the template's form. The tests build it and compare it with `site/index.html`, so after changing a page here, change `morithi.json` (words) or `render.js` (design) to match.
+- Content is untrusted: every word is escaped, only listed fields are kept, links must be https, and SVG uploads are refused because they can hold scripts. The editor redraws pictures, which also removes where a photo was taken.
+- The editor sends nothing anywhere: work is kept in the browser (IndexedDB) until it's downloaded. It shows the preview in a frame, so when it's hosted its policy needs `frame-src 'self'`, `frame-ancestors 'self'` and `img-src 'self' data: blob:`.
 
 ## Assistant architecture
 

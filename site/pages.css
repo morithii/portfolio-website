@@ -213,7 +213,7 @@ main { position: relative; } #back { position: absolute; z-index: 5; top: 12px; 
 @media (prefers-reduced-motion: reduce) { .tile, .peek, .tiles li { transition: none; animation: none; } .tile:hover { transform: none; } }
 .says { margin-top: 8px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.4; color: var(--soft); text-wrap: balance; }
 .work .plate { width: auto; max-width: 100%; margin: clamp(14px, 2.8vh, 28px) 0; padding: 10px; border: 0; border-radius: 14px; background: #fff; cursor: zoom-in; }
-.work .plate img { display: block; width: auto; height: auto; max-width: min(1100px, 100%); max-height: calc(100dvh - 370px); }
+.work .plate img { display: block; margin-inline: auto; width: auto; height: auto; max-width: min(1100px, 100%); max-height: calc(100dvh - 370px); }
 .work .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .choice { width: min(560px, 100vw - 32px); } .choice h4 { margin-top: 22px; font-size: 16px; font-weight: 600; color: var(--link); } .choice p { margin-top: 4px; font-size: 19px; line-height: 1.45; }
 /* The case study: one idea on each screen */

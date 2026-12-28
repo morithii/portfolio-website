@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-look="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Make your portfolio, Cloud Club</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="editor.css">
+<script type="module" src="editor.js"></script>
+</head>
+<body>
+<header class="head">
+  <p class="name"><b>Cloud Club</b><span>Make your portfolio</span></p>
+  <p id="saved" role="status"></p>
+  <button class="btn small-btn" type="button" id="more" aria-haspopup="dialog">Options</button>
+  <button class="btn main small-btn" type="button" id="finish">Finish</button>
+</header>
+<main>
+  <div class="edit" id="edit">
+    <nav id="sections" aria-label="Parts of your site"></nav>
+    <form id="form" autocomplete="off" novalidate></form>
+  </div>
+  <section class="look" id="look" aria-label="Preview">
+    <div class="sizes" role="group" aria-label="Preview size"><button type="button" data-size="1280" aria-pressed="true">Computer</button><button type="button" data-size="390" aria-pressed="false">Phone</button></div>
+    <div id="stage"></div>
+  </section>
+</main>
+<button class="btn main" type="button" id="swap">See my site</button>
+<div id="note" role="status" hidden><span></span><button type="button">Undo</button></div>
+
+<dialog class="modal" id="options" aria-labelledby="options-h"><form method="dialog"><button aria-label="Close">×</button></form>
+  <h3 id="options-h">Options</h3>
+  <p class="soft">Your work is saved in this browser as you type.</p>
+  <div class="choices">
+    <button class="btn" type="button" id="open">Open a saved file</button>
+    <button class="btn" type="button" id="example">See a finished example</button>
+    <button class="btn" type="button" id="blank">Start again</button>
+  </div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</dialog>
+
+<dialog class="modal" id="sure" aria-labelledby="sure-h"><form method="dialog"><button aria-label="Close">×</button></form>
+  <h3 id="sure-h">Replace what’s here?</h3>
+  <p class="soft">Everything you’ve written will be replaced. Download a copy first if you want to keep it.</p>
+  <div class="actions"><button class="btn" type="button" id="keep">Download a copy</button><button class="btn main" type="button" id="replace">Replace it</button></div>
+</dialog>
+
+<dialog class="modal" id="done" aria-labelledby="done-h"><form method="dialog"><button aria-label="Close">×</button></form><h3 id="done-h"></h3><div id="done-body"></div></dialog>
+<noscript><p>The editor needs JavaScript.</p></noscript>
+</body>
+</html>
