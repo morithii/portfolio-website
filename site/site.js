@@ -1,7 +1,7 @@
 /* Theme switch, menu, section highlight, way back, diagrams and pop-ups */
 {
   const $ = id => document.getElementById(id);
-  const root = document.documentElement;
+  const root = document.documentElement, owner = document.querySelector('.brand b').textContent;
 
   // Dark is the default. If someone picks light, remember it for next time.
   // data-look is this page's own attribute, so an app showing the page can't undo the choice
@@ -27,27 +27,28 @@
 
   // Mark the current page in the menu, name it in the browser tab, and tell screen readers
   const links = [...$('nav').querySelectorAll('a')], name = document.title;
+  const above = links.some(a => a.hash === '#experience') ? 'experience' : 'home';     // the page that leads to Certifications
   const arrive = moved => {
-    const at = root.dataset.at, group = ['job', 'attack'].includes(at) ? 'ask' : at === 'certificates' ? 'experience' : at === 'streamdojo' ? 'projects' : at;   // some pages belong to another
+    const at = root.dataset.at, group = ['job', 'attack'].includes(at) ? 'ask' : at === 'certificates' && above !== 'home' ? above : at === 'streamdojo' ? 'projects' : at;   // some pages belong to another
     for (const a of links) {
       const here = a.hash === '#' + group;
       a.toggleAttribute('data-on', here);
       here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-      if (here) document.title = at === 'home' ? name : a.textContent + ', Morithi Makgoba';
+      if (here) document.title = at === 'home' ? name : `${a.textContent}, ${owner}`;
     }
     if (moved && !document.querySelector('dialog[open]')) { const page = $(at); page.tabIndex = -1; page.focus({ preventScroll: true }); }
   };
   // Some pages show one part at a time, named after the hyphen: #experience-lyfta, #projects-shop, #streamdojo-cost.
   // Experience and Projects start with a list. The case study starts with its first part
-  const PARTS = { experience: ['role-', 'jobs'], projects: ['work-', 'works'], streamdojo: ['case-'] };
+  const PARTS = { __proto__: null, experience: ['role-', 'jobs'], projects: ['work-', 'works'], streamdojo: ['case-'] };
   const parts = [...document.querySelectorAll('.job')];
   const showPart = () => {
     const [page, id] = location.hash.slice(1).split('-'), [start, list] = PARTS[page] || [];
     const part = start && (parts.find(o => o.id === start + id) || (list ? undefined : parts.find(o => o.id === start + 'problem')));
     parts.forEach(o => { o.hidden = o !== part; });
-    for (const [, l] of Object.values(PARTS)) if (l) $(l).hidden = !!part && l === list;
-    for (const a of $('case-nav').children) part && a.hash === '#streamdojo-' + part.id.slice(5) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-    if (part) document.title = `${list ? part.querySelector('h2').textContent : 'StreamDojo case study'}, Morithi Makgoba`;
+    for (const [, l] of Object.values(PARTS)) if (l && $(l)) $(l).hidden = !!part && l === list;
+    for (const a of $('case-nav')?.children || []) part && a.hash === '#streamdojo-' + part.id.slice(5) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    if (part) document.title = `${list ? part.querySelector('h2').textContent : $('case-h').textContent + ' case study'}, ${owner}`;
   };
   // The way back: every page except Home links to the page before it. Opened directly, it links to the page above it
   const trail = [], NAMES = { attack: 'Test the security', certificates: 'Certifications', streamdojo: 'Case study', contact: 'Get in touch' };
@@ -58,11 +59,11 @@
     const next = place();
     if (now && next !== now) trail.at(-1) === next ? trail.pop() : trail.push(now);
     now = next;
-    const to = trail.at(-1) || (now === 'certificates' ? 'experience' : now === 'streamdojo' ? 'projects-streamdojo' : now.includes('-') ? now.split('-')[0] : now === 'attack' ? 'ask' : 'home');
+    const to = trail.at(-1) || (now === 'certificates' ? above : now === 'streamdojo' ? 'projects-streamdojo' : now.includes('-') ? now.split('-')[0] : now === 'attack' ? 'ask' : 'home');
     $('back').hidden = now === 'home';
     $('back').firstElementChild.hash = to;
     // Stands out when it leads back to a session that is still going
-    $('back').classList.toggle('resume', to === 'ask' && now !== 'ask' && !$('ask').matches('[data-new], [data-step=done]'));
+    $('back').classList.toggle('resume', to === 'ask' && now !== 'ask' && !$('ask')?.matches('[data-new], [data-step=done]'));
     $('back').firstElementChild.textContent = 'Back to ' + called(to);
   };
   const here = moved => { arrive(moved); showPart(); wayBack(); };
@@ -73,7 +74,7 @@
   const kinds = [...document.querySelectorAll('.kinds button')];
   for (const b of kinds) b.onclick = () => {
     for (const k of kinds) k.setAttribute('aria-pressed', k === b);
-    for (const t of document.querySelectorAll('.tiles li')) t.hidden = !!b.dataset.kind && !t.dataset.kinds.split(' ').includes(b.dataset.kind);
+    for (const t of document.querySelectorAll('#works li')) t.hidden = !!b.dataset.kind && !t.dataset.kinds.split(' ').includes(b.dataset.kind);
   };
 
   // Select a diagram to see it large. A project with several diagrams gets a button for each

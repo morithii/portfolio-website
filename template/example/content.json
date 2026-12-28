@@ -1,0 +1,247 @@
+{
+  "address": "https://example.com/",
+  "title": "Alex Sample, Junior Cloud Engineer in Leeds",
+  "description": "A made-up person, used to test the Cloud Club portfolio template.",
+  "person": {
+    "name": "Alex Sample",
+    "role": "Junior Cloud Engineer",
+    "place": "Leeds",
+    "available": "Available now",
+    "focus": "Serverless, automation and helpful documentation",
+    "linkedin": "https://www.linkedin.com/in/example",
+    "github": "https://github.com/example",
+    "highlights": [
+      {
+        "title": "Automate",
+        "text": "the boring parts"
+      },
+      {
+        "title": "1 year",
+        "text": "in cloud"
+      }
+    ]
+  },
+  "project_types": [
+    "Serverless",
+    "Websites"
+  ],
+  "projects": [
+    {
+      "id": "recipes",
+      "title": "Family recipe finder",
+      "topic": "Serverless",
+      "summary": "Find a recipe from what’s in the fridge",
+      "text": "Type in what you have, and it suggests what to cook.",
+      "types": [
+        "Serverless"
+      ],
+      "main": true,
+      "flow": [
+        {
+          "icon": "cloudfront",
+          "name": "CloudFront"
+        },
+        {
+          "icon": "apigateway",
+          "name": "API Gateway"
+        },
+        {
+          "icon": "lambda",
+          "name": "Lambda"
+        },
+        {
+          "icon": "dynamodb",
+          "name": "DynamoDB"
+        }
+      ],
+      "code": "https://github.com/example/recipes",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "Lambda, because my family only looks up recipes a few times a day."
+        },
+        {
+          "title": "The trade-off",
+          "text": "The first search of the day is a little slower."
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "title": "Clinic reminder service",
+      "topic": "Automation",
+      "summary": "Fewer missed appointments",
+      "text": "Sends a reminder the day before each appointment.",
+      "types": [
+        "Serverless"
+      ],
+      "flow": [
+        {
+          "icon": "eventbridge",
+          "name": "EventBridge schedule"
+        },
+        {
+          "icon": "lambda",
+          "name": "Lambda"
+        },
+        {
+          "icon": "sns",
+          "name": "SNS"
+        }
+      ],
+      "code": "https://github.com/example/clinic",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "A daily schedule, because reminders don’t need to be instant."
+        }
+      ],
+      "visitors": false
+    },
+    {
+      "id": "garden",
+      "title": "Community garden website",
+      "topic": "Content delivery",
+      "summary": "A fast site that costs pennies",
+      "text": "Opening times, events and photos for a local garden.",
+      "types": [
+        "Websites"
+      ],
+      "flow": [
+        {
+          "icon": "route53",
+          "name": "Route 53"
+        },
+        {
+          "icon": "cloudfront",
+          "name": "CloudFront"
+        },
+        {
+          "icon": "s3",
+          "name": "Amazon S3"
+        }
+      ],
+      "code": "https://github.com/example/garden"
+    }
+  ],
+  "experience": {
+    "now": [
+      {
+        "id": "harbour",
+        "company": "Harbour Books",
+        "job": "Junior Cloud Engineer",
+        "dates": "2026 to present",
+        "summary": "Cut the time to release from a day to an hour",
+        "result": "One hour",
+        "result_text": "to release a change, down from a full day.",
+        "points": [
+          "Set up the first automated release pipeline.",
+          "Wrote the guide the whole team now follows."
+        ],
+        "more": [
+          "Moved image storage to S3."
+        ],
+        "tools": [
+          {
+            "icon": "s3",
+            "name": "S3"
+          },
+          {
+            "icon": "github",
+            "name": "GitHub Actions"
+          },
+          {
+            "icon": "cloudwatch",
+            "name": "CloudWatch"
+          }
+        ]
+      }
+    ],
+    "before": [
+      {
+        "id": "cafe",
+        "company": "Corner Café",
+        "job": "Shift manager",
+        "dates": "2022 to 2025",
+        "summary": "Trained every new starter",
+        "result": "12 people",
+        "result_text": "trained, and most stayed over a year.",
+        "points": [
+          "Ran a busy team under pressure.",
+          "Replaced paper rotas with a shared calendar."
+        ]
+      },
+      {
+        "id": "council",
+        "company": "City Library",
+        "job": "Volunteer digital helper",
+        "dates": "2021 to 2022",
+        "summary": "Helped people get online",
+        "result": "Every week",
+        "result_text": "I helped older visitors get online with confidence.",
+        "points": [
+          "Explained technology in plain English."
+        ]
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "title": "Cloud Practitioner",
+      "badge": "cloud"
+    },
+    {
+      "title": "Cloud bootcamp",
+      "text": "2025",
+      "badge": "study"
+    }
+  ],
+  "skills": [
+    {
+      "area": "Serverless",
+      "tools": [
+        {
+          "icon": "lambda",
+          "name": "Lambda",
+          "says": "It runs the search behind my recipe finder.",
+          "where": "Used in my own projects"
+        },
+        {
+          "icon": "dynamodb",
+          "name": "DynamoDB",
+          "says": "It stores the recipes, so there’s no database server to look after.",
+          "where": "Used in my own projects"
+        }
+      ]
+    },
+    {
+      "area": "Build and release",
+      "tools": [
+        {
+          "icon": "github",
+          "name": "GitHub Actions",
+          "says": "I set up our first release pipeline with it.",
+          "where": "Used at Harbour Books and in my own projects"
+        },
+        {
+          "icon": "cloudformation",
+          "name": "CloudFormation",
+          "says": "It builds each of my projects from code.",
+          "where": "Used in my own projects"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Looking for a cloud engineer?",
+    "text": "I’m available now. Send me a message.",
+    "about": [
+      "I managed a café before I moved into tech. It taught me to stay calm, and to explain things clearly.",
+      "I learn best by building something people will use."
+    ],
+    "facts": [
+      "Based in Leeds. Remote or hybrid.",
+      "A made-up person, used to test this template."
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+/* Only for sites built from the template. Rows that aren't full sit in the middle, instead of leaving a gap on one side */
+#jobs .few, #hobbies .few { display: flex; flex-wrap: wrap; justify-content: center; }
+.few li { width: calc((100% - 48px) / 3); }
+.role .logo > .i { width: 60%; height: 60%; margin: auto; color: #52525b; }
+.made { margin-top: 22px; font-size: 15px; }
+@media (max-width: 860px) { #hobbies .few li { width: calc((100% - 16px) / 2); } }
+@media (max-width: 760px) { #jobs .few li { width: calc((100% - 16px) / 2); } }
+@media (max-width: 600px) { #jobs .few li, #hobbies .few li { width: 100%; } }

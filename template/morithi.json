@@ -1,0 +1,944 @@
+{
+  "address": "https://morithi.cloudclub.io/",
+  "title": "Morithi Makgoba, AWS Solutions Architect in London",
+  "description": "AWS Solutions Architect in London. Resilient, secure and cost-aware cloud systems for education, government and social care.",
+  "share_image": "share.jpg",
+  "person": {
+    "name": "Morithi Makgoba",
+    "role": "AWS Solutions Architect",
+    "place": "London",
+    "available": "Available from February 2027",
+    "focus": "Serverless and event-driven architecture, DevSecOps",
+    "photo": "photo.jpg",
+    "cv": "morithi-makgoba-cv.pdf",
+    "linkedin": "https://www.linkedin.com/in/morithi",
+    "github": "https://github.com/morithii",
+    "highlights": [
+      {
+        "title": "Shift left",
+        "text": "security from the start"
+      },
+      {
+        "title": "5 years",
+        "text": "in cloud"
+      }
+    ]
+  },
+  "project_types": [
+    "AI",
+    "Serverless",
+    "Containers",
+    "Websites"
+  ],
+  "projects": [
+    {
+      "id": "streamdojo",
+      "title": "StreamDojo: AI video learning platform",
+      "topic": "Generative AI",
+      "summary": "An AI teaching assistant",
+      "text": "An AI teaching assistant that marks answers and shows its evidence.",
+      "types": [
+        "AI",
+        "Serverless"
+      ],
+      "main": true,
+      "tile": "tile-streamdojo.webp",
+      "diagram": "diagram-streamdojo.webp",
+      "alt": "Architecture diagram: visitors sign in with Cognito and use the site through CloudFront, API Gateway and Lambda, while uploads run through EventBridge, Step Functions, MediaConvert, Transcribe, Translate and Bedrock",
+      "code": "https://github.com/morithii/streamdojo"
+    },
+    {
+      "id": "portfolio",
+      "title": "This website: AI-powered portfolio",
+      "topic": "Generative AI, security and cost",
+      "summary": "An AI assistant with checked answers and a spending limit",
+      "text": "Its AI assistant answers only from checked facts, on a fixed budget.",
+      "types": [
+        "AI",
+        "Serverless",
+        "Websites"
+      ],
+      "main": true,
+      "tile": "tile-portfolio.webp",
+      "diagram": "diagram-portfolio.webp",
+      "alt": "Architecture diagram: visitors reach CloudFront through Route 53. Pages come from a private S3 bucket. Questions go to Lambda in London, which checks the spending limits in DynamoDB, asks Claude on Amazon Bedrock with guardrails, and checks every answer. Also built in: an HTTPS certificate, releases with no stored keys, CloudWatch and feedback emails",
+      "code": "https://github.com/morithii/portfolio-website",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "The better AI model. One about 40 times cheaper answered 7 of 20 fair questions. This one answered 19."
+        },
+        {
+          "title": "The trade-off",
+          "text": "Each question costs more, so spending is capped at $10 a month."
+        },
+        {
+          "title": "The firewall",
+          "text": "I left out AWS WAF, because the assistant has its own limits. An attacker could use up the month’s questions, but not run up the bill."
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "Event-driven order platform",
+      "topic": "Fault tolerance",
+      "summary": "A failed step never loses an order",
+      "text": "If one step fails, the orders wait safely until it’s back.",
+      "types": [
+        "Serverless"
+      ],
+      "tile": "tile-orders.webp",
+      "diagram": "diagram-orders.webp",
+      "alt": "Architecture diagram: orders go through API Gateway into an SQS queue. Lambda saves them to DynamoDB and tells EventBridge, which sends an email and passes each order to a second queue, where another Lambda fulfils it. Also built in: sign-in with Cognito, dead-letter queues for orders that fail three times, CloudWatch alarms and X-Ray tracing",
+      "code": "https://github.com/morithii/project4-event-driven",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "A queue comes first. If a later step fails, orders wait there instead of getting lost."
+        },
+        {
+          "title": "The trade-off",
+          "text": "The customer’s order is accepted straight away, but finished a moment later."
+        }
+      ]
+    },
+    {
+      "id": "releases",
+      "title": "Blue/green container platform",
+      "topic": "Containers",
+      "summary": "Every release tested before it goes live",
+      "text": "Each new version is tested beside the old one before customers see it.",
+      "types": [
+        "Containers"
+      ],
+      "tile": "tile-releases.webp",
+      "diagram": "diagram-releases.webp",
+      "alt": "Architecture diagram: a push to GitHub starts CodePipeline. CodeBuild stores a new image in ECR, and CodeDeploy starts a green version beside the live blue one on ECS Fargate, tests it, then switches the load balancer over. The containers read products from Amazon RDS. Also built in: Auto Scaling, Secrets Manager and CloudWatch",
+      "code": "https://github.com/morithii/project5-containers",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "Blue/green releases. Going back to the old version takes one switch."
+        },
+        {
+          "title": "The trade-off",
+          "text": "Both versions run during a release, so it costs a little more for those few minutes."
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "title": "Multi-region serverless API",
+      "topic": "Serverless",
+      "summary": "Every order kept safe in two regions",
+      "text": "Every order saved in London is also copied to Ireland.",
+      "types": [
+        "Serverless"
+      ],
+      "tile": "tile-api.webp",
+      "diagram": "diagram-api.webp",
+      "alt": "Architecture diagram: customers sign in with Cognito, and their requests pass through the AWS WAF firewall to API Gateway in London. Lambda saves new orders to DynamoDB, lookups go straight to the table, and the table is copied to Ireland",
+      "code": "https://github.com/morithii/project3-serverless",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "A second copy of every order, so losing London wouldn’t mean losing the orders."
+        },
+        {
+          "title": "The trade-off",
+          "text": "Only the data is in Ireland. If London went down, new orders would have to wait."
+        },
+        {
+          "title": "The firewall",
+          "text": "I’d put AWS WAF in front of this API, so it’s on the diagram. It isn’t in the code: I’d already built it for my e-commerce storefront and didn’t want to pay for it twice."
+        }
+      ]
+    },
+    {
+      "id": "wordpress",
+      "title": "Three-tier WordPress platform",
+      "topic": "High availability",
+      "summary": "Failed servers replace themselves",
+      "text": "A three-tier website. If a server fails, another one replaces it.",
+      "types": [
+        "Websites"
+      ],
+      "tile": "tile-wordpress.webp",
+      "diagram": "diagram-wordpress.webp",
+      "alt": "Three-tier architecture diagram across two availability zones. Visitors come through CloudFront. Tier 1, web: a load balancer in public subnets. Tier 2, app: WordPress servers in private subnets, inside an Auto Scaling group. Tier 3, data: a main database, a standby, a read copy, shared uploads and a Redis cache in private subnets",
+      "code": "https://github.com/morithii/project2-3tier-architecture",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "Files and data live away from the web servers, so any server can be replaced."
+        },
+        {
+          "title": "The trade-off",
+          "text": "I removed the web firewall, AWS WAF, to save money. Common web attacks are no longer filtered out."
+        },
+        {
+          "title": "The diagram and the code",
+          "text": "The diagram shows the full design. To save money, the code on GitHub leaves out the NAT gateway and standby database, so its web servers are in public subnets for now."
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "title": "Static e-commerce storefront",
+      "topic": "Content delivery",
+      "summary": "Fast worldwide, with private storage",
+      "text": "A shop that loads quickly, from storage nobody can reach directly.",
+      "types": [
+        "Websites"
+      ],
+      "tile": "tile-shop.webp",
+      "diagram": "diagram-shop.webp",
+      "alt": "Architecture diagram: customers find the shop through Route 53 and open it through CloudFront, which uses a certificate from Certificate Manager and an AWS WAF firewall. CloudFront gets pages and images from two private S3 buckets in London, and both are copied to Ireland. Lifecycle rules move the images to cheaper storage after 60 and 180 days",
+      "code": "https://github.com/morithii/shopme",
+      "choices": [
+        {
+          "title": "What I chose",
+          "text": "CloudFront keeps copies of the shop close to customers. I chose its cheapest plan, which mainly uses locations in Europe and North America."
+        },
+        {
+          "title": "The trade-off",
+          "text": "People further away, such as in Asia, can still use the shop, but pages may load more slowly."
+        },
+        {
+          "title": "The firewall",
+          "text": "I built in AWS WAF to block common web attacks. It’s turned off for now to save money."
+        }
+      ]
+    }
+  ],
+  "experience": {
+    "now": [
+      {
+        "id": "gwepa",
+        "company": "GWEPA",
+        "job": "Solutions Architect, freelance",
+        "dates": "2026 to present",
+        "full_dates": "2026 to present",
+        "summary": "Designed the move to AWS, and now leading the build",
+        "logo": "logos/gwepa.webp",
+        "result": "Leading the build",
+        "result_text": "of GWEPA’s move to AWS, after designing it with the founder.",
+        "points": [
+          "Starting with a working prototype.",
+          "All of it is defined in Terraform.",
+          "Security checks are built into every release."
+        ],
+        "more": [
+          "The prototype covers self-service media delivery, downloads that unlock after payment, and automatic archiving.",
+          "In 2022, as a volunteer, I pitched AWS to the CEO and led eight AWS re/Start graduates on an early design."
+        ],
+        "tools": [
+          {
+            "icon": "s3",
+            "name": "S3"
+          },
+          {
+            "icon": "cloudfront",
+            "name": "CloudFront"
+          },
+          {
+            "icon": "apigateway",
+            "name": "API Gateway"
+          },
+          {
+            "icon": "lambda",
+            "name": "Lambda"
+          },
+          {
+            "icon": "dynamodb",
+            "name": "DynamoDB"
+          },
+          {
+            "icon": "waf",
+            "name": "WAF"
+          },
+          {
+            "icon": "ses",
+            "name": "SES"
+          },
+          {
+            "icon": "cloudwatch",
+            "name": "CloudWatch"
+          },
+          {
+            "icon": "terraform",
+            "name": "Terraform"
+          },
+          {
+            "icon": "github",
+            "name": "GitHub Actions"
+          },
+          {
+            "icon": "python",
+            "name": "Python"
+          }
+        ]
+      },
+      {
+        "id": "caretilt",
+        "company": "Caretilt",
+        "job": "DevSecOps Engineer, freelance",
+        "dates": "2024 to present",
+        "full_dates": "June 2024 to present",
+        "summary": "Won the CEO’s approval for a major upgrade",
+        "logo": "logos/caretilt.webp",
+        "result": "CEO approval",
+        "result_text": "for a major Rails upgrade, after I compared the options on cost and disruption.",
+        "points": [
+          "Run the releases for a social care platform.",
+          "Automated security checks run before anything ships.",
+          "Support monitoring and incident response."
+        ],
+        "more": [
+          "The other options were a move to AWS and a rebuild. I then tested the upgrade in staging.",
+          "Agreed a design that lets the CEO edit public pages, while the care portal stays behind sign-in."
+        ],
+        "tools": [
+          {
+            "icon": "rails",
+            "name": "Ruby on Rails"
+          },
+          {
+            "icon": "heroku",
+            "name": "Heroku"
+          },
+          {
+            "icon": "github",
+            "name": "GitHub Actions"
+          },
+          {
+            "icon": "twilio",
+            "name": "Twilio"
+          }
+        ]
+      },
+      {
+        "id": "lyfta",
+        "company": "Lyfta",
+        "job": "Solutions Architect, freelance",
+        "dates": "2022 to present",
+        "full_dates": "2022 to present",
+        "summary": "4,000 teachers expected, and no throttling seen",
+        "logo": "logos/lyfta.webp",
+        "result": "4,000 teachers",
+        "result_text": "expected at a worldwide event, with no throttling seen.",
+        "points": [
+          "Cut the cost of storing archived video by over 90%.",
+          "Subtitles in 20 minutes, down from four hours.",
+          "Made lessons play on slow school internet."
+        ],
+        "more": [
+          "Warmed up capacity before each region’s wave of Cognita’s Global Be Well Day.",
+          "Led the move to MediaConvert. Teachers complained less about playback.",
+          "Moved Lambda to Graviton: 20% cheaper and 19% faster.",
+          "Fixed the pipeline mistake behind a CloudFront cost spike, then set up budget alerts."
+        ],
+        "tools": [
+          {
+            "icon": "mediaconvert",
+            "name": "MediaConvert"
+          },
+          {
+            "icon": "transcribe",
+            "name": "Transcribe"
+          },
+          {
+            "icon": "translate",
+            "name": "Translate"
+          },
+          {
+            "icon": "lambda",
+            "name": "Lambda"
+          },
+          {
+            "icon": "cloudfront",
+            "name": "CloudFront"
+          },
+          {
+            "icon": "s3",
+            "name": "S3"
+          },
+          {
+            "icon": "glacier",
+            "name": "S3 Glacier"
+          },
+          {
+            "icon": "autoscaling",
+            "name": "Auto Scaling"
+          },
+          {
+            "icon": "cloudwatch",
+            "name": "CloudWatch"
+          },
+          {
+            "icon": "budgets",
+            "name": "Budgets"
+          },
+          {
+            "icon": "sns",
+            "name": "SNS"
+          },
+          {
+            "icon": "bigquery",
+            "name": "BigQuery"
+          }
+        ],
+        "see_also": {
+          "id": "devops",
+          "text": "My first role at Lyfta"
+        }
+      }
+    ],
+    "before": [
+      {
+        "id": "restart",
+        "company": "Primed Talent UK",
+        "job": "AWS re/Start Instructor",
+        "dates": "2024 to 2025",
+        "full_dates": "October 2024 to December 2025",
+        "summary": "All but one learner graduated, across three cohorts",
+        "logo": "logos/primed-talent.webp",
+        "result": "All but one",
+        "result_text": "learner graduated, across three 16-week cohorts.",
+        "points": [
+          "Took people new to tech all the way to designing on AWS.",
+          "Prepared them for the AWS Cloud Practitioner exam."
+        ],
+        "more": [
+          "Started with IT basics and cloud fundamentals.",
+          "Taught networking, security, Python, infrastructure as code and Architecting on AWS."
+        ],
+        "tools": [
+          {
+            "icon": "ec2",
+            "name": "EC2"
+          },
+          {
+            "icon": "s3",
+            "name": "S3"
+          },
+          {
+            "icon": "vpc",
+            "name": "VPC"
+          },
+          {
+            "icon": "iam",
+            "name": "IAM"
+          },
+          {
+            "icon": "rds",
+            "name": "RDS"
+          },
+          {
+            "icon": "lambda",
+            "name": "Lambda"
+          },
+          {
+            "icon": "cloudformation",
+            "name": "CloudFormation"
+          },
+          {
+            "icon": "linux",
+            "name": "Linux"
+          },
+          {
+            "icon": "cloudwatch",
+            "name": "CloudWatch"
+          },
+          {
+            "icon": "python",
+            "name": "Python"
+          }
+        ],
+        "tools_title": "What I taught"
+      },
+      {
+        "id": "ons",
+        "company": "Office for National Statistics",
+        "job": "DevSecOps Engineer",
+        "dates": "2022 to 2024",
+        "full_dates": "April 2022 to January 2024",
+        "summary": "Built data flows for about 30,000 files a month",
+        "logo": "logos/ons.svg",
+        "result": "About 30,000",
+        "result_text": "files a month, through data flows I built.",
+        "points": [
+          "Led the evaluation of AWS options for moving data off local servers.",
+          "The move to AWS automated over half of the manual work.",
+          "Built daily reports on what every AWS account was spending."
+        ],
+        "more": [
+          "Matched each AWS account’s spending to its team.",
+          "Led a review of every S3 bucket, to choose the right storage and long-term archiving.",
+          "Used Splunk throughout as my main monitoring tool, alongside CloudWatch."
+        ],
+        "tools": [
+          {
+            "icon": "splunk",
+            "name": "Splunk"
+          },
+          {
+            "icon": "cloudwatch",
+            "name": "CloudWatch"
+          },
+          {
+            "icon": "nifi",
+            "name": "NiFi"
+          },
+          {
+            "icon": "airflow",
+            "name": "Airflow"
+          },
+          {
+            "icon": "lambda",
+            "name": "Lambda"
+          },
+          {
+            "icon": "fargate",
+            "name": "ECS Fargate"
+          },
+          {
+            "icon": "s3",
+            "name": "S3"
+          },
+          {
+            "icon": "eventbridge",
+            "name": "EventBridge"
+          },
+          {
+            "icon": "glue",
+            "name": "Glue"
+          },
+          {
+            "icon": "athena",
+            "name": "Athena"
+          },
+          {
+            "icon": "terraform",
+            "name": "Terraform"
+          },
+          {
+            "icon": "windows",
+            "name": "Windows Server"
+          },
+          {
+            "icon": "powershell",
+            "name": "PowerShell"
+          }
+        ]
+      },
+      {
+        "id": "devops",
+        "company": "Lyfta, first role",
+        "job": "DevOps Engineer",
+        "dates": "2021 to 2022",
+        "full_dates": "September 2021 to March 2022",
+        "summary": "Moved all six engineers to secure sign-ins",
+        "logo": "logos/lyfta.webp",
+        "result": "6 engineers",
+        "result_text": "moved to their own secure sign-ins, with MFA.",
+        "points": [
+          "Spotted the root account in daily use, then secured it.",
+          "Set up the release pipeline with GitHub Actions."
+        ],
+        "more": [
+          "Senior leaders backed the security plan.",
+          "Built dashboards that showed which lessons were watched most."
+        ],
+        "tools": [
+          {
+            "icon": "iam",
+            "name": "IAM"
+          },
+          {
+            "icon": "github",
+            "name": "GitHub Actions"
+          },
+          {
+            "icon": "mediaconvert",
+            "name": "MediaConvert"
+          },
+          {
+            "icon": "transcoder",
+            "name": "Elastic Transcoder"
+          },
+          {
+            "icon": "cloudfront",
+            "name": "CloudFront"
+          },
+          {
+            "icon": "route53",
+            "name": "Route 53"
+          },
+          {
+            "icon": "s3",
+            "name": "S3"
+          },
+          {
+            "icon": "athena",
+            "name": "Athena"
+          },
+          {
+            "icon": "quicksight",
+            "name": "QuickSight"
+          }
+        ],
+        "see_also": {
+          "id": "lyfta",
+          "text": "My latest role at Lyfta"
+        }
+      },
+      {
+        "id": "cube19",
+        "company": "cube19",
+        "job": "Junior Onboarding Engineer",
+        "dates": "2021, now Bullhorn Analytics",
+        "full_dates": "April to September 2021",
+        "summary": "Cut client onboarding to about a week",
+        "logo": "logos/bullhorn.webp",
+        "result": "About a week",
+        "result_text": "to bring a client on board, down from one or two months.",
+        "points": [
+          "Brought recruitment agencies onto a data analytics platform.",
+          "Simplified the questionnaires and reordered the steps."
+        ],
+        "more": [
+          "Standardised how data fields were matched.",
+          "cube19 is now Bullhorn Analytics."
+        ],
+        "tools": [
+          {
+            "icon": "sql",
+            "name": "SQL"
+          },
+          {
+            "icon": "salesforce",
+            "name": "Salesforce"
+          },
+          {
+            "icon": "rest",
+            "name": "REST APIs"
+          }
+        ]
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "title": "Solutions Architect – Associate",
+      "badge": "design"
+    },
+    {
+      "title": "Cloud Practitioner",
+      "badge": "cloud"
+    },
+    {
+      "title": "Web Development Bootcamp",
+      "text": "Le Wagon, 2024",
+      "badge": "code"
+    },
+    {
+      "title": "AWS re/Start",
+      "text": "Cloud training programme, 2021",
+      "badge": "study"
+    }
+  ],
+  "community": {
+    "title": "AWS re/Start Club",
+    "text": "I founded this LinkedIn community for people starting cloud careers. It has around 600 members, and I mentor career changers and AWS re/Start learners.",
+    "link": "https://www.linkedin.com/groups/9124196/",
+    "link_text": "Visit the club on LinkedIn"
+  },
+  "skills": [
+    {
+      "area": "Serverless",
+      "tools": [
+        {
+          "icon": "lambda",
+          "name": "Lambda",
+          "says": "I warmed up Lyfta’s functions before each wave of a worldwide school event. No throttling was seen.",
+          "where": "Used at Lyfta, ONS, GWEPA, StreamDojo and my own projects"
+        },
+        {
+          "icon": "apigateway",
+          "name": "API Gateway",
+          "says": "Every request to StreamDojo and to GWEPA’s new system comes in through one protected front door.",
+          "where": "Used at GWEPA, StreamDojo and my own projects"
+        },
+        {
+          "icon": "stepfunctions",
+          "name": "Step Functions",
+          "says": "It runs StreamDojo’s video processing, so every stage can be seen, timed and retried.",
+          "where": "Used at GWEPA and StreamDojo"
+        },
+        {
+          "icon": "eventbridge",
+          "name": "EventBridge",
+          "says": "I used it to automate the daily spending reports at ONS.",
+          "where": "Used at ONS, StreamDojo and my own projects"
+        },
+        {
+          "icon": "sqs",
+          "name": "SQS",
+          "says": "In my orders project, a queue keeps every order safe until it can be processed.",
+          "where": "Used in my own projects"
+        },
+        {
+          "icon": "dynamodb",
+          "name": "DynamoDB",
+          "says": "StreamDojo keeps its model answers in their own table, which learner-facing code can’t read.",
+          "where": "Used at GWEPA, StreamDojo and my own projects"
+        }
+      ]
+    },
+    {
+      "area": "Infrastructure",
+      "tools": [
+        {
+          "icon": "s3",
+          "name": "S3",
+          "says": "I cut the cost of storing 30% of Lyfta’s video library by over 90%, and led a storage review of every ONS bucket.",
+          "where": "Used at Lyfta, ONS, GWEPA, StreamDojo and my own projects"
+        },
+        {
+          "icon": "cloudfront",
+          "name": "CloudFront",
+          "says": "It delivers Lyfta’s lessons to schools, and the page you’re reading now.",
+          "where": "Used at Lyfta, StreamDojo and my own projects"
+        },
+        {
+          "icon": "fargate",
+          "name": "ECS Fargate",
+          "says": "ONS used it for the largest files. My own project uses it for releases that can be undone.",
+          "where": "Used at ONS and my own projects"
+        },
+        {
+          "icon": "rds",
+          "name": "RDS",
+          "says": "It runs the database behind my WordPress project.",
+          "where": "Used in my own projects"
+        },
+        {
+          "icon": "route53",
+          "name": "Route 53",
+          "says": "I used it a lot at Lyfta, and it points visitors to this website.",
+          "where": "Used at Lyfta, StreamDojo and my own projects"
+        },
+        {
+          "icon": "kubernetes",
+          "name": "Kubernetes",
+          "says": "My main gap, and what I’m studying now. I already run containers on ECS Fargate, so I’m building on that.",
+          "where": "Studying now"
+        }
+      ]
+    },
+    {
+      "area": "Build and release",
+      "tools": [
+        {
+          "icon": "terraform",
+          "name": "Terraform",
+          "says": "I used it at ONS, and I’m building GWEPA’s new setup with it now.",
+          "where": "Used at ONS and GWEPA"
+        },
+        {
+          "icon": "cloudformation",
+          "name": "CloudFormation",
+          "says": "It builds this website and most of my projects. StreamDojo uses SAM, its serverless version.",
+          "where": "Used in StreamDojo and my own projects"
+        },
+        {
+          "icon": "github",
+          "name": "GitHub Actions",
+          "says": "I set up Lyfta’s release pipeline and run Caretilt’s. Mine sign in to AWS with a temporary pass, so there are no keys to steal.",
+          "where": "Used at Lyfta, Caretilt, GWEPA, StreamDojo and my own projects"
+        },
+        {
+          "icon": "codepipeline",
+          "name": "CodePipeline",
+          "says": "It releases my container project, which can switch back to the last version in moments.",
+          "where": "Used in my own projects"
+        },
+        {
+          "icon": "docker",
+          "name": "Docker",
+          "says": "It packages my container project, so it runs the same way everywhere.",
+          "where": "Used in my own projects"
+        }
+      ]
+    },
+    {
+      "area": "Security and monitoring",
+      "tools": [
+        {
+          "icon": "iam",
+          "name": "IAM",
+          "says": "I secured Lyfta’s root account, and moved all six engineers to their own sign-ins with MFA.",
+          "where": "Used at Lyfta, GWEPA, StreamDojo and my own projects"
+        },
+        {
+          "icon": "scanning",
+          "name": "Security scans",
+          "says": "Secrets, code and AWS settings get checked before anything ships, including this website.",
+          "where": "Used at Caretilt, GWEPA, StreamDojo and my own projects"
+        },
+        {
+          "icon": "waf",
+          "name": "AWS WAF",
+          "says": "It filters out attacks at the door. I built it into my shop project and GWEPA’s new system.",
+          "where": "Used at GWEPA and my own projects"
+        },
+        {
+          "icon": "cognito",
+          "name": "Cognito",
+          "says": "It handles sign-in for StreamDojo, so my code never stores a password.",
+          "where": "Used in StreamDojo and my own projects"
+        },
+        {
+          "icon": "splunk",
+          "name": "Splunk",
+          "says": "It was my main monitoring tool at ONS.",
+          "where": "Used at ONS"
+        },
+        {
+          "icon": "cloudwatch",
+          "name": "CloudWatch",
+          "says": "Lyfta’s past peaks in CloudWatch told me how much capacity to warm up for its biggest event.",
+          "where": "Used at Lyfta, ONS, GWEPA, StreamDojo and my own projects"
+        }
+      ]
+    },
+    {
+      "area": "Data",
+      "tools": [
+        {
+          "icon": "athena",
+          "name": "Athena",
+          "says": "It powered Lyfta’s video dashboards, and the daily spending reports at ONS.",
+          "where": "Used at Lyfta and ONS"
+        },
+        {
+          "icon": "quicksight",
+          "name": "QuickSight",
+          "says": "I built the dashboards that showed Lyfta which videos were watched most.",
+          "where": "Used at Lyfta"
+        },
+        {
+          "icon": "bigquery",
+          "name": "BigQuery",
+          "says": "I helped connect Lyfta’s AWS data to it, covering video and app usage.",
+          "where": "Used at Lyfta"
+        },
+        {
+          "icon": "airflow",
+          "name": "Airflow",
+          "says": "ONS used it to run file processing, including retrying the files that failed.",
+          "where": "Used at ONS"
+        },
+        {
+          "icon": "nifi",
+          "name": "NiFi",
+          "says": "I built data flows with it that handled about 30,000 files a month.",
+          "where": "Used at ONS"
+        },
+        {
+          "icon": "python",
+          "name": "Python",
+          "says": "All of StreamDojo’s functions are written in it.",
+          "where": "Used at GWEPA, StreamDojo and my own projects"
+        }
+      ]
+    },
+    {
+      "area": "AI and media",
+      "tools": [
+        {
+          "icon": "bedrock",
+          "name": "Bedrock",
+          "says": "It runs this site’s assistant, and marks answers in StreamDojo. Code checks the AI’s work in both.",
+          "where": "Used in StreamDojo and my own projects"
+        },
+        {
+          "icon": "transcribe",
+          "name": "Transcribe",
+          "says": "With Translate, it cut Lyfta’s subtitle work from about four hours to 20 minutes a video.",
+          "where": "Used at Lyfta and StreamDojo"
+        },
+        {
+          "icon": "translate",
+          "name": "Translate",
+          "says": "It turns StreamDojo’s subtitles into four languages.",
+          "where": "Used at Lyfta and StreamDojo"
+        },
+        {
+          "icon": "mediaconvert",
+          "name": "MediaConvert",
+          "says": "I led Lyfta’s move to it, so lessons play better on slow school internet.",
+          "where": "Used at Lyfta and StreamDojo"
+        }
+      ]
+    }
+  ],
+  "personal": [
+    {
+      "title": "Dance",
+      "text": "I’m a professional Latin dance instructor. I teach with my dance partner, Paola, in the UK and across Europe and Asia. In 2027, we’re teaching in Australia and the US.",
+      "picture": "dance.webp",
+      "alt": "Morithi teaching a dance class with a partner, wearing a headset microphone",
+      "photographer": "Alfil Photography"
+    },
+    {
+      "title": "Hosting",
+      "text": "I host events as a compère, in English, Spanish and sometimes French. I’m learning Japanese next.",
+      "picture": "stage.webp",
+      "alt": "Morithi hosting a dance event on stage with a microphone",
+      "photographer": "Alfil Photography",
+      "wide": true
+    },
+    {
+      "title": "Music",
+      "text": "I was a professional recording artist before I moved into tech. My highlights were performing at Glastonbury and the Prague Hip Hop Festival. I even had a couple of songs on national radio and TV.",
+      "picture": "music.webp",
+      "alt": "Morithi on stage, pointing out over a large festival crowd",
+      "low": true
+    },
+    {
+      "title": "DJ and events",
+      "text": "I DJ at events in the UK and internationally. I also run my own dance events company.",
+      "picture": "dj.webp",
+      "alt": "Morithi DJing at a dance event, wearing headphones",
+      "photographer": "David Marguerite"
+    },
+    {
+      "title": "Martial arts",
+      "text": "I train in Thai boxing and mixed martial arts.",
+      "picture": "fight.webp",
+      "alt": "Morithi landing a high kick on a sparring partner’s raised guard"
+    },
+    {
+      "title": "Podcasting",
+      "text": "When COVID stopped us dancing, I started a podcast to keep dancers connected. I filmed over 160 episodes, with guests from the USA, Canada, the Dominican Republic, China, Japan, Australia and all over Europe.",
+      "picture": "podcast.webp",
+      "alt": "Morithi interviewing two guests on camera for the dance podcast"
+    }
+  ],
+  "contact": {
+    "title": "Looking for a cloud architect?",
+    "text": "I’m available full-time from February 2027. Send me a message.",
+    "about": [
+      "I was a professional music artist before I moved into tech about five years ago. Since then I’ve worked in a start-up, a government department and as a freelancer, across DevOps, security and architecture.",
+      "I define infrastructure as code and release it through automated pipelines with security checks built in. That makes changes repeatable, and easier to undo when something goes wrong.",
+      "I’ve also taught three AWS re/Start cohorts. If I can’t explain a design in plain English, I don’t think it’s finished."
+    ],
+    "facts": [
+      "Based in London. Remote, hybrid or office.",
+      "Full right to work in the UK. Eligible for SC clearance.",
+      "English and Spanish."
+    ]
+  }
+}

@@ -61,6 +61,19 @@ The website and assistant stacks depend on each other: `deploy.sh` reads the web
 - `site.js` keeps a trail of pages, so every page except Home has a Back link that names the page before it.
 - Design: calm and spacious, one idea on each page, few choices. Each page should make the next step obvious.
 
+## Cloud Club template
+
+`template/` builds a portfolio for someone else in this design. It isn't deployed, and the live site isn't built from it.
+
+```bash
+python3 template/build.py template/example/content.json /tmp/example    # a made-up member's site, into an empty folder
+python3 -m unittest discover template/tests                             # no AWS needed; not in the pipeline yet
+```
+
+- `build.py` holds the HTML. The styles, scripts, icons and logo are copied from `site/`, so `site.js` and `pages.js` must work without the assistant and case study pages. A built site lists its pages in `data-pages` on `<html>`.
+- `morithi.json` is this site's content in the template's form. The tests build it and compare it with `site/index.html`, so after changing a page here, change `morithi.json` (words) or `build.py` (design) to match.
+- Content is untrusted: `SHAPE` lists everything allowed, every word is escaped, and SVG uploads are refused because they can hold scripts.
+
 ## Assistant architecture
 
 Request path: `assistant.js` → `/api/ask` on CloudFront → a CloudFront Function that allows only POST and sets `x-visitor-address` → Lambda, which accepts only requests signed by that distribution. The browser must send `x-amz-content-sha256`, the hash of the body, or signing fails.
