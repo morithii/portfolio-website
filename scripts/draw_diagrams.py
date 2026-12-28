@@ -107,16 +107,24 @@ def releases():
 
 
 def api():
+    """The course layout: users, firewall, API Gateway, Lambda, DynamoDB. The direct lookup and the copy in Ireland are extras.
+
+    AWS WAF is part of the design but not in the project's template. "What I chose" on the site says so.
+    """
     return [cloud(), region(248, 892, "Region: eu-west-2 (London)"), region(1200, 374, "Region: eu-west-1 (Ireland)"),
-        group(14, 300, 122, 160, "Users"), person(75, 378, "Customer"),
-        group(266, 96, 220, 170, "Identity"), group(560, 96, 560, 170, "Monitoring"), group(266, 324, 220, 408, "API"), group(560, 324, 220, 180, "New orders"), group(880, 324, 240, 408, "Orders"), group(1270, 324, 240, 408, "Recovery copy"),
-        arrow([(75, 300), (75, 200), (342, 200)]), label(110, 174, "Sign in", 1), arrow([(136, 410), (340, 410)]), label(140, 384, "Order", 2),
-        arrow([(376, 378), (376, 236)], DOT), label(388, 296, "Check sign-in"),
-        arrow([(408, 410), (634, 410)]), label(500, 384, "Create", 3), arrow([(702, 410), (964, 410)]), label(800, 384, "Save", 4),
-        arrow([(376, 474), (376, 660), (1000, 660), (1000, 500)]), label(560, 660, "Look up an order, no Lambda needed"),
-        arrow([(1034, 410), (1354, 410)], DASH), label(1144, 384, "Copy", 5),
-        icon("users", 376, 200, "Cognito", "above"), icon("api", 376, 410, "API Gateway"), icon("fn", 670, 410, "Lambda"), icon("table", 1000, 410, "DynamoDB|orders"), icon("table", 1390, 410, "DynamoDB|the same orders"),
-        icon("watch", 620, 196, "CloudWatch|dashboard", "side", 52), icon("xray", 880, 196, "X-Ray|traces Lambda", "side", 52)]
+        person(75, 380, "Customers"),
+        arrow([(75, 326), (75, 160), (496, 160)]), label(100, 134, "Sign in", 1),
+        arrow([(125, 388), (296, 388)]), label(136, 362, "Order", 2),
+        arrow([(384, 388), (496, 388)]), label(412, 362, "Filter"),
+        arrow([(540, 344), (540, 262)], DOT), label(554, 304, "Check sign-in"),
+        arrow([(584, 388), (736, 388)]), label(606, 362, "Create", 3),
+        arrow([(824, 388), (976, 388)]), label(850, 362, "Save", 4),
+        arrow([(1064, 388), (1343, 388)], DASH), label(1156, 362, "Copy", 5),
+        arrow([(540, 492), (540, 620), (1020, 620), (1020, 492)]), text(780, 652, "Look up an order", weight=700), text(780, 675, "straight from the table, no Lambda needed", 16, GREY),
+        service("users", 540, 160, "Amazon Cognito", "sign-in"), service("waf", 340, 388, "AWS WAF", "firewall"), service("api", 540, 388, "Amazon API Gateway", "REST API"),
+        service("fn", 780, 388, "AWS Lambda", "saves new orders"), service("table", 1020, 388, "Amazon DynamoDB", "orders"),
+        service("table", 1387, 388, "Amazon DynamoDB", "live copy of the orders"),
+        icon("watch", 745, 160, "CloudWatch|dashboard", "side", 60), icon("xray", 945, 160, "AWS X-Ray|traces Lambda", "side", 60)]
 
 
 def pack_icon(name, x, y, size):

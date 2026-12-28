@@ -141,7 +141,7 @@
   </article>
   <article class="job work" id="work-api" aria-labelledby="work-api-h" hidden>
     <h2 id="work-api-h">Multi-region serverless API</h2><p class="says">Every order saved in London is also copied to Ireland.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Multi-region serverless API diagram"><img src="diagram-api.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: signed-in customers use API Gateway in London, Lambda saves new orders to DynamoDB, and the table is copied to Ireland"></button>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Multi-region serverless API diagram"><img src="diagram-api.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: customers sign in with Cognito, and their requests pass through the AWS WAF firewall to API Gateway in London. Lambda saves new orders to DynamoDB, lookups go straight to the table, and the table is copied to Ireland"></button>
     <p class="actions"><button class="btn main" type="button" data-open="why-api">What I chose</button><a class="btn" href="https://github.com/morithii/project3-serverless" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
   <article class="job work" id="work-wordpress" aria-labelledby="work-wordpress-h" hidden>
@@ -230,6 +230,7 @@
   <h3 id="wt-api">Multi-region serverless API</h3>
   <h4>What I chose</h4><p>A second copy of every order, so losing London wouldn’t mean losing the orders.</p>
   <h4>The trade-off</h4><p>Only the data is in Ireland. If London went down, new orders would have to wait.</p>
+  <h4>The firewall</h4><p>I’d put AWS WAF in front of this API, so it’s on the diagram. It isn’t in the code: I’d already built it for my e-commerce storefront and didn’t want to pay for it twice.</p>
 </dialog>
 <dialog class="modal choice" id="why-wordpress" aria-labelledby="wt-wordpress">
   <form method="dialog"><button aria-label="Close">×</button></form>
