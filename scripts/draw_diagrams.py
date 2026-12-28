@@ -131,16 +131,28 @@ def wordpress():
         icon("scale", 650, 676, "Auto Scaling|2 to 3 servers", "side", 52), icon("backup", 950, 676, "AWS Backup|daily, kept 30 days", "side", 52), icon("watch", 1270, 676, "CloudWatch|dashboard", "side", 52)]
 
 
+def service(kind, x, y, name, note=""):
+    """A large icon with the service's full name, and what it does in grey underneath."""
+    return icon(kind, x, y, name, size=84) + text(x, y + 88 + name.count("|") * 21, note, 16, GREY)
+
+
 def shop():
-    return [cloud(), region(604, 500, "Region: eu-west-2 (London)"), region(1136, 438, "Region: eu-west-1 (Ireland)"),
-        group(14, 300, 122, 160, "Users"), person(75, 378, "Customers"), group(248, 96, 336, 636, "Edge · close to customers"),
-        group(622, 96, 464, 636, "Private storage"), group(1154, 96, 402, 636, "Copies"),
-        arrow([(136, 398), (430, 398)]), label(140, 372, "Visit", 1), arrow([(75, 460), (75, 610), (430, 610)], DOT), label(96, 584, "Find the shop"),
-        arrow([(498, 398), (545, 398), (545, 230), (746, 230)]), label(640, 204, "Pages", 2), arrow([(545, 398), (545, 510), (746, 510)]), label(640, 484, "Images", 2),
-        arrow([(814, 230), (1341, 230)], DASH), label(960, 204, "Copy", 3), arrow([(814, 510), (1341, 510)], DASH), label(960, 484, "Copy", 3),
-        icon("cert", 320, 195, "Certificate|for HTTPS"), icon("waf", 480, 195, "WAF|optional"), icon("cdn", 464, 398, "CloudFront"), icon("dns", 464, 610, "Route 53"),  # set up by hand, so it isn't in the templates
-        icon("s3", 780, 230, "S3|website"), icon("s3", 780, 510, "S3|product images"), icon("s3", 1375, 230, "S3|website copy"), icon("s3", 1375, 510, "S3|images copy"),
-        text(780, 640, "cheaper storage after|60 and 180 days", 16, GREY), icon("watch", 930, 650, "CloudWatch|dashboard", "side", 52)]
+    """The main path runs left to right through the middle. The images and copies are extras around it."""
+    return [cloud(), region(808, 330, "Region: eu-west-2 (London)"), region(1244, 330, "Region: eu-west-1 (Ireland)"),
+        person(75, 380, "Customers"),
+        arrow([(125, 388), (296, 388)]), label(128, 362, "Look up", 1),
+        arrow([(382, 388), (566, 388)]), label(394, 362, "Open the shop", 2),
+        arrow([(610, 240), (610, 344)]), label(626, 292, "HTTPS certificate", 3),
+        arrow([(610, 550), (610, 494)]), label(626, 522, "Firewall", 4),
+        arrow([(654, 388), (926, 388)]), label(826, 362, "Pages", 5),
+        arrow([(760, 388), (760, 610), (926, 610)]), label(826, 584, "Images", 5),
+        arrow([(1014, 388), (1364, 388)], DASH), label(1150, 362, "Copy", 6), arrow([(1014, 610), (1364, 610)], DASH), label(1150, 584, "Copy", 6),
+        service("dns", 340, 388, "Amazon Route 53", "DNS"),  # set up by hand, so it isn't in the templates
+        service("cdn", 610, 388, "Amazon CloudFront", "CDN"),
+        service("cert", 610, 132, "AWS Certificate Manager"), service("waf", 610, 594, "AWS WAF", "optional"),
+        service("s3", 970, 388, "Amazon S3", "website, private"), service("s3", 970, 610, "Amazon S3", "product images, private"), text(970, 720, "cheaper storage after 60 and 180 days", 16, GREY),
+        service("s3", 1408, 388, "Amazon S3", "website copy"), service("s3", 1408, 610, "Amazon S3", "images copy"),
+        icon("watch", 900, 170, "CloudWatch|dashboard", "side", 60)]
 
 
 def draw(name, parts, folder=SITE):

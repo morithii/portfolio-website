@@ -151,7 +151,7 @@
   </article>
   <article class="job work" id="work-shop" aria-labelledby="work-shop-h" hidden>
     <h2 id="work-shop-h">Global e-commerce storefront</h2><p class="says">A shop that loads quickly, from storage nobody can reach directly.</p>
-    <button type="button" class="plate" data-zoom aria-label="Enlarge the Global e-commerce storefront diagram"><img src="diagram-shop.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: Route 53 points customers to CloudFront, which delivers a website bucket and an images bucket, both private and both copied to a second region"></button>
+    <button type="button" class="plate" data-zoom aria-label="Enlarge the Global e-commerce storefront diagram"><img src="diagram-shop.webp" width="2400" height="1164" loading="lazy" alt="Architecture diagram: customers find the shop through Route 53 and open it through CloudFront, which uses a certificate from Certificate Manager and an optional AWS WAF firewall. CloudFront gets pages and images from two private S3 buckets in London, and both are copied to Ireland"></button>
     <p class="actions"><button class="btn main" type="button" data-open="why-shop">What I chose</button><a class="btn" href="https://github.com/morithii/shopme" target="_blank" rel="noopener">View on GitHub</a></p>
   </article>
 </section>
