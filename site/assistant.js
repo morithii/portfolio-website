@@ -18,7 +18,7 @@
     ['What he has done', ['How has he cut costs?', 'Has he handled sudden traffic?', 'What has he done with video?', 'What is StreamDojo?', 'How was this assistant built?', 'Why did he build the security test?']],
     ['How he works', ['How does he build rapport?', 'How does he deploy safely?', 'How has he improved security?', 'What trade-off has he made?', 'Has he led people?', 'How does he win over senior people?']],
     ['The harder questions', ['What’s his weakness?', 'Has he handled an incident?', 'Tell me about something that went wrong']],
-    ['Outside work', ['What kind of dance does he teach?', 'Did he really perform at Glastonbury?', 'Which languages does he speak?', 'Does he do martial arts?', 'What games does he play?']],
+    ['Outside work', ['What kind of dance does he teach?', 'Did he really perform at Glastonbury?', 'Which languages does he speak?', 'Does he do martial arts?', 'What was his dance podcast?']],
   ];
   const questions = FAQ.flatMap(([, list]) => list);
 
